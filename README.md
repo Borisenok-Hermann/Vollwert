@@ -30,10 +30,10 @@ Kein Build-Schritt.
 
 ## Update veröffentlichen
 
-1. In `app.js` die Nummer bei `VERSION` erhöhen.
+1. In `index.html` bei allen drei Skripten die Nummer hinter `?v=` erhöhen.
 2. In `version.json` dieselbe Nummer und unter `neu` einen kurzen Satz eintragen.
 3. Bei neuen Lebensmitteln oder neuer Texterkennung in `sw.js` den Namen `vollwert-v1` hochzählen.
-4. Pushen. Die App bietet das Update von selbst an.
+4. Pushen. Die App holt sich das Update beim nächsten Öffnen selbst.
 
 ## Rechte
 

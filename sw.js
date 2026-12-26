@@ -10,7 +10,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || !r.url.startsWith(self.registration.scope) || u.search.includes('t=')) return; // ?t= ist die Update-Suche
   e.respondWith(caches.open(C).then(async c => {
     const da = await c.match(r, {ignoreSearch: true}); if (da && FEST.test(u.pathname)) return da;
-    try { const a = await (r.mode === 'navigate' ? fetch(r.url, {cache: 'no-store'}) : fetch(r, {cache: 'no-cache'})); if (a.ok) e.waitUntil(c.put(r, a.clone())); return a; }
+    try { const a = await (r.mode === 'navigate' ? fetch(r.url, {cache: 'no-store'}) : fetch(r, {cache: 'no-cache'})); if (a.ok) e.waitUntil(c.put(u.origin + u.pathname, a.clone())); return a; }
     catch { return da || (r.mode === 'navigate' ? c.match('./') : Response.error()); }
   }));
 });
