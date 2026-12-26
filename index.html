@@ -30,13 +30,13 @@ input[type=checkbox]{width:24px;min-height:24px;accent-color:var(--beet);flex:no
 <body>
 <style>
 #kopf{background:var(--beet);color:#fff;padding-top:max(10px,env(safe-area-inset-top,0px))}
-#kopf .wrap{display:flex;align-items:center;gap:10px;min-height:52px}#kopf img{width:34px;height:34px;border-radius:9px}#kopf h1{font-size:22px;flex:1}#stand{font-size:13px;opacity:.85;text-align:right}
+#kopf .wrap{display:flex;align-items:center;gap:10px;min-height:52px}#kopf img{width:34px;height:34px;border-radius:9px}#titel{flex:1;display:grid;padding-block:6px}#kopf h1{font-size:22px}#stand{font-size:13px;opacity:.85}#wer{display:flex;align-items:center;gap:8px;background:#ffffff22;color:#fff;border-radius:99px;padding:0 14px 0 6px;max-width:46%;font-weight:500}#wer:empty{display:none}#wer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 16px Gabarito,sans-serif;color:#25101a}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px;margin:auto}
 nav button{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;border-radius:0;font-size:13px;color:var(--mut)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--beet2);font-weight:700}
 </style>
-<header id="kopf"><div class="wrap"><img src="icon-192.png" alt=""><h1>Vollwert</h1><span id="stand" role="status">Lädt …</span></div></header>
+<header id="kopf"><div class="wrap"><img src="icon-192.png" alt=""><div id="titel"><h1>Vollwert</h1><span id="stand" role="status">Lädt …</span></div><button id="wer" data-a="personen"></button></div></header>
 <style>
 .buehne{background:var(--beet);color:#fff;padding-bottom:26px}.buehne .wrap{display:grid;gap:18px}
 .tagwahl{display:flex;align-items:center;justify-content:center;gap:4px}.tagwahl b{min-width:170px;text-align:center;font:700 20px Gabarito,sans-serif}.tagwahl button{color:#fff;font-size:24px}
