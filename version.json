@@ -1,4 +1,4 @@
 {
-  "version": "2.1.2",
-  "neu": "Scanner liest Laborbefunde genauer: Datum, Kommas und doppelte Ziffern."
+  "version": "2.1.3",
+  "neu": "Krankheiten, Behandlungen und Medikamente stehen jetzt nach Datum sortiert."
 }
