@@ -3,7 +3,7 @@
 Ernährungstagebuch als Web-App: Essen eintragen, Vitamine und Mineralstoffe mit dem Tagesbedarf vergleichen, Blutwerte im Verlauf sehen.
 
 - 7.140 Lebensmittel aus dem Bundeslebensmittelschlüssel 4.0
-- 245 Gerichte aus Kasachstan, Russland und vielen anderen Ländern, auch auf Russisch auffindbar
+- 294 Gerichte aus Kasachstan, Russland, China und vielen anderen Ländern, auch auf Russisch auffindbar
 - Barcode-Scanner mit Produktdaten von Open Food Facts
 - Laborbefund auch als PDF, Vitaminpackung und Nährwerttabelle scannen, die Texterkennung läuft auf dem Gerät
 - 41 Blutwerte mit Einordnung, Verlauf und Umrechnung der Einheiten

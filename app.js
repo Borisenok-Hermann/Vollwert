@@ -104,10 +104,10 @@ function portion(c) {
   if (g === 'X' || g === 'Y') return [250, '1 Portion']; return [150, '1 Portion'];
 }
 function suche(q, max = 40) {
-  const w = norm(q).split(/[\s,]+/).filter(Boolean).flatMap(t => (AUCH[t] ?? t).split(' ')); if (!w.length) return [];
+  const roh = norm(q).split(/[\s,-]+/).filter(Boolean), w = norm(q).split(/[\s,]+/).filter(Boolean).flatMap(t => (AUCH[t] ?? t).split(' ')); if (!w.length) return [];
   const ganz = norm(q).trim(), tr = [];
-  for (const l of LM) { if (!w.every(t => l.s.includes(t))) continue;
-    let p = l.n.length; const b = BEK[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + w[0]) ? -75 : (' ' + l.t).includes(' ' + w[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
+  for (const l of LM) { if (!w.every(t => l.s.includes(t)) && !(l.k && roh.length && roh.every(t => l.s.includes(t)))) continue;
+    let p = l.n.length; const b = BEK[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
     if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^\p{L}0-9]/gu, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
 }
@@ -324,7 +324,7 @@ const FEN = {
 };
 function treffer() {
   const q = wert('such'), b = basis(), el = $('#treffer'); if (!el) return;
-  const zl = c => `<button class="zeile" data-a="menge" data-v="${c}"><span>${esc(anzeigename(c))}<small>${NACH[c]?.o ? esc(NACH[c].o.split(', ')[0]) + ' · ' : ''}${portion(c)[1]}, ${portion(c)[0]} g</small></span><b>${z(werte(c).kcal * portion(c)[0] / 100, 0)} kcal</b></button>`;
+  const zl = c => `<button class="zeile" data-a="menge" data-v="${c}"><span>${esc(anzeigename(c))}<small>${NACH[c]?.o ? esc(NACH[c].o.split(', ')[0]) + ' · ' : ''}${portion(c)[1]}, ${portion(c)[0]} g</small></span><b>${z(werte(c).kcal * portion(c)[0] / 100, 0)} kcal</b></button>`;
   const eg = b.eigene.filter(e => norm(e.n).includes(norm(q))).map(e => `<button class="zeile" data-a="mengeeig" data-v="${e.id}"><span>${esc(e.n)}<small>eigenes Lebensmittel</small></span><b>${z(e.v.kcal, 0)} kcal/100 g</b></button>`).join(''), ge = b.gerichte.filter(e => norm(e.name).includes(norm(q))).map(g => `<button class="zeile" data-a="gerichtdazu" data-v="${g.id}"><span>${esc(g.name)}<small>Gericht mit ${g.e.length} Zutaten</small></span><b>${z(g.e.reduce((s, e) => s + kcalE(e), 0), 0)} kcal</b></button>`).join('');
   const LK = [...new Set(LM.filter(l => l.k).map(l => l.k))];
   if (q.length <= 1 && NEU.k) { el.innerHTML = `<div class="knopfe" style="margin:0 0 8px"><button class="sek" data-a="kueche" data-v="">‹ Zurück</button></div><h3>${esc(NEU.k)}</h3>${LM.filter(l => l.k === NEU.k).map(l => zl(l.c)).join('')}`; return; }
