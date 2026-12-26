@@ -12,7 +12,7 @@ const dkurz = s => datum(s).toLocaleDateString('de-DE', {day: 'numeric', month: 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 const klon = o => JSON.parse(JSON.stringify(o));
-const WEB = !window.claude?.use, VERSION = '1.2.0'; // WEB: eigene Adresse statt Claude
+const WEB = !window.claude?.use, VERSION = '1.3.0'; // WEB: eigene Adresse statt Claude
 const MAHL = [['f', 'Frühstück'], ['m', 'Mittagessen'], ['a', 'Abendessen'], ['s', 'Snacks und Getränke']];
 
 /* ---------- Speicher: privater Bereich im Claude-Konto, sonst nur dieses Gerät ---------- */
@@ -315,7 +315,7 @@ const FEN = {
   laden() { return {t: 'Sicherung einspielen', h: '<label class="f" for="sdatei">Datei wählen<input type="file" id="sdatei" accept=".json,.txt,application/json"></label><label class="f" for="stext">oder Text einfügen<textarea id="stext"></textarea></label><p class="leise">Tage und Befunde aus der Sicherung ersetzen gleiche Einträge. Alles andere bleibt.</p><button class="pri" data-a="ladenok">Einspielen</button>', nach() { $('#sdatei').onchange = async e => { const f = e.target.files[0]; if (f) $('#stext').value = await f.text(); }; }}; },
   ki({art}) {
     const mahl = art === 'mahl', T = {mahl: ['Mahlzeit erkennen', 'Beschreibe, was du gegessen hast. Claude sucht die Lebensmittel und schätzt die Mengen. Du prüfst alles vor dem Eintragen.', 'Foto (freiwillig)'], befund: ['Befund scannen', 'Fotografiere den Laborbefund. Die App liest Werte, Einheiten und Normalbereiche ab. Du prüfst alles vor dem Speichern.', 'Foto vom Befund, bis zu 4 Seiten'], supp: ['Vitaminpackung scannen', 'Fotografiere die Tabelle mit den Mengen auf der Packung, am besten so, dass „pro Tagesdosis“ zu sehen ist.', 'Foto der Packung'], eigen: ['Nährwerttabelle scannen', 'Fotografiere die Nährwerttabelle auf der Packung. Gebraucht wird die Spalte „je 100 g“.', 'Foto der Tabelle']}[art];
-    return {t: T[0], h: `<p>${T[1]}</p>${mahl ? '<label class="f" for="kt">Beschreibung<textarea id="kt" placeholder="Zwei Scheiben Roggenbrot mit Butter und Gouda, ein Apfel, eine Tasse Kaffee"></textarea></label>' : ''}${kannBild || WEB ? `<label class="f" for="kf">${T[2]}<input type="file" id="kf" accept="image/jpeg,image/png,image/webp" ${mahl ? '' : 'multiple'}></label>` : ''}${mahl ? '' : '<p class="leise">Gute Fotos: Papier flach, gerade von oben, viel Licht, nur die Tabelle im Bild.</p>'}<p class="leise">${WEB ? 'Das Foto wird auf deinem Gerät gelesen und nirgendwohin geschickt. Beim ersten Mal lädt die App dafür einige MB.' : `Text und Fotos gehen dafür an Claude. Das zählt zu deinem Claude-Kontingent.${art === 'befund' ? ' Decke Name, Geburtsdatum und Versichertennummer vorher ab.' : ''}`}</p><div class="knopfe"><button class="pri" style="flex:1" id="kistart" data-a="kilos" data-v="${art}">Erkennen</button><button class="sek" id="kistop" data-a="kistop" hidden>Stopp</button></div>`};
+    return {t: T[0], h: `<p>${T[1]}</p>${mahl ? '<label class="f" for="kt">Beschreibung<textarea id="kt" placeholder="Zwei Scheiben Roggenbrot mit Butter und Gouda, ein Apfel, eine Tasse Kaffee"></textarea></label>' : ''}${kannBild || WEB ? `${kannKamera ? `<div id="kbox" ${mahl ? 'hidden' : ''}><div class="sucher"><video id="kam" muted playsinline></video><i></i></div><div class="ausl"><button class="sek" id="klicht" data-a="licht" hidden>Licht an</button><button id="kaus" data-a="ausloesen" aria-label="Foto aufnehmen" disabled></button></div></div><p id="kinfo" role="status">${mahl ? '' : 'Kamera startet …'}</p><div id="kbilder"></div>${mahl ? '<div class="knopfe" style="margin:0" id="kstart"><button class="sek" data-a="kamfoto">Kamera öffnen</button></div>' : ''}` : ''}<label class="f" for="kf">${kannKamera ? 'Oder ein Foto aus der Mediathek' : `${T[2]}: aufnehmen oder auswählen`}<input type="file" id="kf" accept="image/jpeg,image/png,image/webp" ${mahl ? '' : 'multiple'}></label>` : ''}${mahl ? '' : '<p class="leise">Gute Fotos: Papier flach, gerade von oben, viel Licht, nur die Tabelle im Bild.</p>'}<p class="leise">${WEB ? 'Das Foto wird auf deinem Gerät gelesen und nirgendwohin geschickt. Beim ersten Mal lädt die App dafür einige MB.' : `Text und Fotos gehen dafür an Claude. Das zählt zu deinem Claude-Kontingent.${art === 'befund' ? ' Decke Name, Geburtsdatum und Versichertennummer vorher ab.' : ''}`}</p><div class="knopfe"><button class="pri" style="flex:1" id="kistart" data-a="kilos" data-v="${art}">Erkennen</button><button class="sek" id="kistop" data-a="kistop" hidden>Stopp</button></div>`, nach() { fotos.forEach(f => URL.revokeObjectURL(f.url)); fotos = []; if (!mahl && kannKamera && (kannBild || WEB)) fotoKamera(); }};
   },
   kimahl({l}) { return {t: 'Stimmt das so?', h: `<p class="leise">Mengen sind geschätzt. Bei Bedarf ändern oder abwählen.</p>${l.map((a, i) => `<div style="display:grid;gap:8px;border-bottom:1px solid var(--line);padding-bottom:14px"><label class="h"><input type="checkbox" id="kx${i}" checked><b>${esc(a.name)}</b></label><div class="zwei" style="grid-template-columns:minmax(0,1fr) 96px"><select id="kc${i}" aria-label="Lebensmittel">${a.c.map(c => `<option value="${c}">${esc(anzeigename(c))}</option>`).join('')}</select><input id="kg${i}" inputmode="decimal" aria-label="Gramm" value="${kommav(a.g)}"></div></div>`).join('')}${sel('km', 'Mahlzeit', MAHL, NEU.m)}<button class="pri" data-a="kiok" data-v="${l.length}">Eintragen</button>`}; }
 };
@@ -356,6 +356,29 @@ async function kameraAn() {
       setTimeout(lies, 160); }; lies();
   } catch (e) { if (nr !== scanNr) return; kameraAus(); v.hidden = true; info.textContent = e?.name === 'NotAllowedError' ? 'Die Kamera ist nicht erlaubt. Du kannst die Nummer unter dem Strichcode eintippen.' : 'Die Kamera geht hier nicht. Tippe die Nummer unter dem Strichcode ein.'; }
 }
+/* Kamera für Befund, Packung, Nährwerttabelle und Mahlzeit */
+let fotos = [], spur = null;
+const kannKamera = WEB && !!navigator.mediaDevices?.getUserMedia;
+async function fotoKamera() {
+  const nr = scanNr, info = $('#kinfo'), v = $('#kam'), box = $('#kbox'); box.hidden = false; $('#kstart')?.remove();
+  try {
+    const strom = await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: {ideal: 'environment'}, width: {ideal: 3840}, height: {ideal: 2160}}});
+    if (nr !== scanNr) return strom.getTracks().forEach(t => t.stop());
+    leser = {reset: () => { strom.getTracks().forEach(t => t.stop()); spur = null; }}; spur = strom.getVideoTracks()[0]; v.srcObject = strom; await v.play(); if (nr !== scanNr) return;
+    $('#kaus').disabled = false; $('#klicht').hidden = !spur.getCapabilities?.().torch; info.textContent = 'Nur die Tabelle ins Bild nehmen, ruhig halten, dann auslösen.';
+    if (F?.arg.art === 'mahl') info.textContent = 'Teller von schräg oben aufnehmen.';
+  } catch (e) { if (nr !== scanNr) return; kameraAus(); box.hidden = true; info.textContent = e?.name === 'NotAllowedError' ? 'Die Kamera ist nicht erlaubt. Du kannst unten ein Foto auswählen.' : 'Die Kamera geht hier nicht. Du kannst unten ein Foto auswählen.'; }
+}
+const schaerfe = c => { const k = document.createElement('canvas'), f = Math.min(1, 700 / c.width); k.width = c.width * f; k.height = c.height * f; const x = k.getContext('2d', {willReadFrequently: true}); x.drawImage(c, 0, 0, k.width, k.height); const p = x.getImageData(0, 0, k.width, k.height).data, B = k.width * 4; let s = 0; for (let i = B + 5; i < p.length - B; i += 8) { const d = 4 * p[i] - p[i - 4] - p[i + 4] - p[i - B] - p[i + B]; s += d * d; } return s; };
+async function ausloesen() {
+  const v = $('#kam'), k = $('#kaus'), nr = scanNr; if (!v?.videoWidth || fotos.length >= 4) return; k.disabled = true; let best = null, wert0 = -1;
+  for (let i = 0; i < 4; i++) { const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); const s = schaerfe(c); if (s > wert0) { wert0 = s; best = c; } await new Promise(q => setTimeout(q, 110)); if (nr !== scanNr) return; } // das schärfste von vier Bildern
+  const b = await new Promise(q => best.toBlob(q, 'image/jpeg', .93)); if (nr !== scanNr || !b) return; b.url = URL.createObjectURL(b); fotos.push(b); fotoListe(); k.disabled = fotos.length >= 4;
+}
+function fotoListe() {
+  const el = $('#kbilder'); if (!el) return; el.innerHTML = fotos.map((f, i) => `<figure><img src="${f.url}" alt="Foto ${i + 1}"><button data-a="fotoweg" data-v="${i}" aria-label="Foto ${i + 1} löschen">×</button></figure>`).join('');
+  if ($('#kinfo')) $('#kinfo').textContent = !fotos.length ? 'Nur die Tabelle ins Bild nehmen, ruhig halten, dann auslösen.' : fotos.length < 4 ? `${fotos.length === 1 ? 'Ein Foto' : fotos.length + ' Fotos'} aufgenommen. Ist die Schrift scharf? Dann auf Erkennen tippen oder die nächste Seite aufnehmen.` : 'Vier Fotos sind das Maximum.'; if ($('#kaus')) $('#kaus').disabled = fotos.length >= 4 || !spur;
+}
 const OFF = {kcal: ['energy-kcal', 1], fett: ['fat', 1], sfa: ['saturated-fat', 1], kh: ['carbohydrates', 1], zucker: ['sugars', 1], bal: ['fiber', 1], ew: ['proteins', 1], salz: ['salt', 1], ca: ['calcium', 1e3], fe: ['iron', 1e3], mg: ['magnesium', 1e3], vd: ['vitamin-d', 1e6], vc: ['vitamin-c', 1e3], b12: ['vitamin-b12', 1e6], jod: ['iodine', 1e6]};
 async function produkt(code) {
   const da = basis().eigene.find(e => e.code === code); if (da) return oeffne('menge', {eig: da.id});
@@ -386,8 +409,8 @@ function gelesen(art, r) {
 const beleg = (b, t = '') => `<div class="beleg">${b.bild ? `<img src="${b.bild}" alt="Ausschnitt: ${esc(b.text)}">` : ''}${t ? `<b>${t}</b>` : ''}${b.warn ? `<span class="hoch">${esc(b.warn)}</span>` : ''}</div>`;
 const belegListe = (l, nm) => l?.length ? `<details open><summary>Gelesen auf dem Foto</summary>${l.map(b => beleg(b, `${nm(b.k)}: ${z(b.v, 3)}`)).join('')}</details>` : '';
 async function erkenne(art) {
-  const text = wert('kt'), f = [...($('#kf')?.files ?? [])].slice(0, 4); if (!text && !f.length) return toast(art === 'mahl' ? 'Bitte beschreiben oder ein Foto wählen.' : 'Bitte ein Foto wählen.');
-  const k = $('#kistart'), st = $('#kistop'); k.disabled = true; k.textContent = WEB ? 'Wird vorbereitet …' : 'Claude liest …'; st.hidden = false; kistopp = new AbortController();
+  const text = wert('kt'), f = [...fotos, ...($('#kf')?.files ?? [])].slice(0, 4); if (!text && !f.length) return toast(art === 'mahl' ? 'Bitte beschreiben oder ein Foto aufnehmen.' : 'Bitte zuerst ein Foto aufnehmen.');
+  const k = $('#kistart'), st = $('#kistop'); kameraAus(); if ($('#kbox')) $('#kbox').hidden = true; $('#kinfo') && ($('#kinfo').textContent = ''); k.disabled = true; k.textContent = WEB ? 'Wird vorbereitet …' : 'Claude liest …'; st.hidden = false; kistopp = new AbortController();
   const opt = {signal: kistopp.signal, cache: false, ...(f.length ? {images: f} : {})};
   try {
     if (art === 'mahl') {
@@ -412,7 +435,7 @@ async function erkenne(art) {
       }
     }
   } catch (e) { const t = {cancelled: 'Abgebrochen.', not_granted: 'Ohne deine Erlaubnis kann Claude nicht helfen. Du kannst alles von Hand eintragen.', rate_limited: 'Dein Claude-Kontingent ist gerade ausgeschöpft. Versuch es später.', laden: 'Die Texterkennung konnte nicht geladen werden. Beim ersten Mal brauchst du Internet.', image_rejected: 'Das Foto kann nicht gelesen werden. Nimm JPG oder PNG.'}[e?.code] ?? 'Das hat nicht geklappt. Bitte nochmal versuchen.'; if (e?.code === 'not_granted' || e?.code === 'sampling_disabled') { kannKI = kannBild = false; zu(); male(); } if (e?.code !== 'cancelled' || F?.name === 'ki') toast(t); }
-  finally { if (k.isConnected) { k.disabled = false; k.textContent = 'Erkennen'; st.hidden = true; } }
+  finally { if (k.isConnected) { if (kannKamera && $('#kinfo') && !$('#kneu')) $('#kbilder').insertAdjacentHTML('beforebegin', `<button class="sek" id="kneu" data-a="ki" data-v="${art}">Neu fotografieren</button>`); k.disabled = false; k.textContent = 'Erkennen'; st.hidden = true; } }
 }
 const speichereDatei = async (filename, data) => { try { await downloads.save({filename, data}); } catch { toast('Die Datei wurde nicht gespeichert.'); } };
 
@@ -422,7 +445,8 @@ const setzBasis = fn => { const b = klon(basis()); fn(b); return setze('basis', 
 const eintragen = (liste, text) => { const vor = klon(tagVon(sicht.tag)), d = sicht.tag; if (!setzTag(t => t.e.push(...liste))) return; const c = liste.map(e => e.c).filter(Boolean); if (c.length) setzBasis(b => { b.zuletzt = [...new Set([...c, ...b.zuletzt])].slice(0, 30); }); zu(); toast(text, 'Rückgängig', () => setze('tag-' + d, vor)); };
 const A = {
   tab(v) { sicht.tab = v; male(); scrollTo(0, 0); }, tag(v) { const n = plus(sicht.tag, +v); if (n <= heute()) { sicht.tag = n; male(); } }, zeit(v) { sicht.zeit = v; male(); }, zu,
-  neu: m => oeffne('neu', {m}), menge: c => oeffne('menge', {c}), mengeeig: eig => oeffne('menge', {eig}), eintrag: id => oeffne('menge', {id}), naehr: k => oeffne('naehr', {k}), marker: id => oeffne('marker', {id}), befund: id => oeffne('befund', {id}), profil: () => oeffne('profil'), koerper: () => oeffne('koerper'), supp: id => oeffne('supp', {id}), eigen: id => oeffne('eigen', {id}), gericht: m => oeffne('gericht', {m}), bericht: () => oeffne('bericht'), scan: () => oeffne('scan'), personen: () => oeffne('personen'), person: id => oeffne('person', {id}), personweg: id => oeffne('personweg', {id}), teilen: m => oeffne('teilen', {m}),
+  neu: m => oeffne('neu', {m}), menge: c => oeffne('menge', {c}), mengeeig: eig => oeffne('menge', {eig}), eintrag: id => oeffne('menge', {id}), naehr: k => oeffne('naehr', {k}), marker: id => oeffne('marker', {id}), befund: id => oeffne('befund', {id}), profil: () => oeffne('profil'), koerper: () => oeffne('koerper'), supp: id => oeffne('supp', {id}), eigen: id => oeffne('eigen', {id}), gericht: m => oeffne('gericht', {m}), bericht: () => oeffne('bericht'), scan: () => oeffne('scan'), kamfoto: () => fotoKamera(), ausloesen, fotoweg(i) { URL.revokeObjectURL(fotos[i].url); fotos.splice(+i, 1); fotoListe(); },
+  async licht(v, el) { const an = el.textContent === 'Licht an'; try { await spur.applyConstraints({advanced: [{torch: an}]}); el.textContent = an ? 'Licht aus' : 'Licht an'; } catch { el.hidden = true; } }, personen: () => oeffne('personen'), person: id => oeffne('person', {id}), personweg: id => oeffne('personweg', {id}), teilen: m => oeffne('teilen', {m}),
   wechsel(v) { sicht.person = v === 'ich' ? '' : v; TO.hidden = true; ansicht(); zu(); TO.hidden = true; male(); scrollTo(0, 0); },
   personok(v) { const name = wert('pn').slice(0, 24), l = klon(personen()); if (!name) return toast('Bitte einen Namen eintragen.'); if (l.some(p => (p.id || 'ich') !== v && norm(p.name) === norm(name))) return toast('Diesen Namen gibt es schon.'); if (v) { l.find(p => (p.id || 'ich') === v).name = name; if (setzRoh('personen', {liste: l})) oeffne('personen'); return; }
     if (l.length >= 12) return toast('Mehr als 12 Profile gehen nicht.'); const id = uid(), frei = FARBEN.findIndex((_, i) => !l.some(p => p.farbe === i)); l.push({id, name, farbe: frei < 0 ? l.length % FARBEN.length : frei}); if (!setzRoh('personen', {liste: l})) return; A.wechsel(id); oeffne('profil'); },
@@ -464,7 +488,7 @@ document.addEventListener('click', e => { const el = e.target.closest('[data-a]'
 document.addEventListener('change', e => { const el = e.target; if (el.matches('input[data-a]')) A[el.dataset.a](el.dataset.v, el); else if (el.id === 'graf') { sicht.graf = el.value; male(); } else if (el.id === 'spanne') { sicht.spanne = +el.value; male(); } });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[data-a]')) { e.preventDefault(); A.naehr(e.target.dataset.v); } });
 let breite = innerWidth; addEventListener('resize', () => { if (innerWidth !== breite) { breite = innerWidth; if (sicht.tab === 'verlauf') bild(); } });
-let letzter = heute(); document.addEventListener('visibilitychange', () => { if (document.hidden && leser) { kameraAus(); if ($('#kinfo')) $('#kinfo').textContent = 'Kamera angehalten. Öffne den Scanner neu oder tippe die Nummer ein.'; } if (!document.hidden && heute() !== letzter) { if (sicht.tag === letzter) sicht.tag = heute(); letzter = heute(); male(); } });
+let letzter = heute(); document.addEventListener('visibilitychange', () => { if (document.hidden && leser) { kameraAus(); if ($('#kinfo')) $('#kinfo').textContent = 'Kamera angehalten. Schließ das Fenster und öffne den Scanner neu.'; if ($('#kaus')) $('#kaus').disabled = true; } if (!document.hidden && heute() !== letzter) { if (sicht.tag === letzter) sicht.tag = heute(); letzter = heute(); male(); } });
 
 /* ---------- Start; hält Ansicht und halb ausgefüllte Formulare bei einem Update ---------- */
 const hot = window.claude?.hot;
