@@ -277,6 +277,10 @@ const PRAEP = [
   {name: 'Omega-3 (Fisch- oder Algenöl)', w: {epadha: .25}}, {name: 'Vitamin C', w: {vc: 100}}];
 
 const QUELLEN = [
+  ['Lexikon: eigene Texte, Fakten zu Mangel und Überdosierung geprüft mit MSD Manual, Vitamine', 'https://www.msdmanuals.com/de/profi/ern%C3%A4hrungsbedingte-st%C3%B6rungen/vitaminmangel-abh%C3%A4ngigkeit-und-intoxikation/%C3%BCberblick-%C3%BCber-vitamine'],
+  ['Lexikon: MSD Manual, Spurenelemente', 'https://www.msdmanuals.com/de/profi/ern%C3%A4hrungsbedingte-st%C3%B6rungen/mineralstoffmangel-und-intoxikation/mineralstoff%C3%BCbersicht'],
+  ['Lexikon: Mangan, Verbraucherzentrale', 'https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/nahrungsergaenzungsmittel-mangan-das-muessen-sie-darueber-wissen-46588'],
+  ['Lexikon: Koffein, Bundesinstitut für Risikobewertung', 'https://www.bfr.bund.de/fragen-und-antworten/thema/fragen-und-antworten-zu-koffein-und-koffeinhaltigen-lebensmitteln-einschliesslich-energy-drinks/'],
   ['Gerichte aus aller Welt: eigene Rezepte von Vollwert, Nährwerte daraus mit dem BLS 4.0 berechnet. Richtwerte, keine Messwerte.', 'https://www.blsdb.de'],
   ['Lebensmittel und Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0, Lizenz CC BY 4.0. Auszug, Einheiten umgerechnet; Spuren zählen als 0.', 'https://www.blsdb.de'],
   ['Produkte per Barcode: Open Food Facts, Lizenz ODbL. Die Angaben tragen Freiwillige ein.', 'https://de.openfoodfacts.org'],
