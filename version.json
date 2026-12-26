@@ -1,4 +1,4 @@
 {
-  "version": "1.5.0",
-  "neu": "Der Scanner liest jetzt auch schiefe, gedrehte und dunkle Fotos viel genauer."
+  "version": "1.5.1",
+  "neu": "Behoben: überlappendes Datumsfeld und falscher Hinweis im Profil."
 }

@@ -26,9 +26,10 @@ const SCAN = (() => {
     return null;
   }
   function befund(zeilen) {
-    const w = {}, unklar = [], s = {datum: null};
+    const w = {}, unklar = [], s = {datum: null, alle: []}, tag = d => { const [a, m, j] = d[1] ? [d[1], d[2], d[3]] : [d[6], d[5], d[4]]; if (+m < 1 || +m > 12 || +a < 1 || +a > 31) return null; return `${j.length === 2 ? '20' + j : j}-${m.padStart(2, '0')}-${a.padStart(2, '0')}`; }, DAT = /\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d|\d\d)\b(?![./-]\d)|\b(20\d\d)-(\d\d)-(\d\d)\b/g, heute = (h => `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`)(new Date());
     for (const zle of zeilen) {
-      const t = nrm(zle.text), d = /abnahme|entnahme|entnommen|probeneingang|eingang/.test(t) && t.match(/(\d{1,2})\.(\d{1,2})\.(20\d\d|\d\d)\b/); if (d && !s.datum) s.datum = `${d[3].length === 2 ? '20' + d[3] : d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}`;
+      const t = nrm(zle.text), kw = t.match(/abnahme|entnahme|entnommen|probeneingang|eingang/); if (kw && !s.datum) { const d = [...t.slice(kw.index).matchAll(DAT)].map(tag).find(q => q && q <= heute); if (d) s.datum = d; }
+      if (!/geb|birth/.test(t)) for (const d of t.matchAll(DAT)) { const q = tag(d); if (q && q <= heute && q > '2005') s.alle.push(q); }
       if (AUS.test(t)) continue; const tr = LABOR.map(([id, re]) => [id, t.match(re)]).find(a => a[1]); if (!tr) continue;
       const id = tr[0], m = MARKER[id]; if (w[id]) continue;
       let r = ' ' + t.slice(tr[1].index + tr[1][0].length).replace(/10\s?[\^*]?\s?(9|12)\s?\/\s?[l1]/, (q, e) => e === '9' ? 'g/l' : 't/l').replace(/1[,.]73\s?m\S*/, ' ').replace(/\b\d\d?\.\d\d?\.(20)?\d\d\b/, ' ');
@@ -47,7 +48,7 @@ const SCAN = (() => {
       w[id] = {w: ue ? v : null, lo, hi, u: ue, get bild() { return zle.bild; }, sicher: sicher(zle), text: zle.text.trim(), sanft: !!kb, warn: !ue ? 'Die Einheit war nicht lesbar. Bitte Zahl und Einheit selbst eintragen.' : komma ? 'Zahl oder Bereich sieht ungewöhnlich aus. Fehlt ein Komma?' : kommaFehlt ? 'Der Bereich hat ein Komma, der Wert nicht. Fehlt es?' : kb}; if (!ue) unklar.push(m.n);
     }
     const alle = Object.values(w), schlecht = alle.filter(q => /Einheit|ungewöhnlich/.test(q.warn)).length; if (alle.length >= 5 && schlecht >= Math.max(3, alle.length * .25)) for (const q of alle) q.warn ||= 'Auf diesem Foto passt vieles nicht zusammen, vielleicht sind Zeilen verrutscht. Bitte genau vergleichen oder neu fotografieren.';
-    return {datum: s.datum, werte: w, unklar};
+    return {datum: s.datum, vielleicht: s.alle.sort().at(-1) ?? null, werte: w, unklar};
   }
 
   /* ---------- Vitaminpackung und Nährwerttabelle ---------- */
@@ -174,7 +175,7 @@ const SCAN = (() => {
   /* ---------- Mehrfach lesen und vergleichen ---------- */
   const AUSW = {befund, supp: packung, eigen: naehrwerte}, feldVon = r => r.werte ?? r.w, wertVon = (r, k) => r.werte ? r.werte[k]?.w : r.w[k];
   function vereinen(art, lauf) { // lauf: Ergebnisse mehrerer Lesungen desselben Bildes
-    const alle = new Set(lauf.flatMap(r => Object.keys(feldVon(r)))), z = art === 'befund' ? {datum: lauf.find(r => r.datum)?.datum ?? null, werte: {}} : {w: {}, belege: []};
+    const alle = new Set(lauf.flatMap(r => Object.keys(feldVon(r)))), z = art === 'befund' ? {datum: lauf.find(r => r.datum)?.datum ?? null, vielleicht: lauf.find(r => r.vielleicht)?.vielleicht ?? null, werte: {}} : {w: {}, belege: []};
     for (const k of alle) { const st = new Map(); lauf.forEach((r, i) => { const v = wertVon(r, k); if (v == null) return; const e = st.get(v) ?? {v, n: 0, g: 0, r, i}, b = belegVon(r, k); e.n++; e.g += (b?.warn && !b.sanft ? .25 : 1) * (.4 + (b?.sicher ?? 60) / 100); if (!b?.warn && belegVon(e.r, k)?.warn) e.r = r; st.set(v, e); });
       const l = [...st.values()].sort((a, b) => b.g - a.g), best = l[0]; let warn = '';
       if (!best) { const r = lauf.find(q => feldVon(q)[k]); if (art === 'befund' && r) z.werte[k] = r.werte[k]; continue; }
@@ -203,7 +204,7 @@ const SCAN = (() => {
         for (const [andere, k] of [[true, false], [false, true], [true, true]]) { if (zahl(r) >= 2) break; const gg = andere ? g2 ??= geometrie(q, true) : g0, u = await lauf(q, gg, STUFEN[0], k); if (zahl(u) > zahl(r)) { r = u; kopf = k; g = gg; } } // Lage unklar: alle vier Richtungen versuchen
         const l = [r]; teil++; const t1 = Date.now(); l.push(await lauf(q, g, STUFEN[1], kopf)); teil++; if ((gleich(l[0], l[1]) < 1 || zahl(r) < 3) && Date.now() - t1 < 2e4) l.push(await lauf(q, g, STUFEN[2], kopf)); teil++; teile.push(vereinen(art, l)); }
     } finally { w?.terminate(); }
-    if (art === 'befund') { const o = {datum: teile.find(t => t.datum)?.datum ?? null, werte: {}}; for (const t of teile) for (const k in t.werte) if (o.werte[k]?.w == null) o.werte[k] = t.werte[k]; return o; }
+    if (art === 'befund') { const o = {datum: teile.find(t => t.datum)?.datum ?? null, vielleicht: teile.map(t => t.vielleicht).filter(Boolean).sort().at(-1) ?? null, werte: {}}; for (const t of teile) for (const k in t.werte) if (o.werte[k]?.w == null) o.werte[k] = t.werte[k]; return o; }
     const o = {w: {}, belege: []}; for (const t of teile) for (const k in t.w) if (o.w[k] == null) { o.w[k] = t.w[k]; o.belege.push(...t.belege.filter(b => b.k === k || (k === 'epadha' && (b.k === 'epa' || b.k === 'dha')))); } return o;
   }
   return {scanne, istPdf, pdfBilder, befund, packung, naehrwerte};
