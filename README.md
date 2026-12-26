@@ -4,6 +4,7 @@ Ernährungstagebuch als Web-App: Essen eintragen, Vitamine und Mineralstoffe mit
 
 - 7.140 Lebensmittel aus dem Bundeslebensmittelschlüssel 4.0
 - Barcode-Scanner mit Produktdaten von Open Food Facts
+- Laborbefund, Vitaminpackung und Nährwerttabelle scannen, die Texterkennung läuft auf dem Gerät
 - 41 Blutwerte mit Einordnung, Verlauf und Umrechnung der Einheiten
 - Tagesbedarf nach 8 Ländern und Regionen umschaltbar, mit Vergleich je Nährstoff
 - Präparate, Trinken, Gewicht, Blutdruck und ein Bericht für die Praxis
@@ -21,6 +22,7 @@ Die App stellt keine Diagnose und ersetzt keinen ärztlichen Rat.
 | `index.html` | Seite und Aussehen |
 | `app.js` | Funktionen |
 | `wissen.js` | Tagesbedarf, Blutwerte, Schnellauswahl, Quellen |
+| `scan.js` | Texterkennung und Auswertung der Fotos |
 | `lebensmittel.csv` | Nährwerte je 100 g |
 
 Kein Build-Schritt.
@@ -29,7 +31,7 @@ Kein Build-Schritt.
 
 1. In `app.js` die Nummer bei `VERSION` erhöhen.
 2. In `version.json` dieselbe Nummer und unter `neu` einen kurzen Satz eintragen.
-3. Bei neuen Lebensmitteln in `sw.js` den Namen `vollwert-v1` hochzählen.
+3. Bei neuen Lebensmitteln oder neuer Texterkennung in `sw.js` den Namen `vollwert-v1` hochzählen.
 4. Pushen. Die App bietet das Update von selbst an.
 
 ## Rechte

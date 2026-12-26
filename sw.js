@@ -1,6 +1,6 @@
 // Offline-Speicher: Seite und Code erst aus dem Netz, große feste Dateien erst aus dem Speicher.
-const C = 'vollwert-v1', FEST = /\/(lebensmittel\.csv|zxing\.min\.js|[a-z]+\.woff2|icon-\d+\.png)$/;
-const F = ['./', 'app.js', 'wissen.js', 'lebensmittel.csv', 'zxing.min.js', 'manifest.webmanifest', 'figtree.woff2', 'gabarito.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const C = 'vollwert-v1', FEST = /\/(lebensmittel\.csv|ocr\/.+|zxing\.min\.js|[a-z]+\.woff2|icon-\d+\.png)$/;
+const F = ['./', 'app.js', 'wissen.js', 'scan.js', 'lebensmittel.csv', 'zxing.min.js', 'manifest.webmanifest', 'figtree.woff2', 'gabarito.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 // Nur eigene Speicher löschen: andere Apps teilen sich dieselbe github.io-Adresse.
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('vollwert-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
