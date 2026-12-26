@@ -10,7 +10,7 @@ const heute = () => iso(new Date()), datum = s => { const [y, m, d] = s.split('-
 const plus = (s, n) => { const d = datum(s); d.setDate(d.getDate() + n); return iso(d); };
 const dkurz = s => datum(s).toLocaleDateString('de-DE', {day: 'numeric', month: 'short', year: s.slice(0, 4) === heute().slice(0, 4) ? undefined : 'numeric'});
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ßłıœæøқғңұүһөәі]/g, c => ({ß: 'ss', ł: 'l', ı: 'i', œ: 'o', æ: 'a', ø: 'o', қ: 'к', ғ: 'г', ң: 'н', ұ: 'у', ү: 'у', һ: 'х', ө: 'о', ә: 'а', і: 'и'})[c]);
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ßłıœæøқғңұүһөәі]/g, c => ({ß: 'ss', ł: 'l', ı: 'i', œ: 'oe', æ: 'a', ø: 'o', қ: 'к', ғ: 'г', ң: 'н', ұ: 'у', ү: 'у', һ: 'х', ө: 'о', ә: 'а', і: 'и'})[c]);
 const klon = o => JSON.parse(JSON.stringify(o));
 const WEB = !window.claude?.use, VERSION = new URL(document.currentScript.src).searchParams.get('v') ?? ''; // WEB: eigene Adresse statt Claude; Version steht in index.html
 const MAHL = [['f', 'Frühstück'], ['m', 'Mittagessen'], ['a', 'Abendessen'], ['s', 'Snacks und Getränke']];
@@ -108,7 +108,7 @@ function suche(q, max = 40) {
   const ganz = norm(q).trim(), tr = [];
   for (const l of LM) { if (!w.every(t => l.s.includes(t))) continue;
     let p = l.n.length; const b = BEK[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + w[0]) ? -75 : (' ' + l.t).includes(' ' + w[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
-    if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^a-z0-9]/g, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
+    if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^\p{L}0-9]/gu, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
 }
 
