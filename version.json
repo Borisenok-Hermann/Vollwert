@@ -1,4 +1,4 @@
 {
-  "version": "2.1.1",
-  "neu": "Gesundheitsangaben lassen sich jetzt auch aus einer Datei einspielen."
+  "version": "2.1.2",
+  "neu": "Scanner liest Laborbefunde genauer: Datum, Kommas und doppelte Ziffern."
 }
