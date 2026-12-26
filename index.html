@@ -33,6 +33,9 @@ input[type=checkbox]{width:24px;min-height:24px;accent-color:var(--beet);flex:no
 <style>
 #kopf{background:var(--beet);color:#fff;padding-top:max(10px,env(safe-area-inset-top,0px))}
 #kopf .wrap{display:flex;align-items:center;gap:10px;min-height:52px}#kopf img{width:34px;height:34px;border-radius:9px}#titel{flex:1;display:grid;padding-block:6px}#kopf h1{font-size:22px}#stand{font-size:13px;opacity:.85}#wer{display:flex;align-items:center;gap:8px;background:#ffffff22;color:#fff;border-radius:99px;padding:0 14px 0 6px;max-width:46%;font-weight:500}#wer:empty{display:none}#wer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 16px Gabarito,sans-serif;color:#25101a}
+#avvor{display:grid;gap:10px;justify-items:center;text-align:center}#avk{width:192px;height:192px;border-radius:50%;touch-action:none;cursor:grab}#avvor .f{width:min(280px,100%)}#avvor input[type=range]{padding:0;border:0;accent-color:var(--beet)}
+.avs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.avs button{width:46px;height:46px;padding:0;font-size:26px;line-height:1;display:grid;place-items:center;border:2px solid transparent;background:var(--soft)}.avs button[aria-pressed=true]{border-color:var(--beet2)}.avs i{width:28px;height:28px;border-radius:50%}
+.nurleser{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;overflow:hidden}.nurleser:focus-visible+*{outline:3px solid var(--gelb)}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px;margin:auto}
 nav button{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;border-radius:0;font-size:13px;color:var(--mut)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -69,9 +72,9 @@ ul{margin:0;padding-left:20px}[hidden]{display:none!important}
 <nav aria-label="Bereiche"><div id="nav"></div></nav>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="wissen.js?v=1.8.0"></script>
-<script src="lexikon.js?v=1.8.0"></script>
-<script src="scan.js?v=1.8.0"></script>
-<script src="app.js?v=1.8.0"></script>
+<script src="wissen.js?v=1.9.0"></script>
+<script src="lexikon.js?v=1.9.0"></script>
+<script src="scan.js?v=1.9.0"></script>
+<script src="app.js?v=1.9.0"></script>
 </body>
 </html>
