@@ -15,7 +15,8 @@ Ausgenommen sind Teile anderer Urheber:
   (BLS), Version 4.0, https://www.blsdb.de, Lizenz CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Änderungen: Auszug von
   41 Nährstoffen, Einheiten umgerechnet, Werte gerundet, Spuren und Werte
-  unter der Nachweisgrenze als 0. Nicht vom Max Rubner-Institut herausgegeben.
+  unter der Nachweisgrenze als 0. Die Nährwerte in gerichte.csv sind daraus
+  für eigene Rezepte berechnet. Nicht vom Max Rubner-Institut herausgegeben.
 - figtree.woff2, gabarito.woff2: SIL Open Font License 1.1,
   siehe SCHRIFTEN-LICENSE.txt.
 - Ordner ocr (Tesseract.js, Tesseract und deutsche Sprachdaten): Apache License 2.0,

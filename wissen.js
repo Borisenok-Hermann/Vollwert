@@ -268,7 +268,7 @@ P163000|Pils|500|1 Flasche
 P163100|Pils, alkoholfrei|500|1 Flasche
 P2A3000|Rotwein, trocken|200|1 Glas`.split('\n').map(z => { const [c, n, g, p] = z.split('|'); return {c, n, g: +g, p}; });
 
-const AUCH = {huttenkase: 'korniger frischkase', brokkoli: 'broccoli', nudeln: 'teigwaren', nudel: 'teigwaren', spaghetti: 'teigwaren', pasta: 'teigwaren', mohre: 'karotte', mohren: 'karotte', semmel: 'brotchen', topfen: 'quark', tworog: 'quark', smetana: 'saure sahne', gretschka: 'buchweizen', borscht: 'borschtsch', bulette: 'frikadelle', apfelsine: 'orange', eier: 'ei', schinken: 'schinken', hackfleisch: 'hack', putenbrust: 'pute brust', hahnchenbrust: 'hahnchen brust', leitungswasser: 'trinkwasser', pelmeni: 'tortellini fleischfullung', chips: 'chips', porree: 'lauch', kartoffelbrei: 'kartoffelpuree', schnitzel: 'schnitzel'};
+const AUCH = {huttenkase: 'korniger frischkase', brokkoli: 'broccoli', nudeln: 'teigwaren', nudel: 'teigwaren', spaghetti: 'teigwaren', pasta: 'teigwaren', mohre: 'karotte', mohren: 'karotte', semmel: 'brotchen', topfen: 'quark', tworog: 'quark', smetana: 'saure sahne', gretschka: 'buchweizen', bulette: 'frikadelle', apfelsine: 'orange', eier: 'ei', schinken: 'schinken', hackfleisch: 'hack', putenbrust: 'pute brust', hahnchenbrust: 'hahnchen brust', leitungswasser: 'trinkwasser', chips: 'chips', porree: 'lauch', kartoffelbrei: 'kartoffelpuree', schnitzel: 'schnitzel'};
 
 // Präparate-Vorlagen: Mengen je Tagesdosis
 const PRAEP = [
@@ -277,6 +277,7 @@ const PRAEP = [
   {name: 'Omega-3 (Fisch- oder Algenöl)', w: {epadha: .25}}, {name: 'Vitamin C', w: {vc: 100}}];
 
 const QUELLEN = [
+  ['Gerichte aus aller Welt: eigene Rezepte von Vollwert, Nährwerte daraus mit dem BLS 4.0 berechnet. Richtwerte, keine Messwerte.', 'https://www.blsdb.de'],
   ['Lebensmittel und Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0, Lizenz CC BY 4.0. Auszug, Einheiten umgerechnet; Spuren zählen als 0.', 'https://www.blsdb.de'],
   ['Produkte per Barcode: Open Food Facts, Lizenz ODbL. Die Angaben tragen Freiwillige ein.', 'https://de.openfoodfacts.org'],
   ['Vitamine, Tagesbedarf nach DGE/ÖGE', 'https://www.gesundheit.gv.at/leben/ernaehrung/info/tagesbedarf-vitamine.html'],

@@ -10,7 +10,7 @@ const heute = () => iso(new Date()), datum = s => { const [y, m, d] = s.split('-
 const plus = (s, n) => { const d = datum(s); d.setDate(d.getDate() + n); return iso(d); };
 const dkurz = s => datum(s).toLocaleDateString('de-DE', {day: 'numeric', month: 'short', year: s.slice(0, 4) === heute().slice(0, 4) ? undefined : 'numeric'});
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ßłıœæøқғңұүһөәі]/g, c => ({ß: 'ss', ł: 'l', ı: 'i', œ: 'o', æ: 'a', ø: 'o', қ: 'к', ғ: 'г', ң: 'н', ұ: 'у', ү: 'у', һ: 'х', ө: 'о', ә: 'а', і: 'и'})[c]);
 const klon = o => JSON.parse(JSON.stringify(o));
 const WEB = !window.claude?.use, VERSION = new URL(document.currentScript.src).searchParams.get('v') ?? ''; // WEB: eigene Adresse statt Claude; Version steht in index.html
 const MAHL = [['f', 'Frühstück'], ['m', 'Mittagessen'], ['a', 'Abendessen'], ['s', 'Snacks und Getränke']];
@@ -88,11 +88,13 @@ async function ladeLebensmittel() {
   const zeilen = t.trim().split('\n'); FELD = zeilen[0].split(';').slice(2);
   const teile = s => { if (!s.includes('"')) return s.split(';'); const o = []; let f = '', q = false; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '"') { if (q && s[i + 1] === '"') { f += c; i++; } else q = !q; } else if (c === ';' && !q) { o.push(f); f = ''; } else f += c; } o.push(f); return o; };
   LM = zeilen.slice(1).map(s => { const a = teile(s), o = {c: a[0], n: a[1], r: a, s: norm(a[1] + ' ' + (BEK[a[0]]?.n ?? ''))}; NACH[o.c] = o; return o; });
+  // Gerichte: aus Rezepten berechnet. Fehlt die Datei, läuft die App ohne sie weiter.
+  try { const g = await fetch('gerichte.csv'); if (g.ok) (await g.text()).trim().split('\n').slice(1).forEach(s => { const a = teile(s), o = {c: a[0], n: a[1], r: ['', '', ...a.slice(8)], s: norm([a[1], a[2], a[3]].join(' ')), t: norm(a[1] + ', ' + a[2]), o: a[2], k: a[4], p: [+a[5], a[6]], z: a[7]}; LM.push(o); NACH[o.c] = o; }); } catch {}
 }
 const werte = c => { const l = NACH[c]; if (!l) return null; if (!l.w) { l.w = {}; FELD.forEach((k, i) => { const v = l.r[i + 2]; l.w[k] = v === '' || v == null ? null : +v; }); l.r = null; } return l.w; };
 const anzeigename = c => BEK[c]?.n ?? NACH[c]?.n ?? 'Unbekannt';
 function portion(c) {
-  const b = BEK[c]; if (b) return [b.g, b.p];
+  const b = BEK[c]; if (b) return [b.g, b.p]; if (NACH[c]?.p) return NACH[c].p;
   const n = NACH[c]?.n ?? '', g = c[0];
   if (/^P5/.test(c)) return [20, '1 Glas']; if (/^P2/.test(c)) return [200, '1 Glas']; if (g === 'P') return [330, '1 Flasche'];
   if (g === 'N' || /drink|saft$/i.test(n) || /^M1[15]/.test(c)) return [200, '1 Glas'];
@@ -105,7 +107,7 @@ function suche(q, max = 40) {
   const w = norm(q).split(/[\s,]+/).filter(Boolean).flatMap(t => (AUCH[t] ?? t).split(' ')); if (!w.length) return [];
   const ganz = norm(q).trim(), tr = [];
   for (const l of LM) { if (!w.every(t => l.s.includes(t))) continue;
-    let p = l.n.length; const b = BEK[l.c]; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
+    let p = l.n.length; const b = BEK[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + w[0]) ? -75 : (' ' + l.t).includes(' ' + w[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
     if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^a-z0-9]/g, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
 }
@@ -274,13 +276,13 @@ const wert = id => $('#' + id)?.value.trim() ?? '';
 const NEU = {m: 'f'};
 const FEN = {
   neu({m = 'f'}) {
-    NEU.m = m;
-    return {t: MAHL.find(a => a[0] === m)[1], h: `<input id="such" type="search" placeholder="Lebensmittel suchen, z. B. Haferflocken" aria-label="Lebensmittel suchen" autocomplete="off">${WEB ? '<div class="knopfe" style="margin:0"><button class="sek" data-a="scan">Barcode scannen</button></div>' : ''}${kannKI ? `<div class="knopfe" style="margin:0"><button class="sek" data-a="ki" data-v="mahl">${kannBild ? 'Beschreiben oder fotografieren' : 'Mahlzeit beschreiben'}</button></div>` : ''}<div id="treffer"></div>`, nach() { $('#such').oninput = treffer; treffer(); }};
+    NEU.m = m; NEU.k = '';
+    return {t: MAHL.find(a => a[0] === m)[1], h: `<input id="such" type="search" placeholder="Suchen, z. B. Apfel oder Плов" aria-label="Lebensmittel suchen" autocomplete="off">${WEB ? '<div class="knopfe" style="margin:0"><button class="sek" data-a="scan">Barcode scannen</button></div>' : ''}${kannKI ? `<div class="knopfe" style="margin:0"><button class="sek" data-a="ki" data-v="mahl">${kannBild ? 'Beschreiben oder fotografieren' : 'Mahlzeit beschreiben'}</button></div>` : ''}<div id="treffer"></div>`, nach() { $('#such').oninput = treffer; treffer(); }};
   },
   menge({c, id, eig}) {
     const e = id && tagVon(sicht.tag).e.find(x => x.id === id), eg = eig && basis().eigene.find(x => x.id === eig); if (id && !e) return null;
     const code = e ? e.c : c, name = e ? e.n : eg ? eg.n : anzeigename(c), w = e ? eWerte(e) : eg ? eg.v : werte(c), [g, pn] = eg ? [eg.p || 100, '1 Portion'] : code && NACH[code] ? portion(code) : [e?.g ?? 100, '1 Portion'], fav = basis().fav.includes(code);
-    return {t: esc(name), h: `<p class="leise">${code && BEK[code] ? esc(NACH[code].n) + '. ' : ''}${z(w.kcal, 0)} kcal je 100 g</p><div class="zwei">${feld('g', 'Menge in Gramm oder ml', kommav(e ? e.g : g))}${sel('m', 'Mahlzeit', MAHL, e ? e.m : NEU.m)}</div><div class="knopfe" style="margin:0">${[.5, 1, 1.5, 2].map(f => `<button class="sek" data-a="port" data-v="${g * f}">${f === 1 ? pn : z(f) + ' ×'}</button>`).join('')}<button class="sek" data-a="port" data-v="100">100 g</button></div><div id="vor" aria-live="polite"></div><div class="knopfe"><button class="pri" style="flex:1" data-a="${e ? 'aendern' : 'dazu'}">${e ? 'Speichern' : 'Eintragen'}</button>${e ? '<button class="sek" data-a="weg">Löschen</button>' : code ? `<button class="sek" data-a="fav" data-v="${code}">${fav ? 'Favorit entfernen' : 'Als Favorit'}</button>` : ''}</div>`,
+    return {t: esc(name), h: `<p class="leise">${code && BEK[code] ? esc(NACH[code].n) + '. ' : ''}${NACH[code]?.o ? esc(NACH[code].o) + '. ' : ''}${z(w.kcal, 0)} kcal je 100 g</p>${NACH[code]?.z ? `<p class="leise">Typisches Rezept: ${esc(NACH[code].z)}. Deins kann abweichen.</p>` : ''}<div class="zwei">${feld('g', 'Menge in Gramm oder ml', kommav(e ? e.g : g))}${sel('m', 'Mahlzeit', MAHL, e ? e.m : NEU.m)}</div><div class="knopfe" style="margin:0">${[.5, 1, 1.5, 2].map(f => `<button class="sek" data-a="port" data-v="${g * f}">${f === 1 ? pn : z(f) + ' ×'}</button>`).join('')}<button class="sek" data-a="port" data-v="100">100 g</button></div><div id="vor" aria-live="polite"></div><div class="knopfe"><button class="pri" style="flex:1" data-a="${e ? 'aendern' : 'dazu'}">${e ? 'Speichern' : 'Eintragen'}</button>${e ? '<button class="sek" data-a="weg">Löschen</button>' : code ? `<button class="sek" data-a="fav" data-v="${code}">${fav ? 'Favorit entfernen' : 'Als Favorit'}</button>` : ''}</div>`,
       nach() { const f = () => { const m = zahl(wert('g')) || 0, v = k => (w[k] || 0) * m / 100, top = RAD.map(k => [k, v(k) / ref(k)]).filter(a => a[1] >= .1).sort((a, b) => b[1] - a[1]).slice(0, 6); $('#vor').innerHTML = `<div class="zeile"><span>Energie</span><b>${z(v('kcal'), 0)} kcal</b></div><div class="zeile"><span>Eiweiß, Fett, Kohlenhydrate</span><b>${z(v('ew'), 1)} / ${z(v('fett'), 1)} / ${z(v('kh'), 1)} g</b></div>${top.map(a => `<div class="nz"><span>${NAEHR[a[0]].n}</span><span>${Math.round(a[1] * 100)} % vom Tag</span><div class="balken" style="--f:${FARBE[NAEHR[a[0]].grp]}"><i style="width:${Math.min(100, a[1] * 100)}%"></i></div></div>`).join('')}`; }; $('#g').oninput = f; f(); }};
   },
   naehr({k}) {
@@ -322,11 +324,13 @@ const FEN = {
 };
 function treffer() {
   const q = wert('such'), b = basis(), el = $('#treffer'); if (!el) return;
-  const zl = c => `<button class="zeile" data-a="menge" data-v="${c}"><span>${esc(anzeigename(c))}${BEK[c] ? '' : ''}<small>${portion(c)[1]}, ${portion(c)[0]} g</small></span><b>${z(werte(c).kcal * portion(c)[0] / 100, 0)} kcal</b></button>`;
+  const zl = c => `<button class="zeile" data-a="menge" data-v="${c}"><span>${esc(anzeigename(c))}<small>${NACH[c]?.o ? esc(NACH[c].o.split(', ')[0]) + ' · ' : ''}${portion(c)[1]}, ${portion(c)[0]} g</small></span><b>${z(werte(c).kcal * portion(c)[0] / 100, 0)} kcal</b></button>`;
   const eg = b.eigene.filter(e => norm(e.n).includes(norm(q))).map(e => `<button class="zeile" data-a="mengeeig" data-v="${e.id}"><span>${esc(e.n)}<small>eigenes Lebensmittel</small></span><b>${z(e.v.kcal, 0)} kcal/100 g</b></button>`).join(''), ge = b.gerichte.filter(e => norm(e.name).includes(norm(q))).map(g => `<button class="zeile" data-a="gerichtdazu" data-v="${g.id}"><span>${esc(g.name)}<small>Gericht mit ${g.e.length} Zutaten</small></span><b>${z(g.e.reduce((s, e) => s + kcalE(e), 0), 0)} kcal</b></button>`).join('');
+  const LK = [...new Set(LM.filter(l => l.k).map(l => l.k))];
+  if (q.length <= 1 && NEU.k) { el.innerHTML = `<div class="knopfe" style="margin:0 0 8px"><button class="sek" data-a="kueche" data-v="">‹ Zurück</button></div><h3>${esc(NEU.k)}</h3>${LM.filter(l => l.k === NEU.k).map(l => zl(l.c)).join('')}`; return; }
   if (q.length > 1) { const t = suche(q); el.innerHTML = ge + eg + t.map(zl).join('') || `<p>Nichts gefunden. Versuch ein kürzeres Wort oder leg das Lebensmittel selbst an.</p>`; if (!t.length || t.length < 40) el.insertAdjacentHTML('beforeend', '<div class="knopfe"><button class="sek" data-a="eigen">Eigenes Lebensmittel anlegen</button></div>'); return; }
   const fav = b.fav.filter(c => NACH[c]), zul = b.zuletzt.filter(c => NACH[c] && !fav.includes(c)).slice(0, 12), h = {f: ['C133000', 'B271000', 'M141300', 'E111132', 'F503100', 'N410100'], m: ['K120134', 'X820162', 'G312132', 'V416172', 'X572153', 'T410082'], a: ['B101000', 'M402600', 'G561100', 'X214240', 'M711300', 'H960000'], s: ['F110100', 'H120100', 'H210100', 'S500000', 'N120000', 'F514100']}[NEU.m].filter(c => NACH[c]);
-  el.innerHTML = `${ge || eg ? `<h3>Gerichte und Eigenes</h3>${ge}${eg}<br>` : ''}${fav.length ? `<h3>Favoriten</h3>${fav.map(zl).join('')}<br>` : ''}${zul.length ? `<h3>Zuletzt</h3>${zul.map(zl).join('')}<br>` : ''}${fav.length + zul.length < 6 ? `<h3>Oft gegessen</h3>${h.map(zl).join('')}` : ''}`;
+  el.innerHTML = `${ge || eg ? `<h3>Gerichte und Eigenes</h3>${ge}${eg}<br>` : ''}${fav.length ? `<h3>Favoriten</h3>${fav.map(zl).join('')}<br>` : ''}${zul.length ? `<h3>Zuletzt</h3>${zul.map(zl).join('')}<br>` : ''}${fav.length + zul.length < 6 ? `<h3>Oft gegessen</h3>${h.map(zl).join('')}<br>` : ''}${LK.length ? `<h3>Gerichte nach Region</h3><div class="knopfe">${LK.map(k => `<button class="sek" data-a="kueche" data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}`;
 }
 function bericht() {
   const p = P(), a = schnitt(14), b = basis(), zi = ziele(), o = [`Vollwert, Bericht vom ${datum(heute()).toLocaleDateString('de-DE')}`, 'Selbst erfasste Daten, keine Diagnose.', ...(personen().length > 1 ? ['Profil: ' + person().name] : []), '']; if (b.profil) o.push(`${p.sex === 'w' ? 'Frau' : 'Mann'}, ${p.alter} Jahre, ${z(p.gr, 0)} cm, ${z(p.kg, 1)} kg, BMI ${z(zi.bmi, 1)}`);
@@ -472,6 +476,7 @@ const A = {
   kopie() { const l = klon(tagVon(plus(sicht.tag, -1)).e).map(e => ({...e, id: uid()})); eintragen(l, 'Mahlzeiten übernommen'); },
   wasser(v) { setzTag(t => { t.w = Math.max(0, (t.w || 0) + +v); }); }, nimm(v, el) { if (!setzTag(t => { if (el.checked) t.s[v] = 1; else delete t.s[v]; })) el.checked = !el.checked; },
   gerichtok(m) { const name = wert('gn'); if (!name) return toast('Bitte einen Namen eintragen.'); const e = klon(tagVon(sicht.tag).e.filter(x => x.m === m)); if (setzBasis(b => b.gerichte.unshift({id: uid(), name, e}))) { zu(); toast('Gericht gemerkt'); } },
+  kueche(k) { NEU.k = k; treffer(); dlg.scrollTop = 0; $('#treffer').parentElement.scrollTop = 0; },
   gerichtdazu(id) { const g = basis().gerichte.find(x => x.id === id); eintragen(klon(g.e).map(e => ({...e, id: uid(), m: NEU.m})), `${g.name} eingetragen`); },
   weggericht(id) { const vor = klon(basis()); if (setzBasis(b => { b.gerichte = b.gerichte.filter(g => g.id !== id); })) toast('Gericht gelöscht', 'Rückgängig', () => setze('basis', vor)); },
   koerperok() { const v = {}; for (const [k, a, b] of [['kg', 25, 350], ['bauch', 40, 250], ['rrs', 50, 280], ['rrd', 30, 180], ['puls', 25, 240]]) { const r = wert('k-' + k), n = zahl(r); if (r && (n == null || n < a || n > b)) return toast(`Bitte prüfen: ${r} liegt außerhalb von ${a} bis ${b}.`); v[k] = n; } if (setzTag(t => { for (const k in v) if (v[k] == null) delete t[k]; else t[k] = v[k]; })) { zu(); if (v.rrs >= 180 || v.rrd >= 120) toast('Sehr hoher Blutdruck. Nach 5 Minuten Ruhe neu messen. Bleibt er so, heute noch ärztlich klären, bei Beschwerden 112.'); } },
