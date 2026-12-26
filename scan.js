@@ -1,3 +1,4 @@
+/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 'use strict';
 /* Texterkennung auf dem Gerät (Tesseract) und Auswertung von Befunden, Vitaminpackungen und Nährwerttabellen.
    lies(): Foto → Zeilen {text, bild}; befund()/packung()/naehrwerte(): Zeilen → Werte mit Bildausschnitt als Beleg. */

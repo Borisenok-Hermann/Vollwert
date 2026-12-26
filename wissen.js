@@ -1,3 +1,4 @@
+/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 'use strict';
 /* Fachwissen der App: Nährstoffe, Blutwerte, Schnellauswahl. Quellen stehen in QUELLEN. */
 

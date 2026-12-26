@@ -21,3 +21,18 @@ Ausgenommen sind Teile anderer Urheber:
 - Ordner ocr (Tesseract.js, Tesseract und deutsche Sprachdaten): Apache License 2.0,
   siehe ocr/LICENSE.txt.
 - zxing.min.js: Apache License 2.0, siehe ZXING-LICENSE.txt.
+
+----------------------------------------------------------------------
+
+Copyright (c) 2026 Dennis Hermann. All rights reserved.
+
+No part of Vollwert (source code, graphics, app icon, texts) may be copied,
+modified, redistributed, published, sold or used in other projects without
+prior written permission. Using it at the official address above is permitted
+free of charge. Statutory rights and rights granted to GitHub users under the
+GitHub Terms of Service are unaffected.
+
+Third-party parts are excluded and keep their own licenses: lebensmittel.csv
+(Max Rubner-Institut, BLS 4.0, CC BY 4.0, modified), figtree.woff2 and
+gabarito.woff2 (SIL Open Font License 1.1), the ocr folder and zxing.min.js
+(Apache License 2.0).

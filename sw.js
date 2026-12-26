@@ -1,3 +1,4 @@
+/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 // Offline-Speicher: Seite und Code erst aus dem Netz, große feste Dateien erst aus dem Speicher.
 const C = 'vollwert-v1', FEST = /\/(lebensmittel\.csv|ocr\/.+|zxing\.min\.js|[a-z]+\.woff2|icon-\d+\.png)$/;
 const F = ['./', 'app.js', 'wissen.js', 'scan.js', 'lebensmittel.csv', 'zxing.min.js', 'manifest.webmanifest', 'figtree.woff2', 'gabarito.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
