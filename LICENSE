@@ -20,6 +20,7 @@ Ausgenommen sind Teile anderer Urheber:
   siehe SCHRIFTEN-LICENSE.txt.
 - Ordner ocr (Tesseract.js, Tesseract und deutsche Sprachdaten): Apache License 2.0,
   siehe ocr/LICENSE.txt.
+- Ordner pdf (PDF.js): Apache License 2.0, siehe pdf/LICENSE.txt.
 - zxing.min.js: Apache License 2.0, siehe ZXING-LICENSE.txt.
 
 ----------------------------------------------------------------------
@@ -34,5 +35,5 @@ GitHub Terms of Service are unaffected.
 
 Third-party parts are excluded and keep their own licenses: lebensmittel.csv
 (Max Rubner-Institut, BLS 4.0, CC BY 4.0, modified), figtree.woff2 and
-gabarito.woff2 (SIL Open Font License 1.1), the ocr folder and zxing.min.js
+gabarito.woff2 (SIL Open Font License 1.1), the ocr and pdf folders and zxing.min.js
 (Apache License 2.0).

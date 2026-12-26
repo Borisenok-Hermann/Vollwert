@@ -4,7 +4,7 @@ Ernährungstagebuch als Web-App: Essen eintragen, Vitamine und Mineralstoffe mit
 
 - 7.140 Lebensmittel aus dem Bundeslebensmittelschlüssel 4.0
 - Barcode-Scanner mit Produktdaten von Open Food Facts
-- Laborbefund, Vitaminpackung und Nährwerttabelle scannen, die Texterkennung läuft auf dem Gerät
+- Laborbefund auch als PDF, Vitaminpackung und Nährwerttabelle scannen, die Texterkennung läuft auf dem Gerät
 - 41 Blutwerte mit Einordnung, Verlauf und Umrechnung der Einheiten
 - Tagesbedarf nach 8 Ländern und Regionen umschaltbar, mit Vergleich je Nährstoff
 - Mehrere Profile mit getrennten Daten, Mahlzeiten lassen sich für andere mit eintragen

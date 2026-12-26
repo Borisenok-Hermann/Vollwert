@@ -78,8 +78,8 @@ const SCAN = (() => {
 
   /* ---------- Bild ---------- */
   const bildVon = f => new Promise((ok, nein) => { const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 1e3); }; i.onerror = () => { URL.revokeObjectURL(u); nein({code: 'image_rejected'}); }; i.src = u; });
-  function vorbereiten(img) { // Graustufen, Schatten ausgleichen
-    const b = img.naturalWidth, h = img.naturalHeight, f = Math.max(b, h) > 2400 ? 2400 / Math.max(b, h) : Math.max(b, h) < 1500 ? 1500 / Math.max(b, h) : 1, c = document.createElement('canvas'); const B = c.width = Math.round(b * f), H = c.height = Math.round(h * f);
+  function vorbereiten(img) { // Graustufen, Schatten ausgleichen; img = Bild oder Canvas
+    const b = img.naturalWidth || img.width, h = img.naturalHeight || img.height, f = Math.max(b, h) > 2400 ? 2400 / Math.max(b, h) : Math.max(b, h) < 1500 ? 1500 / Math.max(b, h) : 1, c = document.createElement('canvas'); const B = c.width = Math.round(b * f), H = c.height = Math.round(h * f);
     const x = c.getContext('2d', {willReadFrequently: true}); x.fillStyle = '#fff'; x.fillRect(0, 0, B, H); x.drawImage(img, 0, 0, B, H); const farbe = document.createElement('canvas'); farbe.width = B; farbe.height = H; farbe.getContext('2d').drawImage(c, 0, 0);
     const d = x.getImageData(0, 0, B, H), p = d.data, S = new Float64Array((B + 1) * (H + 1)), g = new Uint8Array(B * H), R = Math.round(Math.max(B, H) / 40);
     for (let y = 0, i = 0; y < H; y++) { let z = 0; for (let q = 0; q < B; q++, i++) { const v = g[i] = (p[i * 4] * 77 + p[i * 4 + 1] * 150 + p[i * 4 + 2] * 29) >> 8; z += v; S[(y + 1) * (B + 1) + q + 1] = S[y * (B + 1) + q + 1] + z; } }
@@ -87,21 +87,42 @@ const SCAN = (() => {
     x.putImageData(d, 0, 0); return {c, farbe};
   }
   const lade = src => new Promise((ok, nein) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); nein({code: 'laden'}); }; document.head.append(s); });
+  // Ausschnitt einer Zeile, Wörter eng nebeneinander, damit er auf dem Handy lesbar bleibt
+  const mitBild = (z, farbe) => Object.defineProperty(z, 'bild', {get() { if (z._ == null) {
+    const l = z.w.length ? z.w : [z.b], r = 5, lu = 22, H = Math.max(...l.map(q => q.y1 - q.y0)) + 2 * r, B = l.reduce((q, a) => q + a.x1 - a.x0 + 2 * r + lu, 0), m = Math.min(2, 900 / B), s = document.createElement('canvas'), x = s.getContext('2d'); s.width = B * m; s.height = H * m; x.fillStyle = '#fff'; x.fillRect(0, 0, s.width, s.height); let p = 0;
+    for (const a of l) { const mitte = (a.y0 + a.y1) / 2, bb = a.x1 - a.x0 + 2 * r; x.drawImage(farbe, a.x0 - r, mitte - H / 2, bb, H, p * m, 0, bb * m, H * m); p += bb + lu; } z._ = s.toDataURL('image/jpeg', .8); } return z._; }});
+
+  /* ---------- PDF: Text direkt lesen, eingescannte Seiten als Bild ---------- */
+  const istPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name ?? '');
+  async function pdfSeiten(f, max, stop = () => {}) {
+    if (!window.pdfjsLib) await lade('pdf/pdf.min.js'); pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('pdf/pdf.worker.min.js', location.href).href;
+    const auf = pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false, useSystemFonts: true}), erg = []; let d;
+    try { d = await auf.promise; } catch (e) { throw {code: e?.name === 'PasswordException' ? 'pdf_passwort' : 'pdf_kaputt'}; }
+    try { for (let i = 1; i <= Math.min(d.numPages, max); i++) { stop(); const s = await d.getPage(i), v1 = s.getViewport({scale: 1}), v = s.getViewport({scale: Math.min(3, 2000 / Math.max(v1.width, v1.height))}), c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await s.render({canvasContext: x, viewport: v}).promise;
+      const teile = (await s.getTextContent()).items.filter(q => q.str?.trim()).map(q => { const [px, py] = v.convertToViewportPoint(q.transform[4], q.transform[5]), h = (q.height || Math.hypot(q.transform[2], q.transform[3])) * v.scale; return {t: q.str, x0: px, x1: px + q.width * v.scale, y0: py - h, y1: py + h * .25, m: py - h * .4, h}; }).sort((a, b) => a.m - b.m), zeilen = [];
+      for (const q of teile) { const z = zeilen.find(l => Math.abs(l.m - q.m) < Math.min(l.h, q.h) * .5); if (z) z.l.push(q); else zeilen.push({m: q.m, h: q.h, l: [q]}); }
+      erg.push({c, zeilen: zeilen.map(z => { z.l.sort((a, b) => a.x0 - b.x0); let t = ''; z.l.forEach((q, j) => { const v0 = z.l[j - 1]; t += (v0 && q.x0 - v0.x1 > q.h * .12 ? (q.x0 - v0.x1 > q.h ? '   ' : ' ') : '') + q.t; }); return mitBild({text: t, w: z.l, b: null}, c); })}); s.cleanup(); }
+      return {seiten: erg, mehr: d.numPages > max}; } finally { d.destroy(); }
+  }
+  async function pdfBilder(f, max) { const {seiten} = await pdfSeiten(f, max); return Promise.all(seiten.map(s => new Promise(ok => s.c.toBlob(ok, 'image/jpeg', .9)))); }
+
   async function lies(dateien, {melde, signal, gut}) {
-    if (!window.Tesseract) await lade('ocr/tesseract.min.js'); const basis = new URL('ocr/', location.href).href, stop = () => { if (signal.aborted) throw {code: 'cancelled'}; }; let w, teil = 0;
+    const basis = new URL('ocr/', location.href).href, stop = () => { if (signal.aborted) throw {code: 'cancelled'}; }; let w, teil = 0, anzahl = 1;
     const ab = new Promise((_, nein) => signal.addEventListener('abort', () => nein({code: 'cancelled'}))); ab.catch(() => {});
-    const erg = []; try {
-      const start = Tesseract.createWorker('deu', 1, {workerPath: basis + 'worker.min.js', corePath: basis + 'tesseract-core-simd-lstm.wasm.js', langPath: basis, workerBlobURL: false, cacheMethod: 'none', logger: m => { if (m.status === 'recognizing text') melde(`Liest … ${Math.round((teil + m.progress) / dateien.length * 100)} %`); }});
+    const erg = [], bilder = [];
+    for (const f of dateien) { stop(); if (!istPdf(f)) { bilder.push(f); continue; } melde('PDF wird gelesen …'); const {seiten} = await Promise.race([pdfSeiten(f, 12, stop), ab]);
+      const mitText = seiten.some(s => gut(s.zeilen) > 0); for (const s of seiten) if (mitText || s.zeilen.length > 25) erg.push(...s.zeilen); else bilder.push(s.c); }
+    anzahl = bilder.length; if (!anzahl) return erg;
+    try {
+      if (!window.Tesseract) await lade('ocr/tesseract.min.js');
+      const start = Tesseract.createWorker('deu', 1, {workerPath: basis + 'worker.min.js', corePath: basis + 'tesseract-core-simd-lstm.wasm.js', langPath: basis, workerBlobURL: false, cacheMethod: 'none', logger: m => { if (m.status === 'recognizing text') melde(`Liest … ${Math.round((teil + m.progress) / anzahl * 100)} %`); }});
       start.then(q => { if (signal.aborted) q.terminate(); }).catch(() => {}); w = await Promise.race([start, ab]);
-      for (const f of dateien) { const {c, farbe} = vorbereiten(await bildVon(f)); let best = [];
+      for (const f of bilder) { const {c, farbe} = vorbereiten(f instanceof HTMLCanvasElement ? f : await bildVon(f)); let best = [];
         for (const psm of ['6', '4']) { stop(); await w.setParameters({tessedit_pageseg_mode: psm, preserve_interword_spaces: '1'}); const {data} = await Promise.race([w.recognize(c, {}, {blocks: true, text: false}), ab]);
           const l = (data.blocks ?? []).flatMap(b => b.paragraphs.flatMap(p => p.lines)).map(z => ({text: z.text, b: z.bbox, w: (z.words ?? []).map(q => q.bbox)})); if (!best.length || gut(l) > gut(best)) best = l; if (gut(best) >= 3) break; }
-        for (const z of best) { if (z.text.trim().length < 4) continue; Object.defineProperty(z, 'bild', {get() { if (z._ == null) { // Wörter eng nebeneinander, damit der Ausschnitt auf dem Handy lesbar bleibt
-          const l = z.w.length ? z.w : [z.b], r = 5, lu = 22, H = Math.max(...l.map(q => q.y1 - q.y0)) + 2 * r, B = l.reduce((q, a) => q + a.x1 - a.x0 + 2 * r + lu, 0), m = Math.min(2, 900 / B), s = document.createElement('canvas'), x = s.getContext('2d'); s.width = B * m; s.height = H * m; x.fillStyle = '#fff'; x.fillRect(0, 0, s.width, s.height); let p = 0;
-          for (const a of l) { const mitte = (a.y0 + a.y1) / 2, bb = a.x1 - a.x0 + 2 * r; x.drawImage(farbe, a.x0 - r, mitte - H / 2, bb, H, p * m, 0, bb * m, H * m); p += bb + lu; } z._ = s.toDataURL('image/jpeg', .8); } return z._; }}); erg.push(z); }
-        teil++; }
+        for (const z of best) if (z.text.trim().length > 3) erg.push(mitBild(z, farbe)); teil++; }
     } finally { w?.terminate(); }
     return erg;
   }
-  return {lies, befund, packung, naehrwerte};
+  return {lies, istPdf, pdfBilder, befund, packung, naehrwerte};
 })();
