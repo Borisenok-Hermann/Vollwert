@@ -1,0 +1,50 @@
+/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
+/* Gestaltung im Stil von iOS 26: Karten auf ruhigem Grund, Bedienelemente aus Glas */
+:root{--text:-apple-system,BlinkMacSystemFont,Figtree,system-ui,sans-serif;--kopf:-apple-system,BlinkMacSystemFont,Gabarito,system-ui,sans-serif;--rund:ui-rounded,-apple-system,Gabarito,system-ui,sans-serif;
+--bg:light-dark(#f4f1f4,#0c0709);--karte:light-dark(#fff,#1e171b);--blatt0:light-dark(#f9f7f9,#1a1317);--ink:light-dark(#1c1016,#f7f0f3);--mut:light-dark(#6b5b63,#b3a2aa);--line:light-dark(#3c0a2218,#ffffff1c);--soft:light-dark(#7a124012,#ffffff17);--feld:light-dark(#76607014,#ffffff14);--beet:light-dark(#a3154f,#bf1e60);--beet2:light-dark(#a3154f,#ff94bb);--plate:light-dark(#fff,#241b20);--rim:light-dark(#f0e8ec,#3a2c33);--track:light-dark(#efe8ec,#37292f);
+--glas:light-dark(#ffffff94,#3a2c3380);--glasrand:light-dark(#fffffff0,#ffffff3d);--glaskante:light-dark(#5a0c2f1f,#00000080);--glasschatten:0 1px 2px #0000000d,0 10px 34px light-dark(#4a0a2a24,#00000080)}
+html{background:var(--bg)}
+body{position:relative;font-family:var(--text);letter-spacing:-.01em;background:radial-gradient(420px 380px at 96% 32%,light-dark(#ff5c9a2b,#d81b6033),#0000 70%),radial-gradient(420px 420px at 0% 62%,light-dark(#ffb02026,#c26a0024),#0000 70%),radial-gradient(420px 360px at 88% 100%,light-dark(#5a6bff24,#3f51ff2b),#0000 70%),var(--bg)}
+h1,h2,h3{font-family:var(--kopf);letter-spacing:-.022em}h2{font-size:21px}h3{font-size:17px}
+.glas,nav,#wer,.tagwahl button,#toast,dialog header button{background:var(--glas);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);box-shadow:inset 0 1px 1px var(--glasrand),inset 0 0 0 .5px var(--glasrand),0 0 0 .5px var(--glaskante),var(--glasschatten)}
+button,.btn{transition:transform .28s cubic-bezier(.3,1.6,.5,1),opacity .2s}button:active,.btn:active{transform:scale(.965)}.zeile:active,.nz:active{transform:none;opacity:.55}
+:focus-visible{outline-color:var(--beet2);outline-width:2px}
+
+/* Kopf und Heute */
+#rolle{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));scrollbar-width:none}#rolle::-webkit-scrollbar{display:none}
+#kopf{background:none;color:var(--ink)}#kopf .wrap{min-height:56px}#kopf h1{font-size:20px}#stand{color:var(--mut);opacity:1}#wer{color:var(--ink);min-height:44px}
+.buehne{background:none;color:var(--ink);padding-bottom:0}.tagwahl{justify-content:space-between}.tagwahl b{font:700 28px/1.1 var(--kopf);letter-spacing:-.025em;min-width:0}.tagwahl button{width:44px;padding:0 0 3px;border-radius:50%;color:var(--beet2)}
+#rad{filter:drop-shadow(0 14px 30px light-dark(#5a0c2f26,#0009))}
+.makros{background:var(--karte);border-radius:26px;padding:16px 18px}.makros b{font-family:var(--rund)}.makros span{color:var(--mut)}.makros span:first-child{color:var(--ink);font-weight:500}.buehne .balken{background:var(--track);margin-top:6px}.buehne .makros div:nth-child(1)>.balken i{background:#e0457b}.buehne .makros div:nth-child(2)>.balken i{background:var(--gelb)}.buehne .makros div:nth-child(3)>.balken i{background:#5a6bf0}
+
+/* Karten */
+.raster{gap:16px;padding-block:18px 8px}.raster>section,.raster>.hinweis,section:has(>div>.kopfz)>div{background:var(--karte);border-radius:26px;padding:18px}
+.raster>section:has(>div>.kopfz){background:none;padding:0;border-radius:0;display:grid;gap:14px;align-content:start}section:has(>div>.kopfz)>div{margin:0!important}
+.raster>section.breit>p,.raster>section.breit>ul{margin-top:8px}.raster>div.breit:not(.hinweis){padding:0 4px}.raster>section>h2+p{margin-top:6px}.raster>div.breit>h2{font-size:32px!important;letter-spacing:-.03em}
+.zeile:last-child,.nz:last-child{border-bottom:0}.zeile b{font-family:var(--rund);font-weight:600}.nz .balken+em{grid-column:1/-1;justify-self:end;text-align:right}
+.hinweis{border-radius:22px;background:var(--soft)}.hinweis.rot,.raster>.hinweis.rot{background:light-dark(#ffe9e7,#4a171b)}.kopfz .leise{font-family:var(--rund)}
+.balken{height:7px}
+
+/* Knöpfe und Felder */
+button,.btn,.pri,.sek{border-radius:99px}.pri,.sek,.btn{min-height:46px;padding-inline:18px;font-weight:600}
+.pri{background:linear-gradient(#ffffff26,#fff0 55%),var(--beet);box-shadow:inset 0 1px 1px #ffffff59,inset 0 0 0 .5px #ffffff2e,0 6px 18px light-dark(#a3154f40,#0006)}.sek{background:var(--soft);color:var(--beet2)}
+.zeile,.nz{border-radius:0}.plus{border-radius:50%;background:var(--soft);font-weight:500;padding-bottom:3px}
+input,select,textarea{border:0;border-radius:14px;background-color:var(--feld);min-height:48px;padding-inline:14px}select{padding-right:34px}input[type=search]{border-radius:99px;padding-inline:18px}input:focus,select:focus,textarea:focus{outline:2px solid var(--beet2);outline-offset:0}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:58px;height:28px;min-height:28px;padding:0;border-radius:99px;background:var(--track);box-shadow:inset 0 0 0 .5px var(--glaskante);position:relative;transition:background .25s;cursor:pointer}input[type=checkbox]::before{content:"";position:absolute;inset:2px auto 2px 2px;width:35px;border-radius:99px;background:#fff;box-shadow:0 1px 4px #0003;transition:transform .32s cubic-bezier(.3,1.4,.5,1)}input[type=checkbox]:checked{background:#34c759}input[type=checkbox]:checked::before{transform:translateX(19px)}
+.wahl{border-radius:99px;background:var(--feld);padding:3px}.wahl button{border-radius:99px}.wahl [aria-pressed=true]{background:light-dark(#fff,#5a4650);color:var(--ink);font-weight:600;box-shadow:0 2px 8px #0000001f}
+.avs button{border-radius:16px}.marke{font-weight:600}.lab{border-color:var(--line);grid-template-columns:minmax(0,1fr) 78px 88px;font-size:14.5px}.lab .ber{grid-template-columns:minmax(0,1fr) 78px 88px}.lab button{text-align:left;border-radius:0}.lab input{padding-inline:10px}.lab select{padding:4px 24px 4px 10px}
+
+/* Untere Leiste: schwebt über dem Inhalt, gehört aber zum Seitenaufbau */
+body::after{content:"";position:absolute;inset:auto 0 0;height:calc(92px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,var(--bg) 88%);pointer-events:none;z-index:4}
+nav{position:absolute;left:14px;right:14px;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 10px));max-width:480px;margin:auto;border:0;border-radius:99px;padding:4px}
+nav div{position:relative;max-width:none}nav div::before{content:"";position:absolute;inset:0 auto 0 0;width:20%;border-radius:99px;background:light-dark(#a3154f1a,#ffffff24);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
+nav button{position:relative;padding:7px 0 6px;font-size:11px;font-weight:500;letter-spacing:-.02em;gap:1px;color:var(--ink);border-radius:99px;min-height:54px}nav [aria-current]{font-weight:600}
+#toast{border-radius:26px;color:var(--ink);background:light-dark(#ffffffd9,#3a2c33e0);bottom:calc(96px + env(safe-area-inset-bottom,0px));padding-left:20px}#toast button{color:var(--beet2);text-decoration:none}
+
+/* Fenster */
+dialog{width:calc(100% - 16px);margin:auto auto 8px;max-height:calc(100% - 28px);border-radius:36px;background:var(--blatt0);box-shadow:0 0 0 .5px var(--glaskante),0 24px 80px #0006;scrollbar-width:none}dialog::-webkit-scrollbar{display:none}
+dialog::backdrop{background:light-dark(#2a0a1959,#000000a6)}@media(min-width:700px){dialog{margin:auto;border-radius:36px}}
+dialog[open]{animation:auf .42s cubic-bezier(.2,1.1,.35,1)}dialog[open]::backdrop{animation:da .3s}@keyframes auf{from{transform:translateY(70px);opacity:0}}@keyframes da{from{opacity:0}}
+dialog header{background:color-mix(in srgb,var(--blatt0) 78%,#0000);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);padding:20px 14px 10px 22px}dialog header::before{content:"";position:absolute;top:7px;left:calc(50% - 18px);width:36px;height:5px;border-radius:9px;background:light-dark(#0000002e,#ffffff47)}
+dialog header button{width:44px;padding:0 0 2px;border-radius:50%;flex:none}dialog .in{padding:6px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glas:light-dark(#fff,#2c2126);--line:light-dark(#00000040,#ffffff50)}}
