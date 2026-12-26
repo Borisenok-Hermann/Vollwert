@@ -1,0 +1,37 @@
+# Vollwert
+
+Ernährungstagebuch als Web-App: Essen eintragen, Vitamine und Mineralstoffe mit dem Tagesbedarf vergleichen, Blutwerte im Verlauf sehen.
+
+- 7.140 Lebensmittel aus dem Bundeslebensmittelschlüssel 4.0
+- Barcode-Scanner mit Produktdaten von Open Food Facts
+- 41 Blutwerte mit Einordnung, Verlauf und Umrechnung der Einheiten
+- Tagesbedarf nach 8 Ländern und Regionen umschaltbar, mit Vergleich je Nährstoff
+- Präparate, Trinken, Gewicht, Blutdruck und ein Bericht für die Praxis
+- Läuft offline und als App auf dem Home-Bildschirm
+- Ohne Konto: Alle Einträge bleiben auf dem Gerät
+
+**Öffnen:** https://borisenok-hermann.github.io/Vollwert/
+
+Die App stellt keine Diagnose und ersetzt keinen ärztlichen Rat.
+
+## Aufbau
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Seite und Aussehen |
+| `app.js` | Funktionen |
+| `wissen.js` | Tagesbedarf, Blutwerte, Schnellauswahl, Quellen |
+| `lebensmittel.csv` | Nährwerte je 100 g |
+
+Kein Build-Schritt.
+
+## Update veröffentlichen
+
+1. In `app.js` die Nummer bei `VERSION` erhöhen.
+2. In `version.json` dieselbe Nummer und unter `neu` einen kurzen Satz eintragen.
+3. Bei neuen Lebensmitteln in `sw.js` den Namen `vollwert-v1` hochzählen.
+4. Pushen. Die App bietet das Update von selbst an.
+
+## Rechte
+
+© 2026 Dennis Hermann. Alle Rechte vorbehalten, siehe [`LICENSE`](LICENSE). Nährwerte, Schriften und Scanner-Bibliothek haben eigene Lizenzen, die dort stehen.

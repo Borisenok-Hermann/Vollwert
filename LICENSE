@@ -1,0 +1,21 @@
+Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten.
+
+Vollwert (Quellcode, Grafiken, App-Icon und Texte) darf ohne vorherige
+schriftliche Erlaubnis des Rechteinhabers weder ganz noch in Teilen kopiert,
+verändert, weiterverbreitet, veröffentlicht, verkauft oder in anderen Projekten
+verwendet werden. Die Nutzung über die offizielle Adresse
+https://borisenok-hermann.github.io/Vollwert/ ist erlaubt und kostenlos.
+
+Gesetzlich erlaubte Nutzungen und die Rechte, die GitHub-Nutzer nach den
+GitHub-Nutzungsbedingungen haben, bleiben unberührt.
+
+Ausgenommen sind Teile anderer Urheber:
+
+- lebensmittel.csv: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel
+  (BLS), Version 4.0, https://www.blsdb.de, Lizenz CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Änderungen: Auszug von
+  41 Nährstoffen, Einheiten umgerechnet, Werte gerundet, Spuren und Werte
+  unter der Nachweisgrenze als 0. Nicht vom Max Rubner-Institut herausgegeben.
+- figtree.woff2, gabarito.woff2: SIL Open Font License 1.1,
+  siehe SCHRIFTEN-LICENSE.txt.
+- zxing.min.js: Apache License 2.0, siehe ZXING-LICENSE.txt.
