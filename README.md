@@ -11,7 +11,7 @@ Ernährungstagebuch als Web-App: Essen eintragen, Vitamine und Mineralstoffe mit
 - Tagesbedarf nach 8 Ländern und Regionen umschaltbar, mit Vergleich je Nährstoff
 - Mehrere Profile mit getrennten Daten, Mahlzeiten lassen sich für andere mit eintragen
 - Glas-Design, hell und dunkel
-- Withings-Uhr über eine eigene Zwischenstation, siehe `withings/ANLEITUNG.md`
+- Withings-Uhr über eine eigene Zwischenstation, ausgeblendet, bis sie eingerichtet ist, siehe `withings/ANLEITUNG.md`
 - Tabletten und Präparate zum Abhaken, Trinken, Gewicht, Blutdruck und ein Bericht für die Praxis
 - Läuft offline und als App auf dem Home-Bildschirm
 - Ohne Konto: Alle Einträge bleiben auf dem Gerät

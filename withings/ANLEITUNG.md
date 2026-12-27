@@ -34,3 +34,7 @@ Das Client Secret gehört nur zu Cloudflare. Nie in dieses Repo, nie in einen Ch
 2. Die Adresse des Workers eintragen.
 3. Auf „Bei Withings anmelden“ tippen, zustimmen und den Code kopieren.
 4. Den Code einfügen und auf „Verbinden“ tippen.
+
+## Uhr in Vollwert einblenden
+
+Die Withings-Uhr ist in der App ausgeblendet. Tippe im Profil ganz unten fünfmal schnell auf „Version“, dann erscheint der Eintrag „Withings-Uhr“. Wo sie schon eingerichtet ist, bleibt sie sichtbar.
