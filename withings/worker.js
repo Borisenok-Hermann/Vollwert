@@ -1,0 +1,76 @@
+/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten, siehe LICENSE. */
+// Zwischenstation zu Withings für einen Cloudflare Worker.
+// Withings erlaubt keine Abrufe aus dem Browser und verlangt ein Geheimnis. Beides erledigt dieser Worker.
+// Er speichert nichts: Der Zugang liegt nur im Gerät, die Messwerte laufen nur durch.
+// Einstellungen im Worker: CLIENT_ID und CLIENT_SECRET (als Geheimnis), beide aus dem Withings-Entwicklerbereich.
+const APP = 'https://borisenok-hermann.github.io', API = 'https://wbsapi.withings.net';
+const KOPF = {'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff'};
+const CORS = {'Access-Control-Allow-Origin': APP, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin'};
+const json = (o, status = 200) => new Response(JSON.stringify(o), {status, headers: {...KOPF, ...CORS, 'Content-Type': 'application/json; charset=utf-8'}});
+const seite = (titel, inhalt, status = 200, extra = {}) => {
+  const n = crypto.randomUUID();
+  return new Response(`<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titel}</title><style nonce="${n}">:root{color-scheme:light dark}body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:480px;margin:auto;padding:32px 20px;background:light-dark(#f6f1f6,#0d070b);color:light-dark(#1c1016,#f9f3f6)}h1{font-size:28px;line-height:1.15}textarea,button{width:100%;box-sizing:border-box;font:inherit;border:0;border-radius:18px;padding:14px}textarea{height:96px;font-size:14px;background:light-dark(#fff,#2a1d25);color:inherit}button{margin-top:12px;background:#0f50c8;color:#fff;font-weight:600;min-height:52px}</style><h1>${titel}</h1>${inhalt.replaceAll('<script>', `<script nonce="${n}">`)}</html>`,
+    {status, headers: {...KOPF, 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${n}'; script-src 'nonce-${n}'; frame-ancestors 'none'; base-uri 'none'`, ...extra}});
+};
+class Fehler extends Error { constructor(art, status) { super(art); this.art = art; this.status = status; } }
+async function ruf(pfad, daten, token) {
+  const a = await fetch(API + pfad, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', ...(token ? {Authorization: 'Bearer ' + token} : {})}, body: new URLSearchParams(daten)});
+  if (!a.ok) throw new Fehler(a.status >= 500 || a.status === 429 ? 'pause' : 'withings', a.status);
+  const j = await a.json(); if (j.status !== 0) throw new Fehler(j.status === 601 ? 'pause' : 'withings', j.status);
+  return j.body;
+}
+const zugang = (env, d) => ruf('/v2/oauth2', {action: 'requesttoken', client_id: env.CLIENT_ID, client_secret: env.CLIENT_SECRET, ...d});
+// Holt alle Seiten einer Liste
+async function alle(pfad, daten, token, feld) {
+  const l = []; let offset = 0, zone;
+  for (let i = 0; i < 12; i++) { const b = await ruf(pfad, offset ? {...daten, offset} : daten, token); l.push(...(b[feld] ?? [])); zone ??= b.timezone; if (!b.more || !b.offset) break; offset = b.offset; }
+  return {l, zone};
+}
+async function holen(token, von, bis) {
+  const T = {}, tag = d => T[d] ??= {}, fehler = [], bereich = {startdateymd: von, enddateymd: bis};
+  const teile = {
+    async aktiv() { const {l} = await alle('/v2/measure', {action: 'getactivity', ...bereich, data_fields: 'steps,hr_average'}, token, 'activities'); for (const a of l) { if (a.steps > 0) tag(a.date).schritte = Math.max(tag(a.date).schritte ?? 0, a.steps); if (a.hr_average > 0) tag(a.date).puls = a.hr_average; } },
+    async schlaf() {
+      const {l} = await alle('/v2/sleep', {action: 'getsummary', ...bereich, data_fields: 'total_sleep_time,lightsleepduration,deepsleepduration,remsleepduration,hr_average'}, token, 'series'), lang = {};
+      for (const s of l) { const d = s.data ?? {}, dauer = d.total_sleep_time || (d.lightsleepduration || 0) + (d.deepsleepduration || 0) + (d.remsleepduration || 0); if (!(dauer > 0)) continue; const t = tag(s.date); t.schlaf = (t.schlaf ?? 0) + dauer / 3600; if (dauer > (lang[s.date] ?? 0)) { lang[s.date] = dauer; if (d.hr_average > 0) t.nacht = d.hr_average; } }
+    },
+    async messung() {
+      const s = Date.parse(von + 'T00:00:00Z') / 1000 - 86400, e = Math.min(Date.parse(bis + 'T00:00:00Z') / 1000 + 2 * 86400, Math.floor(Date.now() / 1000));
+      const {l, zone} = await alle('/measure', {action: 'getmeas', meastypes: '1,9,10,54', category: 1, startdate: s, enddate: e}, token, 'measuregrps');
+      const f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), N = {1: 'kg', 9: 'rrd', 10: 'rrs', 54: 'spo2'};
+      for (const g of l.sort((a, b) => a.date - b.date)) { if (g.attrib === 1) continue; const d = f.format(new Date(g.date * 1000)); if (d < von || d > bis) continue; for (const m of g.measures ?? []) if (N[m.type]) tag(d)[N[m.type]] = m.value * 10 ** m.unit; } // attrib 1: Withings ist unsicher, wer gemessen hat
+    }
+  };
+  await Promise.all(Object.entries(teile).map(async ([k, f]) => { try { await f(); } catch (e) { fehler.push(k); console.log(k, e.art ?? e.message, e.status ?? ''); } }));
+  return {tage: T, fehler};
+}
+const TAG = /^\d{4}-\d\d-\d\d$/;
+export default {
+  async fetch(r, env) {
+    const u = new URL(r.url), rueck = u.origin + '/callback';
+    if (r.method === 'HEAD') return new Response(null, {headers: KOPF});
+    if (r.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
+    if (!env.CLIENT_ID || !env.CLIENT_SECRET) return u.pathname === '/daten' ? json({fehler: 'einrichtung'}, 500) : seite('Fast fertig', `<p>Die Zwischenstation läuft. Es fehlen noch CLIENT_ID und CLIENT_SECRET aus dem Withings-Entwicklerbereich.</p><p>Die Callback-Adresse für Withings:</p><textarea readonly>${rueck}</textarea>`);
+    if (u.pathname === '/start') {
+      const state = crypto.randomUUID();
+      return new Response(null, {status: 302, headers: {...KOPF, Location: 'https://account.withings.com/oauth2_user/authorize2?' + new URLSearchParams({response_type: 'code', client_id: env.CLIENT_ID, scope: 'user.metrics,user.activity', redirect_uri: rueck, state}), 'Set-Cookie': `state=${state}; Path=/callback; Max-Age=900; HttpOnly; Secure; SameSite=Lax`}});
+    }
+    if (u.pathname === '/callback' && u.searchParams.has('code')) {
+      const state = /(?:^|;\s*)state=([\w-]+)/.exec(r.headers.get('Cookie') ?? '')?.[1];
+      if (!state || state !== u.searchParams.get('state')) return seite('Bitte noch einmal', '<p>Die Anmeldung ist abgelaufen. Geh zurück zu Vollwert und tippe wieder auf „Bei Withings anmelden“.</p>', 400);
+      try {
+        const b = await zugang(env, {grant_type: 'authorization_code', code: u.searchParams.get('code'), redirect_uri: rueck});
+        if (!/^[\w.-]+$/.test(b.refresh_token)) throw new Fehler('withings', 0);
+        return seite('Verbunden', `<p>Kopiere den Code und füge ihn in Vollwert ein. Gib ihn niemandem, er öffnet deine Messwerte.</p><textarea id="c" readonly>${b.refresh_token}</textarea><button id="k">Code kopieren</button><script>k.onclick=async()=>{try{await navigator.clipboard.writeText(c.value)}catch{c.select();document.execCommand('copy')}k.textContent='Kopiert. Jetzt zurück zu Vollwert.'}</script>`, 200, {'Set-Cookie': 'state=; Path=/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax'});
+      } catch (e) { console.log('callback', e.status); return seite('Das hat nicht geklappt', `<p>Withings hat die Anmeldung abgelehnt (Fehler ${Number(e.status) || 0}). Prüfe CLIENT_ID und CLIENT_SECRET und versuch es noch einmal.</p>`, 502); }
+    }
+    if (u.pathname === '/daten' && r.method === 'POST') {
+      if (r.headers.get('Origin') !== APP) return json({fehler: 'herkunft'}, 403);
+      let d; try { d = await r.json(); } catch { return json({fehler: 'anfrage'}, 400); }
+      if (typeof d?.token !== 'string' || d.token.length > 300 || !TAG.test(d.von) || !TAG.test(d.bis) || isNaN(Date.parse(d.von)) || isNaN(Date.parse(d.bis)) || d.von > d.bis) return json({fehler: 'anfrage'}, 400);
+      let b; try { b = await zugang(env, {grant_type: 'refresh_token', refresh_token: d.token}); } catch (e) { console.log('zugang', e.status); return json({fehler: e.art === 'withings' ? 'zugang' : 'pause', nr: e.status}, 502); }
+      return json({token: b.refresh_token, ...(await holen(b.access_token, d.von, d.bis))});
+    }
+    return seite('Vollwert und Withings', '<p>Die Zwischenstation läuft. Öffne Vollwert und verbinde dort deine Uhr.</p>', u.pathname === '/' || u.pathname === '/callback' ? 200 : 404);
+  }
+};
