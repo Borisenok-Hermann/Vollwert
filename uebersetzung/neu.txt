@@ -50,3 +50,6 @@ EKGs gibt Withings nicht~Withings does not pass ECGs on to Apple Health. They co
 EKG verbinden~Connect ECG~Подключить ЭКГ
 Deine Zwischenstation: {0}~Your relay: {0}~Ваш промежуточный сервер: {0}
 Bereit für die iPhone-App:~Ready for the iPhone app: Apple Health and ECG work together.~Готово для приложения iPhone: Apple Health и ЭКГ работают вместе.
+Kurve nicht geladen{0}~Trace not loaded{0}. Tap to try again~Кривая не загружена{0}. Нажмите, чтобы повторить
+(Meldung {0})~(message {0})~(сообщение {0})
+Die EKG-Kurve auf der Start~The ECG trace on the start page now loads reliably.~Кривая ЭКГ на главной странице теперь загружается надёжно.

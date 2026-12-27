@@ -241,13 +241,13 @@ const uhrBalken = (k, d) => { const l = [...Array(7)].map((_, i) => tagVon(plus(
 const EKGT = {0: ["без мерцательной аритмии", 'ok'], 1: ["возможна мерцательная аритмия", 'weg'], 2: ["неоднозначно", 'grenz']}, ekgT = a => EKGT[a] ?? ["без оценки", 'neutral'];
 const ekgListe = () => Object.keys(D).filter(k => k.startsWith('tag-')).flatMap(k => D[k].u?.ekg ?? []).sort((a, b) => b.z - a.z), zeitpunkt = m => new Date(m * 6e4).toLocaleString("ru-RU", {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
 // Die Kurve des neuesten EKGs bleibt auf dem Gerät, damit die Startseite sie ohne neuen Abruf zeigt
-const EKK = () => LS + 'ekgkurve:' + (person().id || 'ich'), ekgDa = id => { const k = lies(EKK()); return k && String(k.id) === String(id) && Array.isArray(k.s) && k.hz > 0 ? k : null; }, ekgVersucht = new Set();
+const EKK = () => LS + 'ekgkurve:' + (person().id || 'ich'), ekgDa = id => { const k = lies(EKK()); return k && String(k.id) === String(id) && Array.isArray(k.s) && k.hz > 0 ? k : null; }, ekgLauf = new Map(); let ekgNr = 0;
 async function ekgHolen(id) {
-  const da = ekgDa(id); if (da) return da; const k = WIK(), kk = EKK(), neuste = String(ekgListe()[0]?.id) === String(id), w = lies(k); if (!w) return null;
-  for (let i = 0; uhrLaeuft && i < 80; i++) await new Promise(f => setTimeout(f, 250)); if (uhrLaeuft) return null; uhrLaeuft = true;
+  const da = ekgDa(id); if (da) return da; const k = WIK(), kk = EKK(), neuste = String(ekgListe()[0]?.id) === String(id), w = lies(k); ekgNr = 0; if (!w) return null;
+  for (let i = 0; uhrLaeuft && i < 200; i++) await new Promise(f => setTimeout(f, 250)); if (uhrLaeuft) return null; uhrLaeuft = true;
   try {
     const a = await fetch(w.u + '/ekg', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({token: (lies(k) ?? w).t, id}), signal: AbortSignal.timeout(30000)}), r = await a.json(); if (typeof r.token === 'string') leg(k, {...lies(k), t: r.token});
-    const s = r.signal; if (!Array.isArray(s) || s.length < 50 || !(r.hz > 0) || !s.every(Number.isFinite)) return null;
+    const s = r.signal; if (!Array.isArray(s) || s.length < 50 || !(r.hz > 0) || !s.every(Number.isFinite)) { ekgNr = Number(r.nr) || 0; return null; }
     const st = Math.max(1, Math.round(r.hz / 150)), m = [...s].sort((a, b) => a - b)[s.length >> 1], o = {id, hz: r.hz / st, s: s.filter((_, i) => i % st === 0).map(v => Math.round(v - m))};
     if (neuste) leg(kk, o); return o;
   } catch { return null; } finally { uhrLaeuft = false; }
@@ -257,14 +257,18 @@ const ekgBild = ({s, hz}, h = 200, y0 = 110) => { const B = Math.ceil(s.length /
 const ekgSek = k => Math.round(k.s.length / k.hz);
 async function ekgKurve(id) {
   const el = $('#ekgk'); if (!el) return; if (!ekgDa(id) && !lies(WIK())) { el.innerHTML = "<p class=\"leise\">Чтобы увидеть кривую, подключите часы.<\/p>"; return; }
-  const k = await ekgHolen(id); if (!el.isConnected) return;
+  const vorher = ekgDa(id), k = await ekgHolen(id); if (k && !vorher) male(); if (!el.isConnected) return;
   el.innerHTML = k ? `<div class="ekgp" tabindex="0" role="img" aria-label="Кривая ЭКГ, ${ekgSek(k)} секунд">${ekgBild(k)}</div><p class="leise">Листайте влево. 25 мм в секунду, 10 мм на милливольт.</p>` : "<p class=\"leise\">Кривая сейчас недоступна. В приложении Withings можно посмотреть ЭКГ и отправить его как PDF.<\/p>";
 }
-// Neuestes EKG auf der Startseite, Kurve wird einmal im Hintergrund geholt
+// Neuestes EKG auf der Startseite. Die Kurve lädt im Hintergrund, bei einer Panne bis zu fünfmal mit wachsender Pause
+function ekgLaden(id, sofort) {
+  const pid = person().id, k = pid + ':' + id, l = ekgLauf.get(k) ?? {n: 0}; if (sofort) l.n = 0; if (l.laeuft || l.n > 4) return; ekgLauf.set(k, l); l.laeuft = true;
+  setTimeout(async () => { if (!document.hidden && person().id === pid) { l.n++; await ekgHolen(id); l.nr = ekgNr; } l.laeuft = false; if (person().id === pid && !document.hidden) male(); }, sofort ? 0 : [300, 4000, 12000, 30000, 60000][l.n]);
+}
 function ekgZeile(ek, d) {
-  const k = ekgDa(ek.id), [n, m] = ekgT(ek.a), tag = iso(new Date(ek.z * 6e4)), schl = person().id + ':' + ek.id;
-  if (!k && d === heute() && String(ekgListe()[0]?.id) === String(ek.id) && (withings()?.v ?? 0) >= 3 && !ekgVersucht.has(schl)) { ekgVersucht.add(schl); const pid = person().id; setTimeout(async () => { if (await ekgHolen(ek.id) && person().id === pid) male(); }, 300); }
-  return `<div class="ekgz"><button data-a="ekg" data-v="${ek.id}"><span>ЭКГ<small>${uhrTag(tag, d) || (d === heute() ? 'heute' : "в тот день")}, ${new Date(ek.z * 6e4).toLocaleTimeString("ru-RU", {hour: '2-digit', minute: '2-digit'})}</small></span><b>${ek.hf ? z(ek.hf, 0) : '–'}</b><span class="marke ${m}">${n}</span></button>${k ? `<div class="ekgp" data-a="ekg" data-v="${ek.id}">${ekgBild(k, 120, 66)}</div>` : ''}</div>`;
+  const k = ekgDa(ek.id), [n, m] = ekgT(ek.a), tag = iso(new Date(ek.z * 6e4)), holbar = !k && d === heute() && String(ekgListe()[0]?.id) === String(ek.id) && (withings()?.v ?? 0) >= 3;
+  if (holbar) ekgLaden(ek.id); const l = ekgLauf.get(person().id + ':' + ek.id);
+  return `<div class="ekgz"><button data-a="ekg" data-v="${ek.id}"><span>ЭКГ<small>${uhrTag(tag, d) || (d === heute() ? 'heute' : "в тот день")}, ${new Date(ek.z * 6e4).toLocaleTimeString("ru-RU", {hour: '2-digit', minute: '2-digit'})}</small></span><b>${ek.hf ? z(ek.hf, 0) : '–'}</b><span class="marke ${m}">${n}</span></button>${k ? `<div class="ekgp" data-a="ekg" data-v="${ek.id}">${ekgBild(k, 140, 75)}</div>` : holbar ? l?.laeuft ? "<div class=\"ekgw\">Загрузка кривой …<\/div>" : `<button class="ekgw" data-a="ekgneu" data-v="${ek.id}">Кривая не загружена${l?.nr ? ` (сообщение ${l.nr})` : ''}. Нажмите, чтобы повторить</button>` : ''}</div>`;
 }
 // Kurzfassung unter dem Kopfstück: Puls, Schlaf, Schritte. Fehlt der Tag, steht der letzte Wert mit Datum da
 function uhrKarte(d) {
@@ -272,7 +276,7 @@ function uhrKarte(d) {
   const pk = ['puls', 'nacht', 'ruhe'].map(k => [k, uhrLetzt(k, d)]).filter(a => a[1]).sort((a, b) => a[1].d < b[1].d ? 1 : -1)[0]?.[0] ?? 'puls';
   const feldU = (k, n, f) => { const l = uhrLetzt(k, d); return `<button data-a="uhrgraf" data-v="${k}" style="--f:${f}" ${l ? '' : 'disabled'}><span>${n}</span><b>${l ? z(l.w, UHR[k][1]) : '–'}${l && k === 'schlaf' ? "<small> ч<\/small>" : l && k === 'spo2' ? '<small> %</small>' : ''}</b><small>${l ? uhrTag(l.d, d) || (k === 'schritte' && d === heute() ? "пока" : d === heute() ? 'heute' : "в тот день") : "пока ничего"}</small>${uhrBalken(k, d)}</button>`; };
   const ek = ekgListe().find(x => iso(new Date(x.z * 6e4)) <= d), lp = d === heute() && tagVon(d).u?.letzt ? tagVon(d).u : null;
-  return `<section class="uhrk"><div class="kopfz"><h2>С ваших часов</h2>${an || wi ? `<button class="textknopf" data-a="${an ? 'uhrholen' : 'wiholen'}">Обновить</button>` : ''}</div>${da ? `<div class="uhrs">${feldU(pk, pk === 'nacht' ? "Пульс во сне" : pk === 'ruhe' ? "Пульс в покое" : "Пульс", 'var(--uf1)')}${feldU('schlaf', "Сон", 'var(--uf2)')}${feldU('schritte', "Шаги", 'var(--uf3)')}${uhrLetzt('spo2', d) ? feldU('spo2', "Кислород", 'var(--uf4)') : ''}</div>${ek ? ekgZeile(ek, d) : ''}${lp ? `<p class="leise">Последний пульс: ${z(lp.letzt, 0)} в ${new Date(lp.letztt * 6e4).toLocaleTimeString("ru-RU", {hour: '2-digit', minute: '2-digit'})}</p>` : ''}<div class="kopfz uhrf"><button class="textknopf" data-a="uhrwerte">Все показатели</button>${wi?.z ? `<small>Данные на ${new Date(wi.z).toDateString() === new Date().toDateString() ? '' : dkurz(iso(new Date(wi.z))) + ', '}${new Date(wi.z).toLocaleTimeString("ru-RU", {hour: '2-digit', minute: '2-digit'})}</small>` : ''}</div>${WEB && !NATIV && !wi ? "<p class=\"hinweis\" style=\"margin-top:12px\">Часы в этом приложении не подключены. Новые данные не приходят.<\/p><div class=\"knopfe\"><button class=\"pri\" data-a=\"withings\">Подключить часы<\/button><\/div>" : ''}` : `<p class="leise">${wi ? "Withings пока не передал данных." : an ? "Apple Health пока не передал данных." : "Загружать пульс, сон, шаги и вес из Apple Health"}</p>`}${NATIV && !an ? "<div class=\"knopfe\"><button class=\"pri\" data-a=\"uhr\">Подключить Apple Health<\/button><\/div>" : ''}</section>`;
+  return `<section class="uhrk"><div class="kopfz"><h2>С ваших часов</h2>${an || wi ? `<button class="textknopf" data-a="${an ? 'uhrholen' : 'wiholen'}">Обновить</button>` : ''}</div>${da ? `<div class="uhrs${uhrLetzt('spo2', d) ? ' vier' : ''}">${feldU(pk, pk === 'nacht' ? "Пульс во сне" : pk === 'ruhe' ? "Пульс в покое" : "Пульс", 'var(--uf1)')}${feldU('schlaf', "Сон", 'var(--uf2)')}${feldU('schritte', "Шаги", 'var(--uf3)')}${uhrLetzt('spo2', d) ? feldU('spo2', "Кислород", 'var(--uf4)') : ''}</div>${ek ? ekgZeile(ek, d) : ''}${lp ? `<p class="leise">Последний пульс: ${z(lp.letzt, 0)} в ${new Date(lp.letztt * 6e4).toLocaleTimeString("ru-RU", {hour: '2-digit', minute: '2-digit'})}</p>` : ''}<div class="kopfz uhrf"><button class="textknopf" data-a="uhrwerte">Все показатели</button>${wi?.z ? `<small>Данные на ${new Date(wi.z).toDateString() === new Date().toDateString() ? '' : dkurz(iso(new Date(wi.z))) + ', '}${new Date(wi.z).toLocaleTimeString("ru-RU", {hour: '2-digit', minute: '2-digit'})}</small>` : ''}</div>${WEB && !NATIV && !wi ? "<p class=\"hinweis\" style=\"margin-top:12px\">Часы в этом приложении не подключены. Новые данные не приходят.<\/p><div class=\"knopfe\"><button class=\"pri\" data-a=\"withings\">Подключить часы<\/button><\/div>" : ''}` : `<p class="leise">${wi ? "Withings пока не передал данных." : an ? "Apple Health пока не передал данных." : "Загружать пульс, сон, шаги и вес из Apple Health"}</p>`}${NATIV && !an ? "<div class=\"knopfe\"><button class=\"pri\" data-a=\"uhr\">Подключить Apple Health<\/button><\/div>" : ''}</section>`;
 }
 let uhrLaeuft = false;
 // Werte je Tag übernehmen: r = {'2026-12-27': {puls, schlaf, …, kg, rrs, rrd}}. dazu: vorhandene Uhrwerte bleiben stehen, wenn neue fehlen
@@ -301,7 +305,7 @@ const WIK = () => LS + 'withings:' + (person().id || 'ich'), withings = () => WE
 const wiAdresse = s => { try { const u = new URL(/^https?:/i.test(s.trim()) ? s.trim() : 'https://' + s.trim()); return u.protocol === 'https:' && u.hostname.includes('.') ? u.origin : ''; } catch { return ''; } };
 async function wiHolen(tage = 14, laut, neu) {
   const k = WIK(), w = neu ?? lies(k); if (!w || uhrLaeuft) return false; const pid = person().id; uhrLaeuft = true;
-  const sag = t => { if (laut) toast(t); return false; };
+  const sag = t => { if (laut) toast(t); return false; }; if (laut) ekgLauf.forEach(l => { l.n = 0; });
   try {
     const a = await fetch(w.u + '/daten', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({token: w.t, von: plus(heute(), 1 - tage), bis: heute()}), signal: AbortSignal.timeout(40000)}), r = await a.json();
     if (typeof r.token !== 'string') return sag({zugang: "Withings отклонил доступ. Войдите заново в профиле, раздел «Часы Withings».", einrichtung: "На промежуточном сервере ещё нет CLIENT_ID и CLIENT_SECRET.", pause: "Withings временно не отвечает на запросы. Попробуйте через несколько минут."}[r.fehler] ?? "Withings не отвечает. Попробуйте чуть позже.");
@@ -321,6 +325,7 @@ const SYM = {profil: ['<circle cx="12" cy="7.500" r="3.500"/><path d="M5 20.500c
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.17.1', '2026-12-27', "Кривая ЭКГ на главной странице теперь загружается надёжно."],
   ['3.17.0', '2026-12-27', "Готово для приложения iPhone: Apple Health и ЭКГ работают вместе."],
   ['3.16.0', '2026-12-27', "Кривая ЭКГ с часов теперь видна прямо на главной странице."],
   ['3.15.1', '2026-12-27', "На главной странице теперь видно, если часы отключены."],
@@ -767,7 +772,7 @@ const A = {
     n.schwanger = n.sex === 'w' && zst !== 'st' ? +zst : 0; n.still = n.sex === 'w' && zst === 'st'; ['raucht', 'gerinnung', 'niere'].forEach(k => { n[k] = $('#p-' + k).checked; }); const alt = letztesGewicht(); if (!setzBasis(b => { b.profil = n; })) return; if (alt !== n.kg) setzTag(t => { t.kg = n.kg; }, heute()); zu(); toast("Профиль сохранён"); },
   vorlage(i) { const p = PRAEP[i]; $$('#dlg [id^="s-"]').forEach(e => { e.value = ''; }); $('#s-name').value = p.name; for (const k in p.w) $('#s-' + k).value = kommav(p.w[k]); $('#s-name').scrollIntoView({block: 'center'}); },
   suppok(id) { const name = wert('s-name'), w = {}; for (const e of $$('#dlg [id^="s-"]')) { const k = e.id.slice(2); if (k === 'name' || !e.value.trim()) continue; const v = zahl(e.value); if (v == null) return toast("Вводите только числа."); if (v) w[k] = v; } if (!name || !Object.keys(w).length) return toast("Введите название и хотя бы одно количество."); if (setzBasis(b => { const i = b.supps.findIndex(s => s.id === id); if (i >= 0) b.supps[i] = {id, name, w}; else b.supps.push({id: uid(), name, w}); })) { zu(); const h = []; for (const k in w) { const u = Object.entries(NAEHR).find(([n, N]) => N.ul && (N.ul.feld === k || N.ul.feld === 'S:' + k || (k === 'va' && n === 'va'))); if (u && w[k] > u[1].ul.max) h.push(`${k === 'fs' ? "Фолиевая кислота" : u[1].n}: не более ${z(u[1].ul.max)} ${u[1].e}`); } if (w.se > 255) h.push("Селен: не более 255 µg"); if (h.length) toast(`Выше безопасной суточной нормы. ${h.join('; ')}. Принимать только по совету врача.`); } },
-  uhrwerte: () => oeffne('uhrwerte'), ekg: id => oeffne('ekg', {id}), uhrgraf(k) { if (dlg.open) zu(); sicht.graf = k; sicht.tab = 'verlauf'; male(); $('#rolle').scrollTo(0, 0); },
+  ekgneu(id) { ekgLaden(id, true); male(); }, uhrwerte: () => oeffne('uhrwerte'), ekg: id => oeffne('ekg', {id}), uhrgraf(k) { if (dlg.open) zu(); sicht.graf = k; sicht.tab = 'verlauf'; male(); $('#rolle').scrollTo(0, 0); },
   version() { if (NATIV || wiZeigen()) return; const t = Date.now(); tipps = [...tipps.filter(x => t - x < 3000), t]; if (tipps.length >= 5) { tipps = []; leg(LS + 'withingsan', 1); male(); toast("Часы Withings теперь видны в профиле."); } },
   withings: () => oeffne('withings'), async wiholen(v) { if (v) zu(); toast("Загрузка данных …"); await wiHolen(+v || 14, true); },
   wistart() { const u = wiAdresse(wert('wi-u')); if (!u) return toast("Сначала введите адрес промежуточного сервера."); leg(LS + 'withingsurl', u); open(u + '/start', '_blank', 'noopener'); },
@@ -827,7 +832,7 @@ dlg.addEventListener('input', merke);
 async function start(alt = {}) {
   try { await ladeLebensmittel(); } catch { $('#main').innerHTML = "<div class=\"wrap raster\"><p>Не удалось загрузить продукты. Откройте страницу заново.<\/p><\/div>"; return; }
   for (const k of ['tab', 'tag', 'zeit', 'person']) if (alt?.[k]) sicht[k] = alt[k]; if (!ANS[sicht.tab]) sicht.tab = 'heute';
-  try { localStorage.removeItem(LS + 'design'); } catch {} bereit = true; male(); faehig(); await verbinde(); nachUpdate(); updateSuche(); if (NATIV) { document.body.classList.add('nativ'); uhrHolen().then(wiAuto); addEventListener('vollwertaktiv', () => { uhrHolen().then(wiAuto); updateSuche(); }); } if (WEB && !NATIV) { wiAuto(); document.addEventListener('visibilitychange', wiAuto); addEventListener('online', wiAuto); setInterval(wiAuto, 12e4); } if (WEB) navigator.storage?.persist?.().catch(() => {});
+  try { localStorage.removeItem(LS + 'design'); } catch {} bereit = true; male(); faehig(); await verbinde(); nachUpdate(); updateSuche(); if (NATIV) { document.body.classList.add('nativ'); uhrHolen().then(wiAuto); addEventListener('vollwertaktiv', () => { uhrHolen().then(wiAuto); updateSuche(); }); } if (WEB && !NATIV) { wiAuto(); document.addEventListener('visibilitychange', wiAuto); document.addEventListener('visibilitychange', () => { if (!document.hidden && withings() && ekgListe()[0] && !ekgDa(ekgListe()[0].id)) male(); }); addEventListener('online', wiAuto); setInterval(wiAuto, 12e4); } if (WEB) navigator.storage?.persist?.().catch(() => {});
   if (alt?.F && FEN[alt.F.name]) { NEU.m = alt.m ?? 'f'; oeffne(alt.F.name, alt.F.arg); (alt.f ?? []).forEach(([i, v]) => { const e = document.getElementById(i); if (e) { if (typeof v === 'boolean') e.checked = v; else e.value = v; } }); $('#g')?.oninput?.(); if (alt.F.name === 'neu') treffer(); }
 }
 if (WEB && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
