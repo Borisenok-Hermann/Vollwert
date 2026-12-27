@@ -559,6 +559,7 @@ async function produkt(code) {
     const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_de,brands,nutriments,serving_quantity`);
     if (!r.ok && r.status !== 404) throw 0; const j = r.status === 404 ? {} : await r.json(); if (nr !== scanNr || F?.name !== 'scan') return;
     const p = j.product, v = {}; if (p) for (const k in OFF) { const q = p.nutriments?.[OFF[k][0] + '_100g']; if (q != null && q !== '' && isFinite(q) && q >= 0) v[k] = +(q * OFF[k][1]).toPrecision(4); }
+    if (p && v.fett != null && v.ew != null && v.kh != null) { const kj = +(p.nutriments['energy-kj_100g'] ?? p.nutriments.energy_100g) / 4.184, soll = 9 * v.fett + 4 * v.ew + 4 * v.kh + 2 * (v.bal ?? 0); if (kj > 0 && (v.kcal == null || Math.abs(v.kcal - kj) > .15 * kj && Math.abs(kj - soll) < Math.abs(v.kcal - soll))) v.kcal = Math.round(kj); }
     const name = [String(p?.product_name_de || p?.product_name || '').trim(), String(p?.brands || '').split(',')[0].trim()].filter(Boolean).join(', ').slice(0, 90), g = +p?.serving_quantity;
     oeffne('eigen', {vor: {n: name, p: g > 0 && g <= 1000 ? g : 100, v, code}, fund: !!p});
   } catch { if (nr !== scanNr || F?.name !== 'scan') return; $('#kinfo').textContent = navigator.onLine ? 'Die Produktsuche antwortet nicht. Versuch es gleich noch einmal.' : 'Für die Produktsuche brauchst du Internet.'; }

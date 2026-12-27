@@ -193,6 +193,8 @@ C119132|Bulgur, gekocht|180|1 Portion
 M111300|Vollmilch 3,5 %|200|1 Glas
 M111200|Milch 1,5 %|200|1 Glas
 M141300|Naturjoghurt 3,5 %|150|1 Becher
+Zgrjog10|Griechischer Joghurt, 10 % Fett|150|1 Becher
+Zelinashonig|Elinas griechischer Joghurt mit Honig|150|1 Becher
 M710100|Skyr|150|1 Portion
 M713100|Magerquark|150|1 Portion
 M711300|Körniger Frischkäse|100|½ Becher
@@ -281,6 +283,7 @@ const QUELLEN = [
   ['Lexikon: MSD Manual, Spurenelemente', 'https://www.msdmanuals.com/de/profi/ern%C3%A4hrungsbedingte-st%C3%B6rungen/mineralstoffmangel-und-intoxikation/mineralstoff%C3%BCbersicht'],
   ['Lexikon: Mangan, Verbraucherzentrale', 'https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/nahrungsergaenzungsmittel-mangan-das-muessen-sie-darueber-wissen-46588'],
   ['Lexikon: Koffein, Bundesinstitut für Risikobewertung', 'https://www.bfr.bund.de/fragen-und-antworten/thema/fragen-und-antworten-zu-koffein-und-koffeinhaltigen-lebensmitteln-einschliesslich-energy-drinks/'],
+  ['Griechischer Joghurt: 0 und 2 % Fett nach USDA FoodData Central; 10 % Fett: Durchschnitt von Packungsangaben, Vitamine und Mineralstoffe vom Sahnejoghurt aus dem BLS 4.0. Elinas: Packungsangaben, Vitamine und Mineralstoffe geschätzt.', 'https://fdc.nal.usda.gov/'],
   ['Gerichte aus aller Welt: eigene Rezepte von Vollwert, Nährwerte daraus mit dem BLS 4.0 berechnet. Richtwerte, keine Messwerte.', 'https://www.blsdb.de'],
   ['Lebensmittel und Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0, Lizenz CC BY 4.0. Auszug, Einheiten umgerechnet; Spuren zählen als 0.', 'https://www.blsdb.de'],
   ['Produkte per Barcode: Open Food Facts, Lizenz ODbL. Die Angaben tragen Freiwillige ein.', 'https://de.openfoodfacts.org'],
