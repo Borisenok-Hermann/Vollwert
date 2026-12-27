@@ -325,7 +325,7 @@ const SYM = {profil: ['<circle cx="12" cy="7.500" r="3.500"/><path d="M5 20.500c
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
-  ['3.18.0', '2026-12-27', 'Suchariki 777 (Три семёрки) aus Roggenbrot.'],
+  ['3.18.1', '2026-12-27', 'Suchariki 777 (Три семёрки) aus Roggenbrot.'],
   ['3.17.1', '2026-12-27', 'Die EKG-Kurve auf der Startseite lädt jetzt zuverlässig.'],
   ['3.17.0', '2026-12-27', 'Bereit für die iPhone-App: Apple Health und EKG laufen zusammen.'],
   ['3.16.0', '2026-12-27', 'Die EKG-Kurve der Uhr steht jetzt direkt auf der Startseite.'],
