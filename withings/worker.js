@@ -58,8 +58,20 @@ async function holen(token, von, bis) {
     for (const b of l) for (const [z, m] of Object.entries(b.series ?? {})) if (m.heart_rate > 0) { const d = f.format(new Date(z * 1000)); if (d < von || d > bis) continue; (P[d] ??= new Map()).set(z, m.heart_rate); if (+z > neu) { neu = +z; for (const k in T) { delete T[k].letzt; delete T[k].letztt; } Object.assign(tag(d), {letzt: m.heart_rate, letztt: Math.floor(z / 60)}); } }
     for (const d in P) { const w = [...P[d].values()], t = tag(d); if (w.length < 3) continue; t.puls ??= w.reduce((a, b) => a + b, 0) / w.length; t.pmin ??= Math.min(...w); t.pmax ??= Math.max(...w); }
   } catch (e) { console.log('puls', e.status ?? e.message, e.text ?? ''); }
-  return {tage: T, fehler, v: 2};
+  // Sauerstoff, den die Uhr von selbst misst, und EKG-Liste: gibt Withings nicht in jedem Zugang heraus, deshalb einzeln und ohne Abbruch
+  if (Date.parse(bis + 'T00:00:00Z') > Date.now() - 2 * 864e5) try {
+    const jetzt = Math.floor(Date.now() / 1000), f = tagIn(zone), S = {};
+    for (const b of await Promise.all([0, 1, 2].map(i => ruf('/v2/measure', {action: 'getintradayactivity', startdate: jetzt - (i + 1) * 86400, enddate: jetzt - i * 86400, data_fields: 'spo2_auto'}, token)))) for (const [z, m] of Object.entries(b.series ?? {})) if (m.spo2_auto > 0) (S[f(z)] ??= []).push(m.spo2_auto);
+    for (const d in S) if (d >= von && d <= bis) tag(d).spo2 ??= S[d].reduce((a, b) => a + b, 0) / S[d].length;
+  } catch (e) { console.log('spo2', e.status ?? e.message, e.text ?? ''); }
+  let ekg = {ok: true};
+  try {
+    const f = tagIn(zone), {l} = await alle('/v2/heart', {action: 'list', startdate: Date.parse(von + 'T00:00:00Z') / 1000 - 86400, enddate: Math.floor(Date.now() / 1000)}, token, 'series');
+    for (const g of l) { const d = f(g.timestamp); if (!g.ecg?.signalid || d < von || d > bis) continue; (tag(d).ekg ??= []).push({id: g.ecg.signalid, z: Math.floor(g.timestamp / 60), hf: g.heart_rate > 0 ? g.heart_rate : null, a: [0, 1, 2].includes(g.ecg.afib) ? g.ecg.afib : null}); }
+  } catch (e) { ekg = {ok: false, nr: Number(e.status) || 0}; console.log('ekg', e.status ?? e.message, e.text ?? ''); }
+  return {tage: T, fehler, ekg, v: 3};
 }
+const tagIn = zone => { const f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}); return z => f.format(new Date(z * 1000)); };
 const TAG = /^\d{4}-\d\d-\d\d$/;
 export default {
   async fetch(r, roh) {
@@ -67,7 +79,7 @@ export default {
     const u = new URL(r.url), rueck = u.origin + '/callback';
     if (r.method === 'HEAD') return new Response(null, {headers: KOPF});
     if (r.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
-    if (!env.CLIENT_ID || !env.CLIENT_SECRET) return u.pathname === '/daten' ? json({fehler: 'einrichtung'}, 500) : seite('Fast fertig', `<p>Die Zwischenstation läuft. Es fehlen noch CLIENT_ID und CLIENT_SECRET aus dem Withings-Entwicklerbereich.</p><p>Die Callback-Adresse für Withings:</p><textarea readonly>${rueck}</textarea>`);
+    if (!env.CLIENT_ID || !env.CLIENT_SECRET) return u.pathname === '/daten' || u.pathname === '/ekg' ? json({fehler: 'einrichtung'}, 500) : seite('Fast fertig', `<p>Die Zwischenstation läuft. Es fehlen noch CLIENT_ID und CLIENT_SECRET aus dem Withings-Entwicklerbereich.</p><p>Die Callback-Adresse für Withings:</p><textarea readonly>${rueck}</textarea>`);
     if (u.pathname === '/start') {
       const state = crypto.randomUUID();
       return new Response(null, {status: 302, headers: {...KOPF, Location: 'https://account.withings.com/oauth2_user/authorize2?' + new URLSearchParams({response_type: 'code', client_id: env.CLIENT_ID, scope: 'user.metrics,user.activity', redirect_uri: rueck, state}), 'Set-Cookie': `state=${state}; Path=/callback; Max-Age=900; HttpOnly; Secure; SameSite=Lax`}});
@@ -84,11 +96,12 @@ export default {
         return seite('Das hat nicht geklappt', (ok === false ? '<p><b>Client ID und Client Secret passen nicht zusammen.</b> Trag beide bei Cloudflare noch einmal ein.</p>' : ok ? '<p><b>Client ID und Client Secret stimmen.</b> Nur der Anmelde-Code war schon verbraucht oder abgelaufen. Geh zurück zu Vollwert, tippe noch einmal auf „Bei Withings anmelden“ und lade diese Seite nicht neu.</p>' : '<p>Geh zurück zu Vollwert und versuch die Anmeldung noch einmal.</p>') + info, 502);
       }
     }
-    if (u.pathname === '/daten' && r.method === 'POST') {
+    if ((u.pathname === '/daten' || u.pathname === '/ekg') && r.method === 'POST') {
       if (r.headers.get('Origin') !== APP) return json({fehler: 'herkunft'}, 403);
       let d; try { d = await r.json(); } catch { return json({fehler: 'anfrage'}, 400); }
-      if (typeof d?.token !== 'string' || d.token.length > 300 || !TAG.test(d.von) || !TAG.test(d.bis) || isNaN(Date.parse(d.von)) || isNaN(Date.parse(d.bis)) || d.von > d.bis) return json({fehler: 'anfrage'}, 400);
+      if (typeof d?.token !== 'string' || d.token.length > 300 || (u.pathname === '/ekg' ? !(Number.isSafeInteger(d.id) && d.id > 0) : !TAG.test(d.von) || !TAG.test(d.bis) || isNaN(Date.parse(d.von)) || isNaN(Date.parse(d.bis)) || d.von > d.bis)) return json({fehler: 'anfrage'}, 400);
       let b; try { b = await zugang(env, {grant_type: 'refresh_token', refresh_token: d.token}); } catch (e) { console.log('zugang', e.status); return json({fehler: e.art === 'withings' ? 'zugang' : 'pause', nr: e.status}, 502); }
+      if (u.pathname === '/ekg') { try { const k = await ruf('/v2/heart', {action: 'get', signalid: d.id}, b.access_token); return json({token: b.refresh_token, signal: k.signal, hz: k.sampling_frequency}); } catch (e) { console.log('ekg', e.status, e.text); return json({token: b.refresh_token, fehler: 'ekg', nr: e.status}); } }
       return json({token: b.refresh_token, ...(await holen(b.access_token, d.von, d.bis))});
     }
     return seite('Vollwert und Withings', '<p>Die Zwischenstation läuft. Öffne Vollwert und verbinde dort deine Uhr.</p>', u.pathname === '/' || u.pathname === '/callback' ? 200 : 404);
