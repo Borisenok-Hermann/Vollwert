@@ -118,7 +118,7 @@ Tage~days~дн.
 Werte für {0} {1} übernommen~Values for {0} {1} imported~Загружены данные за {0} {1}
 Keine Werte gefunden. Prüf~No values found. Check in the Health app whether Vitamika may read data and whether Withings stores data there.~Данных нет. Проверьте в приложении «Здоровье», разрешено ли Vitamika чтение и сохраняет ли Withings туда данные.
 Apple Health antwortet nicht.~Apple Health is not responding. Please try again shortly.~Apple Health не отвечает. Попробуйте чуть позже.
-Withings hat den Zugang abgelehnt.~Withings refused access. Please sign in again in your profile under “Withings watch”.~Withings отклонил доступ. Войдите заново в профиле, раздел «Часы Withings».
+Withings hat den Zugang abgelehnt.~Withings refused access. Please sign in to your watch again.~Withings отклонил доступ. Войдите заново для часов.
 In der Zwischenstation fehlen~CLIENT_ID and CLIENT_SECRET are still missing in the relay.~На промежуточном сервере ещё нет CLIENT_ID и CLIENT_SECRET.
 Withings macht gerade Pause.~Withings is pausing requests. Try again in a few minutes.~Withings временно не отвечает на запросы. Попробуйте через несколько минут.
 Withings antwortet nicht.~Withings is not responding. Please try again shortly.~Withings не отвечает. Попробуйте чуть позже.

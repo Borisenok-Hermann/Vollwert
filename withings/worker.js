@@ -36,7 +36,7 @@ async function alle(pfad, daten, token, feld) {
   return {l, zone};
 }
 async function holen(token, von, bis) {
-  const T = {}, tag = d => T[d] ??= {}, fehler = []; let zone; const bereich = {startdateymd: von, enddateymd: bis};
+  const T = {}, tag = d => T[d] ??= {}, fehler = []; let zone, alt = 0; const bereich = {startdateymd: von, enddateymd: bis};
   const teile = {
     async aktiv() { const {l} = await alle('/v2/measure', {action: 'getactivity', ...bereich, data_fields: 'steps,hr_average,hr_min,hr_max'}, token, 'activities'); for (const a of l) { zone ??= a.timezone; if (a.hr_min > 0) tag(a.date).pmin = a.hr_min; if (a.hr_max > 0) tag(a.date).pmax = a.hr_max; if (a.steps > 0) tag(a.date).schritte = Math.max(tag(a.date).schritte ?? 0, a.steps); if (a.hr_average > 0) tag(a.date).puls = a.hr_average; } },
     async schlaf() {
@@ -50,7 +50,8 @@ async function holen(token, von, bis) {
       for (const g of l.sort((a, b) => a.date - b.date)) { if (g.attrib === 1) continue; const d = f.format(new Date(g.date * 1000)); if (d < von || d > bis) continue; for (const m of g.measures ?? []) if (N[m.type]) tag(d)[N[m.type]] = m.value * 10 ** m.unit; } // attrib 1: Withings ist unsicher, wer gemessen hat
     }
   };
-  await Promise.all(Object.entries(teile).map(async ([k, f]) => { try { await f(); } catch (e) { fehler.push(k); console.log(k, e.art ?? e.message, e.status ?? ''); } }));
+  await Promise.all(Object.entries(teile).map(async ([k, f]) => { try { await f(); } catch (e) { fehler.push(k); if (e.status === 401) alt++; console.log(k, e.art ?? e.message, e.status ?? ''); } }));
+  if (alt === 3) throw new Fehler('alt', 401); // Zugriffsschlüssel abgelaufen
   // Einzelne Pulsmessungen der letzten drei Tage: füllen Lücken im Tageswert und liefern den jüngsten Puls. Withings gibt je Abruf höchstens 24 Stunden heraus.
   if (Date.parse(bis + 'T00:00:00Z') > Date.now() - 2 * 864e5) try {
     const jetzt = Math.floor(Date.now() / 1000), f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), P = {}; let neu = 0;
@@ -69,17 +70,17 @@ async function holen(token, von, bis) {
     const f = tagIn(zone), {l} = await alle('/v2/heart', {action: 'list', startdate: Date.parse(von + 'T00:00:00Z') / 1000 - 86400, enddate: Math.floor(Date.now() / 1000)}, token, 'series');
     for (const g of l) { const d = f(g.timestamp); if (!g.ecg?.signalid || d < von || d > bis) continue; (tag(d).ekg ??= []).push({id: g.ecg.signalid, z: Math.floor(g.timestamp / 60), hf: g.heart_rate > 0 ? g.heart_rate : null, a: [0, 1, 2].includes(g.ecg.afib) ? g.ecg.afib : null}); }
   } catch (e) { ekg = {ok: false, nr: Number(e.status) || 0}; console.log('ekg', e.status ?? e.message, e.text ?? ''); }
-  return {tage: T, fehler, ekg, v: 3};
+  return {tage: T, fehler, ekg, v: 4};
 }
 const tagIn = zone => { const f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}); return z => f.format(new Date(z * 1000)); };
-const TAG = /^\d{4}-\d\d-\d\d$/;
+const PFADE = ['/zugang', '/daten', '/ekg'], TAG = /^\d{4}-\d\d-\d\d$/;
 export default {
   async fetch(r, roh) {
     const env = {CLIENT_ID: (roh.CLIENT_ID ?? '').trim(), CLIENT_SECRET: (roh.CLIENT_SECRET ?? '').trim()}; // Leerzeichen vom Kopieren stören sonst
     const u = new URL(r.url), rueck = u.origin + '/callback';
     if (r.method === 'HEAD') return new Response(null, {headers: KOPF});
     if (r.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
-    if (!env.CLIENT_ID || !env.CLIENT_SECRET) return u.pathname === '/daten' || u.pathname === '/ekg' ? json({fehler: 'einrichtung'}, 500) : seite('Fast fertig', `<p>Die Zwischenstation läuft. Es fehlen noch CLIENT_ID und CLIENT_SECRET aus dem Withings-Entwicklerbereich.</p><p>Die Callback-Adresse für Withings:</p><textarea readonly>${rueck}</textarea>`);
+    if (!env.CLIENT_ID || !env.CLIENT_SECRET) return PFADE.includes(u.pathname) ? json({fehler: 'einrichtung'}, 500) : seite('Fast fertig', `<p>Die Zwischenstation läuft. Es fehlen noch CLIENT_ID und CLIENT_SECRET aus dem Withings-Entwicklerbereich.</p><p>Die Callback-Adresse für Withings:</p><textarea readonly>${rueck}</textarea>`);
     if (u.pathname === '/start') {
       const state = crypto.randomUUID();
       return new Response(null, {status: 302, headers: {...KOPF, Location: 'https://account.withings.com/oauth2_user/authorize2?' + new URLSearchParams({response_type: 'code', client_id: env.CLIENT_ID, scope: 'user.metrics,user.activity', redirect_uri: rueck, state}), 'Set-Cookie': `state=${state}; Path=/callback; Max-Age=900; HttpOnly; Secure; SameSite=Lax`}});
@@ -96,13 +97,20 @@ export default {
         return seite('Das hat nicht geklappt', (ok === false ? '<p><b>Client ID und Client Secret passen nicht zusammen.</b> Trag beide bei Cloudflare noch einmal ein.</p>' : ok ? '<p><b>Client ID und Client Secret stimmen.</b> Nur der Anmelde-Code war schon verbraucht oder abgelaufen. Geh zurück zu Vitamika, tippe noch einmal auf „Bei Withings anmelden“ und lade diese Seite nicht neu.</p>' : '<p>Geh zurück zu Vitamika und versuch die Anmeldung noch einmal.</p>') + info, 502);
       }
     }
-    if ((u.pathname === '/daten' || u.pathname === '/ekg') && r.method === 'POST') {
+    if (PFADE.includes(u.pathname) && r.method === 'POST') {
       if (r.headers.get('Origin') !== APP) return json({fehler: 'herkunft'}, 403);
       let d; try { d = await r.json(); } catch { return json({fehler: 'anfrage'}, 400); }
-      if (typeof d?.token !== 'string' || d.token.length > 300 || (u.pathname === '/ekg' ? !(Number.isSafeInteger(d.id) && d.id > 0) : !TAG.test(d.von) || !TAG.test(d.bis) || isNaN(Date.parse(d.von)) || isNaN(Date.parse(d.bis)) || d.von > d.bis)) return json({fehler: 'anfrage'}, 400);
-      let b; try { b = await zugang(env, {grant_type: 'refresh_token', refresh_token: d.token}); } catch (e) { console.log('zugang', e.status); return json({fehler: e.art === 'withings' ? 'zugang' : 'pause', nr: e.status}, 502); }
-      if (u.pathname === '/ekg') { try { const k = await ruf('/v2/heart', {action: 'get', signalid: d.id}, b.access_token); return json({token: b.refresh_token, signal: k.signal, hz: k.sampling_frequency}); } catch (e) { console.log('ekg', e.status, e.text); return json({token: b.refresh_token, fehler: 'ekg', nr: e.status}); } }
-      return json({token: b.refresh_token, ...(await holen(b.access_token, d.von, d.bis))});
+      const text = t => typeof t === 'string' && t.length > 0 && t.length <= 300, direkt = u.pathname !== '/zugang' && text(d?.zugriff);
+      if (!direkt && !text(d?.token) || (u.pathname === '/ekg' && !(Number.isSafeInteger(d.id) && d.id > 0)) || (u.pathname === '/daten' && (!TAG.test(d.von) || !TAG.test(d.bis) || isNaN(Date.parse(d.von)) || isNaN(Date.parse(d.bis)) || d.von > d.bis))) return json({fehler: 'anfrage'}, 400);
+      // Zwei Schritte: /zugang erneuert nur die Schlüssel. Der alte gilt bei Withings weiter, bis der neue Zugriffsschlüssel benutzt wird.
+      // So hat die App den neuen Schlüssel sicher gespeichert, bevor der alte erlischt. Mit token statt zugriff geht es wie früher in einem Schritt.
+      let zugriff = d.zugriff, neu = {};
+      if (!direkt) try { const b = await zugang(env, {grant_type: 'refresh_token', refresh_token: d.token}); zugriff = b.access_token; neu = {token: b.refresh_token, zugriff, gilt: Number(b.expires_in) || 10800}; } catch (e) { console.log('zugang', e.status, e.text); return json({fehler: e.art === 'withings' ? 'zugang' : 'pause', nr: e.status}, 502); }
+      if (u.pathname === '/zugang') return json({...neu, v: 4});
+      try {
+        if (u.pathname === '/daten') return json({...neu, ...(await holen(zugriff, d.von, d.bis))});
+        const k = await ruf('/v2/heart', {action: 'get', signalid: d.id}, zugriff); return json({...neu, signal: k.signal, hz: k.sampling_frequency});
+      } catch (e) { console.log(u.pathname, e.status, e.text); return json({...neu, fehler: e.status === 401 ? 'alt' : u.pathname === '/ekg' ? 'ekg' : 'pause', nr: Number(e.status) || 0}); }
     }
     return seite('Vitamika und Withings', '<p>Die Zwischenstation läuft. Öffne Vitamika und verbinde dort deine Uhr.</p>', u.pathname === '/' || u.pathname === '/callback' ? 200 : 404);
   }

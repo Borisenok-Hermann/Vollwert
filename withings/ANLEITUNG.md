@@ -38,3 +38,11 @@ Das Client Secret gehört nur zu Cloudflare. Nie in dieses Repo, nie in einen Ch
 ## Uhr in Vitamika einblenden
 
 Die Withings-Uhr ist in der App ausgeblendet. Tippe im Profil ganz unten fünfmal schnell auf „Version“, dann erscheint der Eintrag „Withings-Uhr“. Wo sie schon eingerichtet ist, bleibt sie sichtbar.
+
+## Zwischenstation aktualisieren
+
+1. Bei Cloudflare den Worker öffnen und auf „Edit code“ klicken.
+2. Alles löschen und den neuen Inhalt von `worker.js` einfügen.
+3. Auf „Deploy“ klicken.
+
+`CLIENT_ID` und `CLIENT_SECRET` bleiben dabei erhalten.

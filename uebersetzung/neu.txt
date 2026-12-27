@@ -54,3 +54,8 @@ Kurve nicht geladen{0}~Trace not loaded{0}. Tap to try again~Кривая не �
 (Meldung {0})~(message {0})~(сообщение {0})
 Die EKG-Kurve auf der Start~The ECG trace on the start page now loads reliably.~Кривая ЭКГ на главной странице теперь загружается надёжно.
 Suchariki 777 (Три семёрки) aus~Suchariki 777 (Три семёрки) made from rye bread.~Сухарики 777 «Три семёрки» из ржаного хлеба.
+Withings nimmt den Code nicht an.~Withings does not accept the code. Please sign in to Withings again and copy the new code.~Withings не принимает код. Войдите в Withings ещё раз и скопируйте новый код.
+Withings hat den Zugang beendet.~Withings has ended the access. Your values are still here; new ones will only arrive after you sign in again.~Withings прекратил доступ. Ваши данные сохранены, новые появятся только после повторного входа.
+Uhr neu anmelden~Sign in to watch again~Войти для часов заново
+=Neu anmelden~Sign in again~Войти заново
+Die Uhr verliert die Anmeldung~The watch no longer loses its Withings sign-in so easily. If it does, the card says so and has a button to sign in again.~Часы больше не теряют вход в Withings так легко. Если это случится, карточка сообщит об этом и покажет кнопку для повторного входа.
