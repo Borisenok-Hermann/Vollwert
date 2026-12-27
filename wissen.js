@@ -251,6 +251,10 @@ Y038213|Bolognese-Sauce|150|1 Portion
 S500000|Schokolade|20|4 Stückchen
 S361000|Fruchtgummi|25|10 Stück
 K280100|Kartoffelchips|30|1 Handvoll
+F850100|Bananenchips|25|1 Handvoll
+G995000|Nori-Blätter, geröstet|3|1 Blatt
+X9A3050|Grissini|15|3 Stangen
+C532700|Reiswaffeln|15|2 Stück
 K290100|Kartoffelchips, fettreduziert|30|1 Handvoll
 C546000|Tortillachips (Nachos)|30|1 Handvoll
 D041000|Erdnussflips|30|1 Handvoll
@@ -298,7 +302,7 @@ P163100|Pils, alkoholfrei|500|1 Flasche
 P2A3000|Rotwein, trocken|200|1 Glas`.split('\n').map(z => { const [c, n, g, p] = z.split('|'); return {c, n, g: +g, p}; });
 
 const NASCH = ['K280100','S361000','S500000','K290100','C546000','D041000','D064000','C518000','C519000','D050000','H110700','S311000','S320000','S330000','S332000','S341000','S342000','S410000','S372000','S582200','S610000','S539900','S560000','S580000','S464000','S420000','S640000','S465000','S680000','S830000'];
-const AUCH = {gummibarchen: 'fruchtgummi', schokokusse: 'schokokuss', negerkuss: 'schokokuss', bonbons: 'bonbon', pralinen: 'praline', salzstange: 'salzstangen', sussigkeiten: 'sussigkeit', huttenkase: 'korniger frischkase', brokkoli: 'broccoli', nudeln: 'teigwaren', nudel: 'teigwaren', spaghetti: 'teigwaren', pasta: 'teigwaren', mohre: 'karotte', mohren: 'karotte', semmel: 'brotchen', topfen: 'quark', tworog: 'quark', smetana: 'saure sahne', gretschka: 'buchweizen', bulette: 'frikadelle', apfelsine: 'orange', eier: 'ei', schinken: 'schinken', hackfleisch: 'hack', putenbrust: 'pute brust', hahnchenbrust: 'hahnchen brust', leitungswasser: 'trinkwasser', chips: 'chips', porree: 'lauch', kartoffelbrei: 'kartoffelpuree', schnitzel: 'schnitzel'};
+const AUCH = {halva: 'chalwa', helva: 'chalwa', semki: 'semetschki', gummibarchen: 'fruchtgummi', schokokusse: 'schokokuss', negerkuss: 'schokokuss', bonbons: 'bonbon', pralinen: 'praline', salzstange: 'salzstangen', sussigkeiten: 'sussigkeit', huttenkase: 'korniger frischkase', brokkoli: 'broccoli', nudeln: 'teigwaren', nudel: 'teigwaren', spaghetti: 'teigwaren', pasta: 'teigwaren', mohre: 'karotte', mohren: 'karotte', semmel: 'brotchen', topfen: 'quark', tworog: 'quark', smetana: 'saure sahne', gretschka: 'buchweizen', bulette: 'frikadelle', apfelsine: 'orange', eier: 'ei', schinken: 'schinken', hackfleisch: 'hack', putenbrust: 'pute brust', hahnchenbrust: 'hahnchen brust', leitungswasser: 'trinkwasser', chips: 'chips', porree: 'lauch', kartoffelbrei: 'kartoffelpuree', schnitzel: 'schnitzel'};
 
 // Präparate-Vorlagen: Mengen je Tagesdosis
 const PRAEP = [
@@ -311,7 +315,7 @@ const QUELLEN = [
   ['Lexikon: MSD Manual, Spurenelemente', 'https://www.msdmanuals.com/de/profi/ern%C3%A4hrungsbedingte-st%C3%B6rungen/mineralstoffmangel-und-intoxikation/mineralstoff%C3%BCbersicht'],
   ['Lexikon: Mangan, Verbraucherzentrale', 'https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/nahrungsergaenzungsmittel-mangan-das-muessen-sie-darueber-wissen-46588'],
   ['Lexikon: Koffein, Bundesinstitut für Risikobewertung', 'https://www.bfr.bund.de/fragen-und-antworten/thema/fragen-und-antworten-zu-koffein-und-koffeinhaltigen-lebensmitteln-einschliesslich-energy-drinks/'],
-  ['Süßigkeiten, Chips und Kekse mit Markennamen: Kalorien und Hauptnährstoffe nach Packungsangaben aus Herstellerseiten, Onlineshops und Open Food Facts (Lizenz ODbL). Einzelne fehlende Werte sowie Vitamine und Mineralstoffe stammen vom ähnlichsten Lebensmittel im BLS 4.0. Rezepturen können sich ändern, im Zweifel gilt die Packung.', 'https://de.openfoodfacts.org/'],
+  ['Süßigkeiten, Chips und Kekse mit Markennamen: Kalorien und Hauptnährstoffe nach Packungsangaben aus Herstellerseiten, Onlineshops und Open Food Facts (Lizenz ODbL). Snacks aus Russland, der Türkei und anderen Ländern teils nach Angaben von Onlineshops, teils aus typischen Zutaten berechnet. Einzelne fehlende Werte sowie Vitamine und Mineralstoffe stammen vom ähnlichsten Lebensmittel im BLS 4.0. Rezepturen können sich ändern, im Zweifel gilt die Packung.', 'https://de.openfoodfacts.org/'],
   ['Griechischer Joghurt: 0 und 2 % Fett nach USDA FoodData Central; 10 % Fett: Durchschnitt von Packungsangaben, Vitamine und Mineralstoffe vom Sahnejoghurt aus dem BLS 4.0. Elinas: Packungsangaben, Vitamine und Mineralstoffe geschätzt.', 'https://fdc.nal.usda.gov/'],
   ['Gerichte aus aller Welt: eigene Rezepte von Vollwert, Nährwerte daraus mit dem BLS 4.0 berechnet. Richtwerte, keine Messwerte.', 'https://www.blsdb.de'],
   ['Lebensmittel und Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0, Lizenz CC BY 4.0. Auszug, Einheiten umgerechnet; Spuren zählen als 0.', 'https://www.blsdb.de'],
