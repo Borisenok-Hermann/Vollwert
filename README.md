@@ -10,6 +10,7 @@ Ernährungstagebuch als Web-App: Essen eintragen, Vitamine und Mineralstoffe mit
 - 41 Blutwerte mit Einordnung, Verlauf und Umrechnung der Einheiten
 - Tagesbedarf nach 8 Ländern und Regionen umschaltbar, mit Vergleich je Nährstoff
 - Mehrere Profile mit getrennten Daten, Mahlzeiten lassen sich für andere mit eintragen
+- Profile auf Wunsch nur mit Werten, ohne Ernährungstipps
 - Glas-Design, hell und dunkel
 - Withings-Uhr über eine eigene Zwischenstation, ausgeblendet, bis sie eingerichtet ist, siehe `withings/ANLEITUNG.md`
 - Tabletten und Präparate zum Abhaken, Trinken, Gewicht, Blutdruck und ein Bericht für die Praxis

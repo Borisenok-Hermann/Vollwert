@@ -30,3 +30,13 @@ Mehrere Profile mit getrennten Daten.~Several profiles with separate data.~Не�
 Laborbefund, Vitaminpackung und Nährwerttabelle scannen.~Scan lab reports, vitamin packages and nutrition tables.~Сканирование анализов, упаковок витаминов и таблиц пищевой ценности.
 Erste Version: Ernährungstagebuch mit Vitaminen, Blutwerten und Barcode-Scanner.~First version: food diary with vitamins, blood tests and barcode scanner.~Первая версия: дневник питания с витаминами, анализами и сканером штрихкодов.
 Gefüllte Honigbonbons aus Italien (Caramelle~Honey-filled sweets from Italy (caramelle ripiene al miele).~Итальянские конфеты с мёдом внутри (caramelle ripiene al miele).
+Letzter Befund~Latest report~Последний анализ
+Dieses Profil zeigt nur Werte. Für Essen, Trinken und Tabletten gilt allein der Rat der Praxis.~This profile only shows values. For food, drink and tablets, only the advice of the doctor's practice counts.~Этот профиль показывает только значения. Что касается еды, питья и таблеток, действует только совет врача.
+Trag den Laborbefund ein. Die App zeigt jeden Wert und seinen Verlauf.~Enter the lab report. The app shows each value and how it changes over time.~Внесите анализ. Приложение покажет каждое значение и его изменение со временем.
+Fasst Gesundheit, Blutwerte, Tabletten und Körperwerte zusammen.~Summarises health entries, blood values, tablets and body values.~Собирает данные о здоровье, анализы, таблетки и показатели тела.
+Körperdaten fehlen noch.~Body data is still missing.~Данные о теле ещё не указаны.
+Nur Werte, keine Ernährungstipps~Values only, no nutrition tips~Только значения, без советов по питанию
+Für Menschen, bei denen allgemeine Tipps nicht passen, etwa nach einer Operation oder bei einer Nierenkrankheit. Mahlzeiten, Nährstoffe und Richtwerte verschwinden aus diesem Profil, Eingetragenes bleibt erhalten.~For people for whom general tips are not suitable, for example after surgery or with kidney disease. Meals, nutrients and reference values disappear from this profile, but everything entered is kept.~Для людей, которым общие советы не подходят, например после операции или при болезни почек. Приёмы пищи, питательные вещества и нормы исчезают из этого профиля, внесённые данные сохраняются.
+Ernährungstipps sind in diesem Profil aus~Nutrition tips are off in this profile~Советы по питанию в этом профиле выключены
+Ernährungstipps sind wieder an~Nutrition tips are on again~Советы по питанию снова включены
+Profile können jetzt nur Werte zeigen, ganz ohne Ernährungstipps.~Profiles can now show values only, with no nutrition tips at all.~Профили теперь могут показывать только значения, совсем без советов по питанию.
