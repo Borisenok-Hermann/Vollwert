@@ -44,3 +44,4 @@ Merci-Kugeln: Lovelies~Merci balls: Lovelies and Christmas balls.~Шарики M
 Die Uhr ist in dieser App~The watch is not connected in this app. No new values are coming in.~Часы в этом приложении не подключены. Новые данные не приходят.
 Uhr verbinden~Connect watch~Подключить часы
 Die Startseite zeigt jetzt~The start page now shows when the watch is no longer connected.~На главной странице теперь видно, если часы отключены.
+Die EKG-Kurve der Uhr steht~The watch’s ECG trace is now shown right on the start page.~Кривая ЭКГ с часов теперь видна прямо на главной странице.
