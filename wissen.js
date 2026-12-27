@@ -251,6 +251,33 @@ Y038213|Bolognese-Sauce|150|1 Portion
 S500000|Schokolade|20|4 Stückchen
 S361000|Fruchtgummi|25|10 Stück
 K280100|Kartoffelchips|30|1 Handvoll
+K290100|Kartoffelchips, fettreduziert|30|1 Handvoll
+C546000|Tortillachips (Nachos)|30|1 Handvoll
+D041000|Erdnussflips|30|1 Handvoll
+D064000|Salzstangen und Salzbrezeln|20|10 Stangen
+C518000|Popcorn, gesalzen|20|1 kleine Schale
+C519000|Popcorn, süß|20|1 kleine Schale
+D050000|Cracker|20|5 Stück
+H110700|Erdnüsse, geröstet und gesalzen|25|1 Handvoll
+S311000|Bonbon, hart|5|1 Bonbon
+S320000|Bonbon, gefüllt|6|1 Bonbon
+S330000|Kaubonbon|5|1 Bonbon
+S332000|Sahnebonbon|5|1 Bonbon
+S341000|Bonbon, zuckerfrei|3|1 Bonbon
+S342000|Fruchtgummi, zuckerfrei|25|10 Stück
+S410000|Lakritz|20|1 Handvoll
+S372000|Marshmallow|7|1 Stück
+S582200|Schokokuss|25|1 Stück
+S610000|Praline|12.5|1 Stück
+S539900|Vollmilchschokolade|20|4 Stückchen
+S560000|Zartbitterschokolade|20|4 Stückchen
+S580000|Weiße Schokolade|20|4 Stückchen
+S464000|Schokolinsen|20|1 Handvoll
+S420000|Marzipan|20|1 Stück
+S640000|Rumkugel|20|1 Stück
+S465000|Gebrannte Mandeln|25|1 Handvoll
+S680000|Eiskonfekt|10|1 Stück
+S830000|Müsliriegel|25|1 Riegel
 S241000|Vanilleeis|75|1 Kugel
 S120000|Honig|20|1 EL
 S132000|Konfitüre|20|1 EL
@@ -270,7 +297,8 @@ P163000|Pils|500|1 Flasche
 P163100|Pils, alkoholfrei|500|1 Flasche
 P2A3000|Rotwein, trocken|200|1 Glas`.split('\n').map(z => { const [c, n, g, p] = z.split('|'); return {c, n, g: +g, p}; });
 
-const AUCH = {huttenkase: 'korniger frischkase', brokkoli: 'broccoli', nudeln: 'teigwaren', nudel: 'teigwaren', spaghetti: 'teigwaren', pasta: 'teigwaren', mohre: 'karotte', mohren: 'karotte', semmel: 'brotchen', topfen: 'quark', tworog: 'quark', smetana: 'saure sahne', gretschka: 'buchweizen', bulette: 'frikadelle', apfelsine: 'orange', eier: 'ei', schinken: 'schinken', hackfleisch: 'hack', putenbrust: 'pute brust', hahnchenbrust: 'hahnchen brust', leitungswasser: 'trinkwasser', chips: 'chips', porree: 'lauch', kartoffelbrei: 'kartoffelpuree', schnitzel: 'schnitzel'};
+const NASCH = ['K280100','S361000','S500000','K290100','C546000','D041000','D064000','C518000','C519000','D050000','H110700','S311000','S320000','S330000','S332000','S341000','S342000','S410000','S372000','S582200','S610000','S539900','S560000','S580000','S464000','S420000','S640000','S465000','S680000','S830000'];
+const AUCH = {gummibarchen: 'fruchtgummi', schokokusse: 'schokokuss', negerkuss: 'schokokuss', bonbons: 'bonbon', pralinen: 'praline', salzstange: 'salzstangen', sussigkeiten: 'sussigkeit', huttenkase: 'korniger frischkase', brokkoli: 'broccoli', nudeln: 'teigwaren', nudel: 'teigwaren', spaghetti: 'teigwaren', pasta: 'teigwaren', mohre: 'karotte', mohren: 'karotte', semmel: 'brotchen', topfen: 'quark', tworog: 'quark', smetana: 'saure sahne', gretschka: 'buchweizen', bulette: 'frikadelle', apfelsine: 'orange', eier: 'ei', schinken: 'schinken', hackfleisch: 'hack', putenbrust: 'pute brust', hahnchenbrust: 'hahnchen brust', leitungswasser: 'trinkwasser', chips: 'chips', porree: 'lauch', kartoffelbrei: 'kartoffelpuree', schnitzel: 'schnitzel'};
 
 // Präparate-Vorlagen: Mengen je Tagesdosis
 const PRAEP = [
@@ -283,6 +311,7 @@ const QUELLEN = [
   ['Lexikon: MSD Manual, Spurenelemente', 'https://www.msdmanuals.com/de/profi/ern%C3%A4hrungsbedingte-st%C3%B6rungen/mineralstoffmangel-und-intoxikation/mineralstoff%C3%BCbersicht'],
   ['Lexikon: Mangan, Verbraucherzentrale', 'https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/nahrungsergaenzungsmittel-mangan-das-muessen-sie-darueber-wissen-46588'],
   ['Lexikon: Koffein, Bundesinstitut für Risikobewertung', 'https://www.bfr.bund.de/fragen-und-antworten/thema/fragen-und-antworten-zu-koffein-und-koffeinhaltigen-lebensmitteln-einschliesslich-energy-drinks/'],
+  ['Süßigkeiten, Chips und Kekse mit Markennamen: Kalorien und Hauptnährstoffe nach Packungsangaben aus Herstellerseiten, Onlineshops und Open Food Facts (Lizenz ODbL). Einzelne fehlende Werte sowie Vitamine und Mineralstoffe stammen vom ähnlichsten Lebensmittel im BLS 4.0. Rezepturen können sich ändern, im Zweifel gilt die Packung.', 'https://de.openfoodfacts.org/'],
   ['Griechischer Joghurt: 0 und 2 % Fett nach USDA FoodData Central; 10 % Fett: Durchschnitt von Packungsangaben, Vitamine und Mineralstoffe vom Sahnejoghurt aus dem BLS 4.0. Elinas: Packungsangaben, Vitamine und Mineralstoffe geschätzt.', 'https://fdc.nal.usda.gov/'],
   ['Gerichte aus aller Welt: eigene Rezepte von Vollwert, Nährwerte daraus mit dem BLS 4.0 berechnet. Richtwerte, keine Messwerte.', 'https://www.blsdb.de'],
   ['Lebensmittel und Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0, Lizenz CC BY 4.0. Auszug, Einheiten umgerechnet; Spuren zählen als 0.', 'https://www.blsdb.de'],

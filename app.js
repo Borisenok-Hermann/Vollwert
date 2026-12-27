@@ -105,6 +105,7 @@ function portion(c) {
   if (g === 'N' || /drink|saft$/i.test(n) || /^M1[15]/.test(c)) return [200, '1 Glas'];
   if (/^B5/.test(c)) return [60, '1 Stück']; if (g === 'B') return [50, '1 Scheibe'];
   if (g === 'W' || /^M[03-6]/.test(c)) return [30, '1 Scheibe']; if (g === 'Q') return [10, '1 EL']; if (g === 'R') return [5, '1 TL'];
+  if (g === 'D' && /keks|plätzchen/i.test(n)) return [10, '1 Stück'];
   if (/^H[1-4]/.test(c)) return [25, '1 Handvoll']; if (g === 'S') return [25, '1 Portion']; if (g === 'D') return [80, '1 Stück'];
   if (g === 'X' || g === 'Y') return [250, '1 Portion']; return [150, '1 Portion'];
 }
@@ -113,6 +114,7 @@ function suche(q, max = 40) {
   const ganz = norm(q).trim(), tr = [];
   for (const l of LM) { if (!w.every(t => l.s.includes(t)) && !(l.k && roh.length && roh.every(t => l.s.includes(t)))) continue;
     let p = l.n.length; const b = BEK[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
+    if (l.c.startsWith('ZS') && l.s.startsWith(roh[0] + ' ')) p -= 60;
     if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^\p{L}0-9]/gu, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
 }
@@ -530,13 +532,13 @@ const FEN = {
 };
 function treffer() {
   const q = wert('such'), b = basis(), el = $('#treffer'); if (!el) return;
-  const zl = c => `<button class="zeile" data-a="menge" data-v="${c}"><span>${esc(anzeigename(c))}<small>${NACH[c]?.o ? esc(NACH[c].o.split(', ')[0]) + ' · ' : ''}${portion(c)[1]}, ${portion(c)[0]} g</small></span><b>${z(werte(c).kcal * portion(c)[0] / 100, 0)} kcal</b></button>`;
+  const zl = c => `<button class="zeile" data-a="menge" data-v="${c}"><span>${esc(anzeigename(c))}<small>${NACH[c]?.o ? esc(NACH[c].o.split(', ')[0]) + ' · ' : ''}${portion(c)[1]}, ${kommav(portion(c)[0])} g</small></span><b>${z(werte(c).kcal * portion(c)[0] / 100, 0)} kcal</b></button>`;
   const eg = b.eigene.filter(e => norm(e.n).includes(norm(q))).map(e => `<button class="zeile" data-a="mengeeig" data-v="${e.id}"><span>${esc(e.n)}<small>eigenes Lebensmittel</small></span><b>${z(e.v.kcal, 0)} kcal/100 g</b></button>`).join(''), ge = b.gerichte.filter(e => norm(e.name).includes(norm(q))).map(g => `<button class="zeile" data-a="gerichtdazu" data-v="${g.id}"><span>${esc(g.name)}<small>Gericht mit ${g.e.length} Zutaten</small></span><b>${z(g.e.reduce((s, e) => s + kcalE(e), 0), 0)} kcal</b></button>`).join('');
-  const LK = [...new Set(LM.filter(l => l.k).map(l => l.k))];
-  if (q.length <= 1 && NEU.k) { el.innerHTML = `<div class="knopfe" style="margin:0 0 8px"><button class="sek" data-a="kueche" data-v="">‹ Zurück</button></div><h3>${esc(NEU.k)}</h3>${LM.filter(l => l.k === NEU.k).map(l => zl(l.c)).join('')}`; return; }
+  const LK = [...new Set(LM.filter(l => l.k).map(l => l.k))], SN = 'Süßes und Knabbern', nasch = () => [...LM.filter(l => l.c.startsWith('ZS')).map(l => l.c), ...NASCH.filter(c => NACH[c])].sort((a, b) => anzeigename(a).localeCompare(anzeigename(b), 'de'));
+  if (q.length <= 1 && NEU.k) { el.innerHTML = `<div class="knopfe" style="margin:0 0 8px"><button class="sek" data-a="kueche" data-v="">‹ Zurück</button></div><h3>${esc(NEU.k)}</h3>${(NEU.k === SN ? nasch() : LM.filter(l => l.k === NEU.k).map(l => l.c)).map(zl).join('')}`; return; }
   if (q.length > 1) { const t = suche(q); el.innerHTML = ge + eg + t.map(zl).join('') || `<p>Nichts gefunden. Versuch ein kürzeres Wort oder leg das Lebensmittel selbst an.</p>`; if (!t.length || t.length < 40) el.insertAdjacentHTML('beforeend', '<div class="knopfe"><button class="sek" data-a="eigen">Eigenes Lebensmittel anlegen</button></div>'); return; }
   const fav = b.fav.filter(c => NACH[c]), zul = b.zuletzt.filter(c => NACH[c] && !fav.includes(c)).slice(0, 12), h = {f: ['C133000', 'B271000', 'M141300', 'E111132', 'F503100', 'N410100'], m: ['K120134', 'X820162', 'G312132', 'V416172', 'X572153', 'T410082'], a: ['B101000', 'M402600', 'G561100', 'X214240', 'M711300', 'H960000'], s: ['F110100', 'H120100', 'H210100', 'S500000', 'N120000', 'F514100']}[NEU.m].filter(c => NACH[c]);
-  el.innerHTML = `${ge || eg ? `<h3>Gerichte und Eigenes</h3>${ge}${eg}<br>` : ''}${fav.length ? `<h3>Favoriten</h3>${fav.map(zl).join('')}<br>` : ''}${zul.length ? `<h3>Zuletzt</h3>${zul.map(zl).join('')}<br>` : ''}${fav.length + zul.length < 6 ? `<h3>Oft gegessen</h3>${h.map(zl).join('')}<br>` : ''}${LK.length ? `<h3>Gerichte nach Region</h3><div class="knopfe">${LK.map(k => `<button class="sek" data-a="kueche" data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}`;
+  el.innerHTML = `${ge || eg ? `<h3>Gerichte und Eigenes</h3>${ge}${eg}<br>` : ''}${fav.length ? `<h3>Favoriten</h3>${fav.map(zl).join('')}<br>` : ''}${zul.length ? `<h3>Zuletzt</h3>${zul.map(zl).join('')}<br>` : ''}${fav.length + zul.length < 6 ? `<h3>Oft gegessen</h3>${h.map(zl).join('')}<br>` : ''}<h3>Süßes und Snacks</h3><div class="knopfe"><button class="sek" data-a="kueche" data-v="${SN}">${SN}</button></div>${LK.length ? `<h3>Gerichte nach Region</h3><div class="knopfe">${LK.map(k => `<button class="sek" data-a="kueche" data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}`;
 }
 function bericht() {
   const p = P(), a = schnitt(14), b = basis(), zi = ziele(), o = [`Vollwert, Bericht vom ${datum(heute()).toLocaleDateString('de-DE')}`, 'Selbst erfasste Daten, keine Diagnose.', ...(personen().length > 1 ? ['Profil: ' + person().name] : []), '']; if (b.profil) o.push(`${p.sex === 'w' ? 'Frau' : 'Mann'}, ${p.alter} Jahre, ${z(p.gr, 0)} cm, ${z(p.kg, 1)} kg, BMI ${z(zi.bmi, 1)}`);
