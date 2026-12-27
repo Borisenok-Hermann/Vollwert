@@ -352,7 +352,19 @@ const TO = $('#toast'); let toastZeit; function toast(t, knopf, fn) { const el =
 /* ---------- Fenster ---------- */
 // iPhone, vom Home-Bildschirm geöffnet: Nach der Tastatur meldet iOS die Seite manchmal zu niedrig, dann hing die untere Leiste zu hoch.
 // Darum zählt die größte gemeldete Höhe, und die Seite selbst scrollt nie, nur #rolle.
-if (navigator.standalone === true) { const H = {}, hoch = () => { H[innerWidth] = Math.max(H[innerWidth] || 0, innerHeight); document.documentElement.style.setProperty('--h', H[innerWidth] + 'px'); }; hoch(); addEventListener('resize', hoch); addEventListener('orientationchange', () => setTimeout(hoch, 400)); addEventListener('pageshow', hoch); }
+if (navigator.standalone === true) {
+  // iOS meldet als Home-Bildschirm-App falsche Höhen: nach der Tastatur zu klein (darum zählt der größte Wert), beim Start manchmal
+  // die ganze Bildschirmhöhe, obwohl die Seite erst unter der Statusleiste beginnt (dann ist der obere Sicherheitsabstand 0)
+  const H = {}, fuehler = document.createElement('div'); fuehler.style.cssText = 'position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top,0px)'; document.body.append(fuehler);
+  const hoch = () => {
+    const h = innerHeight, sh = screen.height, hochkant = innerWidth <= h || innerWidth === screen.width, oben = parseFloat(getComputedStyle(fuehler).paddingTop) || 0, k = innerWidth + (oben ? 'v' : 'u');
+    if (!hochkant || oben || h <= sh - 15) H[k] = Math.max(H[k] || 0, h);
+    const leiste = sh <= 736 ? 20 : sh === 844 || sh === 926 ? 47 : sh <= 812 || sh === 896 ? 50 : 62; // nur solange kein glaubhafter Wert da ist
+    document.documentElement.style.setProperty('--h', (H[k] || sh - leiste) + 'px');
+  };
+  hoch(); for (const e of ['resize', 'pageshow', 'focus']) addEventListener(e, hoch); window.visualViewport?.addEventListener('resize', hoch); document.addEventListener('visibilitychange', hoch);
+  addEventListener('orientationchange', () => setTimeout(hoch, 400)); for (const ms of [100, 400, 1000, 2500]) setTimeout(hoch, ms);
+}
 addEventListener('focusout', () => setTimeout(() => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) window.scrollTo(0, 0); }, 80));
 let F = null; const dlg = $('#dlg');
 function oeffne(name, arg = {}) { kameraAus(); kistopp?.abort(); F = {name, arg}; const r = FEN[name](arg); if (!r) return; document.body.append(TO); TO.hidden = true; dlg.innerHTML = `<header><h2 id="dt">${r.t}${personen().length > 1 && ['neu', 'menge', 'gesund', 'gesundtext', 'befund', 'supp', 'med', 'koerper', 'profil', 'ki', 'kimahl', 'bericht', 'marker', 'gericht'].includes(name) ? `<small class="leise" style="display:block;font:400 14px var(--text)">Profil: ${esc(person().name)}</small>` : ''}</h2><button data-a="zu" aria-label="Schließen" style="font-size:24px">×</button></header><div class="in">${r.h}</div>`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; r.nach?.(); merke(); }
