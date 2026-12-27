@@ -45,3 +45,8 @@ Die Uhr ist in dieser App~The watch is not connected in this app. No new values 
 Uhr verbinden~Connect watch~Подключить часы
 Die Startseite zeigt jetzt~The start page now shows when the watch is no longer connected.~На главной странице теперь видно, если часы отключены.
 Die EKG-Kurve der Uhr steht~The watch’s ECG trace is now shown right on the start page.~Кривая ЭКГ с часов теперь видна прямо на главной странице.
+EKG der Withings-Uhr~ECG from the Withings watch~ЭКГ с часов Withings
+EKGs gibt Withings nicht~Withings does not pass ECGs on to Apple Health. They come through your relay.~Withings не передаёт ЭКГ в Apple Health. Они приходят через ваш промежуточный сервер.
+EKG verbinden~Connect ECG~Подключить ЭКГ
+Deine Zwischenstation: {0}~Your relay: {0}~Ваш промежуточный сервер: {0}
+Bereit für die iPhone-App:~Ready for the iPhone app: Apple Health and ECG work together.~Готово для приложения iPhone: Apple Health и ЭКГ работают вместе.

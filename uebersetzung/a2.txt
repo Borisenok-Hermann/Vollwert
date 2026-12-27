@@ -68,7 +68,7 @@ Letzte 90 Tage neu holen~Fetch the last 90 days again~Загрузить пос�
 Verbinden~Connect~Подключить
 Trennen~Disconnect~Отключить
 Vitamika liest Ruhepuls,~Vitamika reads resting heart rate, heart rate, sleep, steps, oxygen, heart rate variability, weight and blood pressure. Nothing is written, and the values stay on this iPhone.~Vitamika читает пульс в покое, пульс, сон, шаги, кислород, вариабельность пульса, вес и давление. Ничего не записывается, данные остаются на этом iPhone.
-Damit deine Uhr dabei~To include your watch, the Withings app must be connected to Apple Health.~Чтобы учитывались часы, приложение Withings должно быть связано с Apple Health.
+Damit Uhr und Waage dabei~To include your watch and scale, their apps must be allowed to write to Apple Health.~Чтобы учитывались часы и весы, их приложениям нужно разрешить запись в Apple Health.
 Verbrannte Kalorien~Vitamika does not import calories burned; they do not change your daily goal.~Сожжённые калории Vitamika не загружает, дневная цель от них не меняется.
 {0} Schläge pro Minute~{0} beats per minute~{0} ударов в минуту
 Withings hat Anzeichen~Withings detected signs of atrial fibrillation. Show this recording to your doctor soon. For chest pain, shortness of breath, fainting or paralysis call 112 immediately.~Withings нашёл признаки мерцательной аритмии. Покажите эту запись врачу в ближайшее время. При боли в груди, нехватке воздуха, обмороке или параличе сразу звоните 112.
