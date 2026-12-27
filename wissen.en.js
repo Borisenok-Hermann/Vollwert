@@ -282,7 +282,7 @@ S640000|Rum ball|20|1 piece
 S465000|Candied almonds|25|1 handful
 S680000|Ice chocolates|10|1 piece
 S830000|Muesli bar|25|1 bar
-S241000|Vanilla ice cream|75|1 scoop
+S241000|Vanilla ice cream|75|1 ball
 S120000|Honey|20|1 tbsp
 S132000|Jam|20|1 tbsp
 S145000|Hazelnut spread|20|1 tbsp

@@ -306,6 +306,7 @@ const SYM = {profil: ['<circle cx="12" cy="7.500" r="3.500"/><path d="M5 20.500c
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.15.0', '2026-12-27', 'Merci-Kugeln: Lovelies und Weihnachtskugeln.'],
   ['3.14.0', '2026-12-27', 'Profile können jetzt nur Werte zeigen, ganz ohne Ernährungstipps.'],
   ['3.13.0', '2026-12-27', 'Gefüllte Honigbonbons aus Italien (Caramelle ripiene al miele).'],
   ['3.12.0', '2026-12-27', 'Copyright und Kaffee-Button auf jeder Seite, dazu diese Liste der Neuerungen.'],

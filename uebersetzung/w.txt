@@ -415,7 +415,7 @@ Eiskonfekt~Ice chocolates~Конфеты «ледяной шоколад»
 Müsliriegel~Muesli bar~Батончик мюсли
 1 Riegel~1 bar~1 батончик
 Vanilleeis~Vanilla ice cream~Мороженое ванильное
-1 Kugel~1 scoop~1 шарик
+1 Kugel~1 ball~1 шарик
 Honig~Honey~Мёд
 Konfitüre~Jam~Варенье, джем
 Nuss-Nougat-Creme~Hazelnut spread~Шоколадно-ореховая паста

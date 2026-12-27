@@ -40,3 +40,4 @@ Für Menschen, bei denen allgemeine Tipps nicht passen, etwa nach einer Operatio
 Ernährungstipps sind in diesem Profil aus~Nutrition tips are off in this profile~Советы по питанию в этом профиле выключены
 Ernährungstipps sind wieder an~Nutrition tips are on again~Советы по питанию снова включены
 Profile können jetzt nur Werte zeigen, ganz ohne Ernährungstipps.~Profiles can now show values only, with no nutrition tips at all.~Профили теперь могут показывать только значения, совсем без советов по питанию.
+Merci-Kugeln: Lovelies~Merci balls: Lovelies and Christmas balls.~Шарики Merci: Lovelies и рождественские.

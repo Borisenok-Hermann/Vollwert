@@ -285,3 +285,5 @@ ZSTdubai~Dubai chocolate with pistachio
 ZSIturron~Turrón, almond nougat
 ZSIbombay~Bombay mix, spicy
 ZSImiele~Honey-filled sweet (caramelle ripiene al miele)
+ZSmercilovelies~Merci Lovelies, praline balls
+ZSmerciweihnacht~Merci Christmas balls, praliné
