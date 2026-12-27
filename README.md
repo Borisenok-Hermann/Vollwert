@@ -1,4 +1,4 @@
-# Vollwert
+# Vitamika
 
 Ernährungstagebuch als Web-App: Essen eintragen, Vitamine und Mineralstoffe mit dem Tagesbedarf vergleichen, Blutwerte im Verlauf sehen.
 

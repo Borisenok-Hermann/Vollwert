@@ -1,4 +1,4 @@
-/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
+/* Vitamika. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 'use strict';
 /* Fachwissen der App: Nährstoffe, Blutwerte, Schnellauswahl. Quellen stehen in QUELLEN. */
 
@@ -317,7 +317,7 @@ const QUELLEN = [
   ["Справочник: кофеин, Федеральный институт оценки рисков Германии", 'https://www.bfr.bund.de/fragen-und-antworten/thema/fragen-und-antworten-zu-koffein-und-koffeinhaltigen-lebensmitteln-einschliesslich-energy-drinks/'],
   ["Сладости, чипсы и печенье известных марок: калории и основные вещества по данным упаковок с сайтов производителей, магазинов и Open Food Facts (лицензия ODbL). Снеки из России, Турции и других стран частично по данным магазинов, частично рассчитаны по типичным ингредиентам. Недостающие значения, витамины и минералы взяты у самого похожего продукта в BLS 4.0. Рецептуры меняются, при сомнении верьте упаковке.", 'https://de.openfoodfacts.org/'],
   ["Греческий йогурт: 0 и 2 % жира по USDA FoodData Central; 10 %: среднее по упаковкам, витамины и минералы от сливочного йогурта из BLS 4.0. Elinas: данные упаковки, витамины и минералы оценены.", 'https://fdc.nal.usda.gov/'],
-  ["Блюда мира: собственные рецепты Vollwert, пищевая ценность рассчитана по BLS 4.0. Это ориентиры, а не измерения.", 'https://www.blsdb.de'],
+  ["Блюда мира: собственные рецепты Vitamika, пищевая ценность рассчитана по BLS 4.0. Это ориентиры, а не измерения.", 'https://www.blsdb.de'],
   ["Продукты и пищевая ценность: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0, лицензия CC BY 4.0. Выдержка, единицы пересчитаны; следы считаются нулём.", 'https://www.blsdb.de'],
   ["Продукты по штрихкоду: Open Food Facts, лицензия ODbL. Данные вносят добровольцы.", 'https://de.openfoodfacts.org'],
   ["Витамины, суточная норма по DGE/ÖGE", 'https://www.gesundheit.gv.at/leben/ernaehrung/info/tagesbedarf-vitamine.html'],

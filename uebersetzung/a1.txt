@@ -116,7 +116,7 @@ Von deiner Uhr~From your watch~С ваших часов
 Tag~day~день
 Tage~days~дн.
 Werte für {0} {1} übernommen~Values for {0} {1} imported~Загружены данные за {0} {1}
-Keine Werte gefunden. Prüf~No values found. Check in the Health app whether Vollwert may read data and whether Withings stores data there.~Данных нет. Проверьте в приложении «Здоровье», разрешено ли Vollwert чтение и сохраняет ли Withings туда данные.
+Keine Werte gefunden. Prüf~No values found. Check in the Health app whether Vitamika may read data and whether Withings stores data there.~Данных нет. Проверьте в приложении «Здоровье», разрешено ли Vitamika чтение и сохраняет ли Withings туда данные.
 Apple Health antwortet nicht.~Apple Health is not responding. Please try again shortly.~Apple Health не отвечает. Попробуйте чуть позже.
 Withings hat den Zugang abgelehnt.~Withings refused access. Please sign in again in your profile under “Withings watch”.~Withings отклонил доступ. Войдите заново в профиле, раздел «Часы Withings».
 In der Zwischenstation fehlen~CLIENT_ID and CLIENT_SECRET are still missing in the relay.~На промежуточном сервере ещё нет CLIENT_ID и CLIENT_SECRET.
@@ -125,8 +125,8 @@ Withings antwortet nicht.~Withings is not responding. Please try again shortly.~
 {0}Ein Teil fehlt noch,~{0}Some data is still missing, try again later.~{0}Часть данных ещё не пришла, попробуйте позже.
 Verbunden, aber Withings~Connected, but Withings has no values for this period. Open the Withings app once so the watch uploads them.~Подключено, но у Withings нет данных за это время. Откройте приложение Withings, чтобы часы их передали.
 Die Zwischenstation ist nicht~The relay cannot be reached. Check the address and your internet connection.~Промежуточный сервер недоступен. Проверьте адрес и интернет.
-{0}{1} einnehmen und~{0}{1}: take and tick off in Vollwert~{0}{1}: примите и отметьте в Vollwert
-Mitteilungen sind ausgeschaltet.~Notifications are off. Allow them in the iPhone settings under Vollwert.~Уведомления выключены. Разрешите их в настройках iPhone, раздел Vollwert.
+{0}{1} einnehmen und~{0}{1}: take and tick off in Vitamika~{0}{1}: примите и отметьте в Vitamika
+Mitteilungen sind ausgeschaltet.~Notifications are off. Allow them in the iPhone settings under Vitamika.~Уведомления выключены. Разрешите их в настройках iPhone, раздел Vitamika.
 Noch leer~Still empty~Пока пусто
 knapp~low~мало
 Alles da~All covered~Всего хватает
@@ -212,7 +212,7 @@ Bauchumfang~Waist~Талия
 3 Monate~3 months~3 месяца
 1 Jahr~1 year~1 год
 Deine Einträge liegen in deinem~Your entries are stored in your private area of this app in your Claude account. People you share the app with cannot see them.~Ваши записи лежат в вашей личной области приложения в аккаунте Claude. Другие люди их не видят, даже если вы поделились приложением.
-nicht verschickt. Nur~not sent anywhere. Only for the watch does Vollwert query your relay to Withings.~никуда не отправляются. Только для часов Vollwert обращается к вашему промежуточному серверу Withings.
+nicht verschickt. Nur~not sent anywhere. Only for the watch does Vitamika query your relay to Withings.~никуда не отправляются. Только для часов Vitamika обращается к вашему промежуточному серверу Withings.
 nirgendwohin geschickt.~not sent anywhere.~никуда не отправляются.
 Lösch die App nicht,~Do not delete the app without making a backup first.~Не удаляйте приложение, не сделав резервную копию.
 Leg die App auf den~Add the app to your home screen, otherwise Safari may delete the data after a week without a visit.~Добавьте приложение на экран «Домой», иначе Safari может удалить данные через неделю без посещений.
@@ -266,7 +266,7 @@ Die Richtwerte gelten für gesunde~The reference values are for healthy adults. 
 Quellen~Sources~Источники
 Rechte~Rights~Права
 © 2026 Dennis Hermann.~© 2026 Dennis Hermann. All rights reserved.~© 2026 Dennis Hermann. Все права защищены.
-Du darfst Vollwert kostenlos~You may use Vollwert free of charge. You may copy, change or pass on the code, design, app icon and texts only with written permission. What you enter belongs to you.~Пользоваться Vollwert можно бесплатно. Код, дизайн, значок и тексты можно копировать, менять и передавать только с письменного разрешения. Всё, что вы записываете, принадлежит вам.
+Du darfst Vitamika kostenlos~You may use Vitamika free of charge. You may copy, change or pass on the code, design, app icon and texts only with written permission. What you enter belongs to you.~Пользоваться Vitamika можно бесплатно. Код, дизайн, значок и тексты можно копировать, менять и передавать только с письменного разрешения. Всё, что вы записываете, принадлежит вам.
 Teile von anderen~Parts by others~Чужие компоненты
 Nährwerte: Max Rubner~Nutrition values: Max Rubner-Institut (2025), German Nutrient Database (BLS) 4.0~Пищевая ценность: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0
 bearbeitet~adapted~с изменениями

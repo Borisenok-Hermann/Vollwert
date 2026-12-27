@@ -1,4 +1,4 @@
-# Withings-Uhr mit Vollwert verbinden
+# Withings-Uhr mit Vitamika verbinden
 
 Withings gibt Messwerte nur an einen eigenen kleinen Server heraus, nicht direkt an eine Web-App. Dieser Server ist `worker.js`. Er läuft kostenlos bei Cloudflare und speichert keine Messwerte. Am besten geht das am Computer.
 
@@ -28,13 +28,13 @@ Withings gibt Messwerte nur an einen eigenen kleinen Server heraus, nicht direkt
 
 Das Client Secret gehört nur zu Cloudflare. Nie in dieses Repo, nie in einen Chat.
 
-## 4. In Vollwert
+## 4. In Vitamika
 
 1. Profil öffnen, dann „Withings-Uhr“.
 2. Die Adresse des Workers eintragen.
 3. Auf „Bei Withings anmelden“ tippen, zustimmen und den Code kopieren.
 4. Den Code einfügen und auf „Verbinden“ tippen.
 
-## Uhr in Vollwert einblenden
+## Uhr in Vitamika einblenden
 
 Die Withings-Uhr ist in der App ausgeblendet. Tippe im Profil ganz unten fünfmal schnell auf „Version“, dann erscheint der Eintrag „Withings-Uhr“. Wo sie schon eingerichtet ist, bleibt sie sichtbar.

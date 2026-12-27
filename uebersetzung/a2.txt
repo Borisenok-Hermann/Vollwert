@@ -67,15 +67,15 @@ Die Werte kommen in das~The values go into the profile {0}.~Данные поп�
 Letzte 90 Tage neu holen~Fetch the last 90 days again~Загрузить последние 90 дней заново
 Verbinden~Connect~Подключить
 Trennen~Disconnect~Отключить
-Vollwert liest Ruhepuls,~Vollwert reads resting heart rate, heart rate, sleep, steps, oxygen, heart rate variability, weight and blood pressure. Nothing is written, and the values stay on this iPhone.~Vollwert читает пульс в покое, пульс, сон, шаги, кислород, вариабельность пульса, вес и давление. Ничего не записывается, данные остаются на этом iPhone.
+Vitamika liest Ruhepuls,~Vitamika reads resting heart rate, heart rate, sleep, steps, oxygen, heart rate variability, weight and blood pressure. Nothing is written, and the values stay on this iPhone.~Vitamika читает пульс в покое, пульс, сон, шаги, кислород, вариабельность пульса, вес и давление. Ничего не записывается, данные остаются на этом iPhone.
 Damit deine Uhr dabei~To include your watch, the Withings app must be connected to Apple Health.~Чтобы учитывались часы, приложение Withings должно быть связано с Apple Health.
-Verbrannte Kalorien~Vollwert does not import calories burned; they do not change your daily goal.~Сожжённые калории Vollwert не загружает, дневная цель от них не меняется.
+Verbrannte Kalorien~Vitamika does not import calories burned; they do not change your daily goal.~Сожжённые калории Vitamika не загружает, дневная цель от них не меняется.
 {0} Schläge pro Minute~{0} beats per minute~{0} ударов в минуту
 Withings hat Anzeichen~Withings detected signs of atrial fibrillation. Show this recording to your doctor soon. For chest pain, shortness of breath, fainting or paralysis call 112 immediately.~Withings нашёл признаки мерцательной аритмии. Покажите эту запись врачу в ближайшее время. При боли в груди, нехватке воздуха, обмороке или параличе сразу звоните 112.
 {0} Uhr{1}~{0}{1}~{0}{1}
 Uhr~~
 Kurve wird geholt~Fetching trace …~Загрузка кривой …
-Die Einordnung kommt von~The rating comes from Withings, not from Vollwert. It does not detect a heart attack and does not replace an ECG at your doctor’s. If you have symptoms, how you feel counts, not the watch’s result.~Оценку даёт Withings, а не Vollwert. Она не распознаёт инфаркт и не заменяет ЭКГ у врача. При жалобах важно ваше самочувствие, а не результат часов.
+Die Einordnung kommt von~The rating comes from Withings, not from Vitamika. It does not detect a heart attack and does not replace an ECG at your doctor’s. If you have symptoms, how you feel counts, not the watch’s result.~Оценку даёт Withings, а не Vitamika. Она не распознаёт инфаркт и не заменяет ЭКГ у врача. При жалобах важно ваше самочувствие, а не результат часов.
 Werte deiner Uhr~Values from your watch~Данные ваших часов
 Schnitt der Woche: {0}~Weekly average: {0}{1}~Среднее за неделю: {0}{1}
 Verlauf ansehen~View trend~Посмотреть динамику
@@ -87,7 +87,7 @@ Withings gibt EKGs für~Withings does not release ECGs for your access (message 
 Noch kein EKG gefunden.~No ECG found yet. Start the measurement on the watch.~ЭКГ пока нет. Запустите измерение на часах.
 Tippe auf einen Wert,~Tap a value to see its trend.~Нажмите на показатель, чтобы увидеть динамику.
 Zuletzt abgeglichen: {0}.~Last synced: {0}.~Последнее обновление: {0}.
-{0}Solange Vollwert offen~{0}While Vollwert is open this happens by itself every 10 minutes, and each time you open it.~{0}Пока Vollwert открыт, это происходит само каждые 10 минут и при каждом открытии.
+{0}Solange Vitamika offen~{0}While Vitamika is open this happens by itself every 10 minutes, and each time you open it.~{0}Пока Vitamika открыт, это происходит само каждые 10 минут и при каждом открытии.
 Letzte 90 Tage holen~Fetch the last 90 days~Загрузить последние 90 дней
 1. Adresse deiner~1. Address of your relay~1. Адрес вашего промежуточного сервера
 3. Code einfügen~3. Paste code~3. Вставьте код
@@ -95,7 +95,7 @@ Letzte 90 Tage holen~Fetch the last 90 days~Загрузить последни�
 Bei Withings anmelden~Sign in to Withings~Войти в Withings
 Die Messwerte laufen nur~The values only pass through your relay and are not stored there. Access stays on this device.~Данные только проходят через ваш промежуточный сервер и там не хранятся. Доступ остаётся на этом устройстве.
 Zwischenstation einrichten~Set up relay~Настроить промежуточный сервер
-Vollwert holt Schritte,~Vollwert fetches steps, heart rate, sleep, oxygen, ECG, weight and blood pressure from your Withings account. What you enter by hand stays.~Vollwert загружает шаги, пульс, сон, кислород, ЭКГ, вес и давление из вашего аккаунта Withings. То, что вы ввели вручную, остаётся.
+Vitamika holt Schritte,~Vitamika fetches steps, heart rate, sleep, oxygen, ECG, weight and blood pressure from your Withings account. What you enter by hand stays.~Vitamika загружает шаги, пульс, сон, кислород, ЭКГ, вес и давление из вашего аккаунта Withings. То, что вы ввели вручную, остаётся.
 Erinnerungen~Reminders~Напоминания
 Einschalten~Turn on~Включить
 Ausschalten~Turn off~Выключить
@@ -205,7 +205,7 @@ Zuletzt~Recent~Недавнее
 Oft gegessen~Eaten often~Часто едят
 Gerichte nach Region~Dishes by region~Блюда по регионам
 Süßes und Snacks~Sweets and snacks~Сладости и снеки
-Vollwert, Bericht vom~Vollwert, report from {0}~Vollwert, отчёт от {0}
+Vitamika, Bericht vom~Vitamika, report from {0}~Vitamika, отчёт от {0}
 Selbst erfasste Daten,~Self-recorded data, not a diagnosis.~Данные внесены самостоятельно, это не диагноз.
 {0}, {1} Jahre, {2} cm, {3} kg, BMI {4}~{0}, {1} years, {2} cm, {3} kg, BMI {4}~{0}, возраст {1}, {2} cm, {3} kg, ИМТ {4}
 Schwangerschaftsdrittel~Trimester {0}~Триместр {0}
@@ -326,12 +326,12 @@ Bitte {0} prüfen: nur~Please check {0}: one number only.~Проверьте {0}
 Bitte mindestens einen~Please enter at least one value.~Введите хотя бы одно значение.
 Befund gespeichert~Report saved~Анализ сохранён
 Befund gelöscht~Report deleted~Анализ удалён
-Vollwert: Ernährung,~Vollwert: nutrition, vitamins and blood tests at a glance. Free and without an account.~Vollwert: питание, витамины и анализы в одном месте. Бесплатно и без регистрации.
-Vollwert-Bericht~Vollwert report~Отчёт Vollwert
+Vitamika: Ernährung,~Vitamika: nutrition, vitamins and blood tests at a glance. Free and without an account.~Vitamika: питание, витамины и анализы в одном месте. Бесплатно и без регистрации.
+Vitamika-Bericht~Vitamika report~Отчёт Vitamika
 Link kopiert.~Link copied. You can paste it now.~Ссылка скопирована. Теперь её можно вставить.
 Kopiert~Copied~Скопировано
 Text ist markiert.~The text is selected. Please copy it by hand.~Текст выделен. Скопируйте его вручную.
-Das ist keine Vollwert~This is not a Vollwert backup.~Это не резервная копия Vollwert.
+Das ist keine Vitamika~This is not a Vitamika backup.~Это не резервная копия Vitamika.
 {0} Einträge eingespielt~{0} entries restored~Загружено записей: {0}
 Bitte die Mengen prüfen.~Please check the amounts.~Проверьте количество.
 Nichts ausgewählt.~Nothing selected.~Ничего не выбрано.

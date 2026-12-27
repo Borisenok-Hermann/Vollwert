@@ -1,4 +1,4 @@
-/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
+/* Vitamika. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 /* Gestaltung im Stil von iOS 26: Glaskarten auf farbigem Licht */
 :root{--text:-apple-system,BlinkMacSystemFont,Figtree,system-ui,sans-serif;--kopf:-apple-system,BlinkMacSystemFont,Gabarito,system-ui,sans-serif;--rund:ui-rounded,-apple-system,Gabarito,system-ui,sans-serif;
 --bg:light-dark(#f3f4fa,#000);--karte:light-dark(#fff,#1b1b20);--blatt0:light-dark(#fbfbfe,#1b1b20);--ink:light-dark(#14131c,#f6f5fb);--mut:light-dark(#66647a,#a5a3b5);--line:light-dark(#14131c14,#ffffff1a);--soft:light-dark(#e9eaf4,#ffffff17);--feld:light-dark(#eeeff7,#ffffff14);--plate:light-dark(#fff,#1b1b20);--rim:light-dark(#eceef6,#33333b);--track:light-dark(#e9eaf3,#34343c);--gelb:#ff9f0a;--rot:light-dark(#b02cff,#c66bff);--blau:light-dark(#0a7bff,#3b9bff);--blatt:light-dark(#19b45b,#35d178);

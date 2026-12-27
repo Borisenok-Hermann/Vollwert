@@ -1,4 +1,4 @@
-/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
+/* Vitamika. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 'use strict';
 /* Fachwissen der App: Nährstoffe, Blutwerte, Schnellauswahl. Quellen stehen in QUELLEN. */
 
@@ -317,7 +317,7 @@ const QUELLEN = [
   ["Encyclopedia: caffeine, German Federal Institute for Risk Assessment", 'https://www.bfr.bund.de/fragen-und-antworten/thema/fragen-und-antworten-zu-koffein-und-koffeinhaltigen-lebensmitteln-einschliesslich-energy-drinks/'],
   ["Branded sweets, crisps and biscuits: calories and main nutrients from package labels on manufacturers’ pages, online shops and Open Food Facts (ODbL licence). Snacks from Russia, Turkey and other countries partly from online shops, partly calculated from typical ingredients. Missing values, vitamins and minerals come from the most similar food in BLS 4.0. Recipes can change; if in doubt, the package applies.", 'https://de.openfoodfacts.org/'],
   ["Greek yoghurt: 0 and 2% fat from USDA FoodData Central; 10% fat: average of package labels, vitamins and minerals from cream yoghurt in BLS 4.0. Elinas: package labels, vitamins and minerals estimated.", 'https://fdc.nal.usda.gov/'],
-  ["Dishes from around the world: Vollwert’s own recipes, nutrition calculated from them with BLS 4.0. Guide values, not measurements.", 'https://www.blsdb.de'],
+  ["Dishes from around the world: Vitamika’s own recipes, nutrition calculated from them with BLS 4.0. Guide values, not measurements.", 'https://www.blsdb.de'],
   ["Foods and nutrition values: Max Rubner-Institut (2025), German Nutrient Database (BLS) 4.0, licence CC BY 4.0. Excerpt, units converted; traces count as 0.", 'https://www.blsdb.de'],
   ["Products by barcode: Open Food Facts, ODbL licence. Volunteers enter the data.", 'https://de.openfoodfacts.org'],
   ["Vitamins, daily needs according to DGE/ÖGE", 'https://www.gesundheit.gv.at/leben/ernaehrung/info/tagesbedarf-vitamine.html'],

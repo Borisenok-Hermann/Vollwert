@@ -1,4 +1,4 @@
-/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
+/* Vitamika. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 'use strict';
 /* Fachwissen der App: Nährstoffe, Blutwerte, Schnellauswahl. Quellen stehen in QUELLEN. */
 
@@ -317,7 +317,7 @@ const QUELLEN = [
   ['Lexikon: Koffein, Bundesinstitut für Risikobewertung', 'https://www.bfr.bund.de/fragen-und-antworten/thema/fragen-und-antworten-zu-koffein-und-koffeinhaltigen-lebensmitteln-einschliesslich-energy-drinks/'],
   ['Süßigkeiten, Chips und Kekse mit Markennamen: Kalorien und Hauptnährstoffe nach Packungsangaben aus Herstellerseiten, Onlineshops und Open Food Facts (Lizenz ODbL). Snacks aus Russland, der Türkei und anderen Ländern teils nach Angaben von Onlineshops, teils aus typischen Zutaten berechnet. Einzelne fehlende Werte sowie Vitamine und Mineralstoffe stammen vom ähnlichsten Lebensmittel im BLS 4.0. Rezepturen können sich ändern, im Zweifel gilt die Packung.', 'https://de.openfoodfacts.org/'],
   ['Griechischer Joghurt: 0 und 2 % Fett nach USDA FoodData Central; 10 % Fett: Durchschnitt von Packungsangaben, Vitamine und Mineralstoffe vom Sahnejoghurt aus dem BLS 4.0. Elinas: Packungsangaben, Vitamine und Mineralstoffe geschätzt.', 'https://fdc.nal.usda.gov/'],
-  ['Gerichte aus aller Welt: eigene Rezepte von Vollwert, Nährwerte daraus mit dem BLS 4.0 berechnet. Richtwerte, keine Messwerte.', 'https://www.blsdb.de'],
+  ['Gerichte aus aller Welt: eigene Rezepte von Vitamika, Nährwerte daraus mit dem BLS 4.0 berechnet. Richtwerte, keine Messwerte.', 'https://www.blsdb.de'],
   ['Lebensmittel und Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0, Lizenz CC BY 4.0. Auszug, Einheiten umgerechnet; Spuren zählen als 0.', 'https://www.blsdb.de'],
   ['Produkte per Barcode: Open Food Facts, Lizenz ODbL. Die Angaben tragen Freiwillige ein.', 'https://de.openfoodfacts.org'],
   ['Vitamine, Tagesbedarf nach DGE/ÖGE', 'https://www.gesundheit.gv.at/leben/ernaehrung/info/tagesbedarf-vitamine.html'],

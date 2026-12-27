@@ -1,4 +1,4 @@
-/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten, siehe LICENSE. */
+/* Vitamika. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten, siehe LICENSE. */
 // Zwischenstation zu Withings für einen Cloudflare Worker.
 // Withings erlaubt keine Abrufe aus dem Browser und verlangt ein Geheimnis. Beides erledigt dieser Worker.
 // Er speichert nichts: Der Zugang liegt nur im Gerät, die Messwerte laufen nur durch.
@@ -86,14 +86,14 @@ export default {
     }
     if (u.pathname === '/callback' && u.searchParams.has('code')) {
       const state = /(?:^|;\s*)state=([\w-]+)/.exec(r.headers.get('Cookie') ?? '')?.[1];
-      if (!state || state !== u.searchParams.get('state')) return seite('Bitte noch einmal', '<p>Die Anmeldung ist abgelaufen. Geh zurück zu Vollwert und tippe wieder auf „Bei Withings anmelden“.</p>', 400);
+      if (!state || state !== u.searchParams.get('state')) return seite('Bitte noch einmal', '<p>Die Anmeldung ist abgelaufen. Geh zurück zu Vitamika und tippe wieder auf „Bei Withings anmelden“.</p>', 400);
       try {
         const b = await zugang(env, {grant_type: 'authorization_code', code: u.searchParams.get('code'), redirect_uri: rueck});
         if (!/^[\w.-]+$/.test(b.refresh_token)) throw new Fehler('withings', 0);
-        return seite('Verbunden', `<p>Kopiere den Code und füge ihn in Vollwert ein. Gib ihn niemandem, er öffnet deine Messwerte.</p><textarea id="c" readonly>${b.refresh_token}</textarea><button id="k">Code kopieren</button><script>k.onclick=async()=>{try{await navigator.clipboard.writeText(c.value)}catch{c.select();document.execCommand('copy')}k.textContent='Kopiert. Jetzt zurück zu Vollwert.'}</script>`, 200, {'Set-Cookie': 'state=; Path=/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax'});
+        return seite('Verbunden', `<p>Kopiere den Code und füge ihn in Vitamika ein. Gib ihn niemandem, er öffnet deine Messwerte.</p><textarea id="c" readonly>${b.refresh_token}</textarea><button id="k">Code kopieren</button><script>k.onclick=async()=>{try{await navigator.clipboard.writeText(c.value)}catch{c.select();document.execCommand('copy')}k.textContent='Kopiert. Jetzt zurück zu Vitamika.'}</script>`, 200, {'Set-Cookie': 'state=; Path=/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax'});
       } catch (e) {
         console.log('callback', e.status, e.text); const ok = await geheimPasst(env), info = `<p>Meldung von Withings: ${Number(e.status) || 0}${e.text ? ', ' + sicher(e.text) : ''}</p>`;
-        return seite('Das hat nicht geklappt', (ok === false ? '<p><b>Client ID und Client Secret passen nicht zusammen.</b> Trag beide bei Cloudflare noch einmal ein.</p>' : ok ? '<p><b>Client ID und Client Secret stimmen.</b> Nur der Anmelde-Code war schon verbraucht oder abgelaufen. Geh zurück zu Vollwert, tippe noch einmal auf „Bei Withings anmelden“ und lade diese Seite nicht neu.</p>' : '<p>Geh zurück zu Vollwert und versuch die Anmeldung noch einmal.</p>') + info, 502);
+        return seite('Das hat nicht geklappt', (ok === false ? '<p><b>Client ID und Client Secret passen nicht zusammen.</b> Trag beide bei Cloudflare noch einmal ein.</p>' : ok ? '<p><b>Client ID und Client Secret stimmen.</b> Nur der Anmelde-Code war schon verbraucht oder abgelaufen. Geh zurück zu Vitamika, tippe noch einmal auf „Bei Withings anmelden“ und lade diese Seite nicht neu.</p>' : '<p>Geh zurück zu Vitamika und versuch die Anmeldung noch einmal.</p>') + info, 502);
       }
     }
     if ((u.pathname === '/daten' || u.pathname === '/ekg') && r.method === 'POST') {
@@ -104,6 +104,6 @@ export default {
       if (u.pathname === '/ekg') { try { const k = await ruf('/v2/heart', {action: 'get', signalid: d.id}, b.access_token); return json({token: b.refresh_token, signal: k.signal, hz: k.sampling_frequency}); } catch (e) { console.log('ekg', e.status, e.text); return json({token: b.refresh_token, fehler: 'ekg', nr: e.status}); } }
       return json({token: b.refresh_token, ...(await holen(b.access_token, d.von, d.bis))});
     }
-    return seite('Vollwert und Withings', '<p>Die Zwischenstation läuft. Öffne Vollwert und verbinde dort deine Uhr.</p>', u.pathname === '/' || u.pathname === '/callback' ? 200 : 404);
+    return seite('Vitamika und Withings', '<p>Die Zwischenstation läuft. Öffne Vitamika und verbinde dort deine Uhr.</p>', u.pathname === '/' || u.pathname === '/callback' ? 200 : 404);
   }
 };

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<!-- Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. -->
+<!-- Vitamika. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vollwert</title>
+<title>Vitamika</title>
 <meta name="description" content="Ernährungstagebuch mit Vitaminen, Mineralstoffen und Blutwerten. Kostenlos, ohne Konto, deine Daten bleiben auf deinem Gerät.">
 <meta name="copyright" content="© 2026 Dennis Hermann. Alle Rechte vorbehalten.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="glas-192.png"><link rel="apple-touch-icon" href="glas-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vollwert">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vitamika">
 <meta name="theme-color" content="#f6f1f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d070b" media="(prefers-color-scheme: dark)">
 <style>
 @font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}@font-face{font-family:Gabarito;src:url(gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
@@ -41,7 +41,7 @@ nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620
 nav button{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;border-radius:0;font-size:13px;color:var(--mut)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--beet2);font-weight:700}
 </style>
-<div id="rolle"><header id="kopf"><div class="wrap"><div id="titel"><h1>Vollwert</h1><span id="unter"></span><span id="stand" role="status">Lädt …</span></div><button id="teil" data-a="weiter" data-v="app" aria-label="App weiterleiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M8 10.500H6.500a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H16"/></svg></button><button id="wer" data-a="personen"></button></div></header>
+<div id="rolle"><header id="kopf"><div class="wrap"><div id="titel"><h1>Vitamika</h1><span id="unter"></span><span id="stand" role="status">Lädt …</span></div><button id="teil" data-a="weiter" data-v="app" aria-label="App weiterleiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M8 10.500H6.500a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H16"/></svg></button><button id="wer" data-a="personen"></button></div></header>
 <style>
 .buehne{background:var(--beet);color:#fff;padding-bottom:26px}.buehne .wrap{display:grid;gap:18px}
 .tagwahl{display:flex;align-items:center;justify-content:center;gap:4px}.tagwahl b{min-width:170px;text-align:center;font:700 20px var(--kopf)}.tagwahl button{color:#fff;font-size:24px}
@@ -68,12 +68,12 @@ details>summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .sucher{position:relative;border-radius:16px;overflow:hidden;background:#000;min-height:180px}.sucher #kam{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:56vh;object-fit:contain;border-radius:0}.sucher i{position:absolute;inset:14px;border:3px solid #fff9;border-radius:12px;pointer-events:none}.ausl{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;margin-top:12px}.ausl #kaus{grid-column:2;width:72px;height:72px;border-radius:50%;padding:0;background:var(--beet);border:5px solid var(--bg);box-shadow:0 0 0 4px var(--beet)}.ausl #klicht{grid-column:1;grid-row:1;justify-self:start}#kaus:disabled{opacity:.35}#kbilder{display:flex;gap:10px;flex-wrap:wrap}#kbilder:empty{display:none}#kbilder figure{margin:0;position:relative}#kbilder img{height:110px;max-width:150px;object-fit:cover;border-radius:10px;display:block}#kbilder button{position:absolute;top:-6px;right:-6px;width:44px;padding:0;color:#fff;font-size:22px;text-shadow:0 0 6px #000,0 0 3px #000}
 ul{margin:0;padding-left:20px}[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="stil.css?v=3.10.0">
+<link rel="stylesheet" href="stil.css?v=3.11.0">
 <main id="main"><div class="buehne"><div class="wrap"><p style="text-align:center;padding:60px 0">Lebensmittel werden geladen … <span id="lade">0</span> KB</p></div></div></main></div>
 <nav aria-label="Bereiche"><div id="nav"></div></nav>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="toast" role="status" hidden></div>
-<script id="laden" data-app="app.js?v=3.10.0">
+<script id="laden" data-app="app.js?v=3.11.0">
 // Sprache: gewählte, sonst die des Geräts; wer die App schon auf Deutsch nutzt, bleibt dabei
 (() => {
   const L = {de: 0, en: ['Loading …', 'Share app', 'Loading foods …', 'Sections'], ru: ['Загрузка …', 'Поделиться приложением', 'Загрузка продуктов …', 'Разделы']};

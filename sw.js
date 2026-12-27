@@ -1,4 +1,4 @@
-/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
+/* Vitamika. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 // Offline-Speicher: Seite und Code erst aus dem Netz, große feste Dateien erst aus dem Speicher.
 const C = 'vollwert-v1', FEST = /\/(lebensmittel\.csv|ocr\/.+|pdf\/.+|zxing\.min\.js|[a-z]+\.woff2|glas-\d+\.png)$/;
 const F = ['./', 'app.js', 'stil.css', 'wissen.js', 'lexikon.js', 'scan.js', 'lebensmittel.csv', 'gerichte.csv', 'zxing.min.js', 'manifest.webmanifest', 'figtree.woff2', 'gabarito.woff2', 'app.en.js', 'wissen.en.js', 'lexikon.en.js', 'scan.en.js', 'namen-en.csv', 'app.ru.js', 'wissen.ru.js', 'lexikon.ru.js', 'scan.ru.js', 'namen-ru.csv', 'glas-180.png', 'glas-192.png', 'glas-512.png'];

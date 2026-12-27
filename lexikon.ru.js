@@ -1,4 +1,4 @@
-/* Vollwert. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
+/* Vitamika. Copyright (c) 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe LICENSE. */
 'use strict';
 /* Lexikon: eigene Texte. was = Was ist das, wenig = bei Mangel, viel = bei zu viel, s = weitere Suchwörter, wiki = Suchwort für Wikipedia.
    Einträge zu Nährstoffen ergänzen NAEHR, Einträge zu Blutwerten ergänzen BLUT (beide in wissen.js). */
