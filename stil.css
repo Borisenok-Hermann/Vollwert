@@ -125,3 +125,9 @@ body[data-tab=profil]{--l1:light-dark(#a35bff4d,#7a35e066);--l2:light-dark(#ff7f
 .gruppe button{font-size:16px;letter-spacing:-.03em}.gruppe button::before{width:9px;height:9px}
 .wahl [aria-pressed=true]{background:light-dark(#fff,color-mix(in srgb,var(--beet2) 34%,#2a1d25))}
 .wochen [aria-current] b{box-shadow:none}@media(max-width:350px){.zeile.mehr{gap:8px}.mehr>.leise{font-size:14px;letter-spacing:-.03em}}
+/* Uhr */
+:root{--uf1:light-dark(#d92a63,#ff8fae);--uf2:light-dark(#5b4dff,#a9a0ff);--uf3:light-dark(#0a8f6a,#5fe0b4)}
+.uhrk{background:linear-gradient(165deg,light-dark(#ffffffe0,#ffffff24),light-dark(#ffffff9c,#ffffff0f));border-radius:28px;box-shadow:var(--kante);padding:14px 18px 10px;margin-top:12px}.uhrk>.leise{margin-top:10px}
+.uhrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:2px}.uhrs button{display:grid;justify-items:start;align-content:start;padding:0;border-radius:12px;text-align:left;line-height:1.3;min-width:0}.uhrs span{font-size:14px;font-weight:500}.uhrs b{font:700 24px/1.25 var(--rund);letter-spacing:-.03em;color:var(--f)}.uhrs b small{font-size:.55em;font-weight:500}.uhrs small{font-size:13px;color:var(--mut)}
+.mini{display:flex;align-items:flex-end;gap:3px;width:100%;height:30px;margin-top:8px}.mini s{flex:1;height:max(4px,var(--v));border-radius:4px;background:color-mix(in srgb,var(--f) 38%,#0000)}.mini s:last-child{background:var(--f)}.mini s[style*=":0%"]{background:var(--track)}
+.zeile.mehr .leise b{color:var(--ink);font-size:17px}

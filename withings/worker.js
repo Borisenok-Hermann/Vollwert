@@ -36,22 +36,29 @@ async function alle(pfad, daten, token, feld) {
   return {l, zone};
 }
 async function holen(token, von, bis) {
-  const T = {}, tag = d => T[d] ??= {}, fehler = [], bereich = {startdateymd: von, enddateymd: bis};
+  const T = {}, tag = d => T[d] ??= {}, fehler = []; let zone; const bereich = {startdateymd: von, enddateymd: bis};
   const teile = {
-    async aktiv() { const {l} = await alle('/v2/measure', {action: 'getactivity', ...bereich, data_fields: 'steps,hr_average'}, token, 'activities'); for (const a of l) { if (a.steps > 0) tag(a.date).schritte = Math.max(tag(a.date).schritte ?? 0, a.steps); if (a.hr_average > 0) tag(a.date).puls = a.hr_average; } },
+    async aktiv() { const {l} = await alle('/v2/measure', {action: 'getactivity', ...bereich, data_fields: 'steps,hr_average,hr_min,hr_max'}, token, 'activities'); for (const a of l) { zone ??= a.timezone; if (a.hr_min > 0) tag(a.date).pmin = a.hr_min; if (a.hr_max > 0) tag(a.date).pmax = a.hr_max; if (a.steps > 0) tag(a.date).schritte = Math.max(tag(a.date).schritte ?? 0, a.steps); if (a.hr_average > 0) tag(a.date).puls = a.hr_average; } },
     async schlaf() {
-      const {l} = await alle('/v2/sleep', {action: 'getsummary', ...bereich, data_fields: 'total_sleep_time,lightsleepduration,deepsleepduration,remsleepduration,hr_average'}, token, 'series'), lang = {};
-      for (const s of l) { const d = s.data ?? {}, dauer = d.total_sleep_time || (d.lightsleepduration || 0) + (d.deepsleepduration || 0) + (d.remsleepduration || 0); if (!(dauer > 0)) continue; const t = tag(s.date); t.schlaf = (t.schlaf ?? 0) + dauer / 3600; if (dauer > (lang[s.date] ?? 0)) { lang[s.date] = dauer; if (d.hr_average > 0) t.nacht = d.hr_average; } }
+      const {l} = await alle('/v2/sleep', {action: 'getsummary', ...bereich, data_fields: 'total_sleep_time,lightsleepduration,deepsleepduration,remsleepduration,hr_average,hr_min'}, token, 'series'), lang = {};
+      for (const s of l) { const d = s.data ?? {}, dauer = d.total_sleep_time || (d.lightsleepduration || 0) + (d.deepsleepduration || 0) + (d.remsleepduration || 0); if (!(dauer > 0)) continue; const t = tag(s.date); t.schlaf = (t.schlaf ?? 0) + dauer / 3600; if (d.deepsleepduration > 0) t.tief = (t.tief ?? 0) + d.deepsleepduration / 3600; if (dauer > (lang[s.date] ?? 0)) { lang[s.date] = dauer; if (d.hr_average > 0) t.nacht = d.hr_average; } }
     },
     async messung() {
       const s = Date.parse(von + 'T00:00:00Z') / 1000 - 86400, e = Math.min(Date.parse(bis + 'T00:00:00Z') / 1000 + 2 * 86400, Math.floor(Date.now() / 1000));
-      const {l, zone} = await alle('/measure', {action: 'getmeas', meastypes: '1,9,10,54', category: 1, startdate: s, enddate: e}, token, 'measuregrps');
-      const f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), N = {1: 'kg', 9: 'rrd', 10: 'rrs', 54: 'spo2'};
+      const {l, zone: mz} = await alle('/measure', {action: 'getmeas', meastypes: '1,9,10,54', category: 1, startdate: s, enddate: e}, token, 'measuregrps');
+      const f = new Intl.DateTimeFormat('en-CA', {timeZone: mz || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), N = {1: 'kg', 9: 'rrd', 10: 'rrs', 54: 'spo2'};
       for (const g of l.sort((a, b) => a.date - b.date)) { if (g.attrib === 1) continue; const d = f.format(new Date(g.date * 1000)); if (d < von || d > bis) continue; for (const m of g.measures ?? []) if (N[m.type]) tag(d)[N[m.type]] = m.value * 10 ** m.unit; } // attrib 1: Withings ist unsicher, wer gemessen hat
     }
   };
   await Promise.all(Object.entries(teile).map(async ([k, f]) => { try { await f(); } catch (e) { fehler.push(k); console.log(k, e.art ?? e.message, e.status ?? ''); } }));
-  return {tage: T, fehler};
+  // Einzelne Pulsmessungen der letzten drei Tage: füllen Lücken im Tageswert und liefern den jüngsten Puls. Withings gibt je Abruf höchstens 24 Stunden heraus.
+  if (Date.parse(bis + 'T00:00:00Z') > Date.now() - 2 * 864e5) try {
+    const jetzt = Math.floor(Date.now() / 1000), f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), P = {}; let neu = 0;
+    const l = await Promise.all([0, 1, 2].map(i => ruf('/v2/measure', {action: 'getintradayactivity', startdate: jetzt - (i + 1) * 86400, enddate: jetzt - i * 86400, data_fields: 'heart_rate'}, token)));
+    for (const b of l) for (const [z, m] of Object.entries(b.series ?? {})) if (m.heart_rate > 0) { const d = f.format(new Date(z * 1000)); if (d < von || d > bis) continue; (P[d] ??= new Map()).set(z, m.heart_rate); if (+z > neu) { neu = +z; for (const k in T) { delete T[k].letzt; delete T[k].letztt; } Object.assign(tag(d), {letzt: m.heart_rate, letztt: Math.floor(z / 60)}); } }
+    for (const d in P) { const w = [...P[d].values()], t = tag(d); if (w.length < 3) continue; t.puls ??= w.reduce((a, b) => a + b, 0) / w.length; t.pmin ??= Math.min(...w); t.pmax ??= Math.max(...w); }
+  } catch (e) { console.log('puls', e.status ?? e.message, e.text ?? ''); }
+  return {tage: T, fehler, v: 2};
 }
 const TAG = /^\d{4}-\d\d-\d\d$/;
 export default {
