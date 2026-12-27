@@ -29,3 +29,4 @@ Kamera in der App, Befunde auch als PDF.~Camera in the app, reports also as PDF.
 Mehrere Profile mit getrennten Daten.~Several profiles with separate data.~Несколько профилей с отдельными данными.
 Laborbefund, Vitaminpackung und Nährwerttabelle scannen.~Scan lab reports, vitamin packages and nutrition tables.~Сканирование анализов, упаковок витаминов и таблиц пищевой ценности.
 Erste Version: Ernährungstagebuch mit Vitaminen, Blutwerten und Barcode-Scanner.~First version: food diary with vitamins, blood tests and barcode scanner.~Первая версия: дневник питания с витаминами, анализами и сканером штрихкодов.
+Gefüllte Honigbonbons aus Italien (Caramelle~Honey-filled sweets from Italy (caramelle ripiene al miele).~Итальянские конфеты с мёдом внутри (caramelle ripiene al miele).

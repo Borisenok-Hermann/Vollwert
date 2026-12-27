@@ -19,7 +19,7 @@ const zut=Object.fromEntries(lies('zut.txt').map(([d,e,r])=>[d,{en:e,ru:r}]));
 const ger={en:Object.fromEntries(lies('ger_en.txt')),ru:Object.fromEntries(lies('ger_ru.txt'))};
 const bls=Object.fromEntries(JSON.parse(fs.readFileSync(B,'utf8')).foodList.map(x=>[x.uniqueId,x.name.replace(/;/g,',')]));
 const zl=fs.readFileSync(W+'gerichte.csv','utf8').trim().split('\n').slice(1).map(l=>{const o=[];let f='',q=false;for(const c of l){if(c=='"')q=!q;else if(c==';'&&!q){o.push(f);f=''}else f+=c}o.push(f);return o});
-const LAND={Serbien:['Serbia','Сербия'],'Türkei':['Turkey','Турция'],USA:['USA','США'],Mexiko:['Mexico','Мексика'],Japan:['Japan','Япония'],Orient:['Middle East','Восток'],Spanien:['Spain','Испания'],Indien:['India','Индия']};
+const LAND={Italien:['Italy','Италия'],Serbien:['Serbia','Сербия'],'Türkei':['Turkey','Турция'],USA:['USA','США'],Mexiko:['Mexico','Мексика'],Japan:['Japan','Япония'],Orient:['Middle East','Восток'],Spanien:['Spain','Испания'],Indien:['India','Индия']};
 for(const sp of['en','ru']){const T=mitSp[sp];
   for(const f of DATEI){let r=lauf(src[f],T,()=>{});
     r=r.replace(/de\.wikipedia\.org/g,sp+'.wikipedia.org').replace("const SPR = \"de\"","const SPR = \""+sp+"\"").replace("const SPR = 'de'","const SPR = '"+sp+"'");

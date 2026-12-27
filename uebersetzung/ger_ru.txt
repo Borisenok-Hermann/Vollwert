@@ -38,3 +38,4 @@ ZSTdubai~Дубайский шоколад с фисташкой
 ZSIturron~Туррон, миндальная нуга
 ZSIbombay~Бомбейская смесь, острая
 ZSRsuchariki~Сухарики
+ZSImiele~Леденец с мёдом внутри (caramelle ripiene al miele)
