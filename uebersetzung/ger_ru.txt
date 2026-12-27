@@ -41,3 +41,4 @@ ZSRsuchariki~Сухарики
 ZSImiele~Леденец с мёдом внутри (caramelle ripiene al miele)
 ZSmercilovelies~Merci Lovelies, шоколадные шарики
 ZSmerciweihnacht~Merci рождественские шарики, пралине
+ZSR777~Сухарики 777 «Три семёрки», гренки

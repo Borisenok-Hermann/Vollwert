@@ -53,3 +53,4 @@ Bereit für die iPhone-App:~Ready for the iPhone app: Apple Health and ECG work 
 Kurve nicht geladen{0}~Trace not loaded{0}. Tap to try again~Кривая не загружена{0}. Нажмите, чтобы повторить
 (Meldung {0})~(message {0})~(сообщение {0})
 Die EKG-Kurve auf der Start~The ECG trace on the start page now loads reliably.~Кривая ЭКГ на главной странице теперь загружается надёжно.
+Suchariki 777 (Три семёрки) aus~Suchariki 777 (Три семёрки) made from rye bread.~Сухарики 777 «Три семёрки» из ржаного хлеба.
