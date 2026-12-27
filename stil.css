@@ -102,3 +102,26 @@ body::after{background:linear-gradient(#0000,color-mix(in srgb,var(--bg) 94%,#00
 @media(min-width:820px){.buehne{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:14px 40px}.buehne .wochen{grid-column:1/-1}}
 @media(max-width:350px){.makros{padding-inline:14px;gap:12px}.mk>span:first-child{font-size:12.500px;letter-spacing:-.05em}nav button{font-size:10px;letter-spacing:-.05em}}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--karte:var(--voll);--plate:var(--voll)}body{background:var(--bg)}.raster>section,.stapel>section,.raster>.hinweis,.makros,.kachel{background:var(--voll)}}
+
+/* ---------- Akzentfarben: jeder Bereich hat seine eigene ---------- */
+body[data-tab=naehr]{--beet:light-dark(#0a7a45,#12894f);--beet3:light-dark(#2f8a1c,#3c9a2a);--beet2:light-dark(#0a7040,#63dc97)}
+body[data-tab=blut]{--beet:light-dark(#c4122f,#d3203f);--beet3:light-dark(#e0432f,#e8503c);--beet2:light-dark(#b80f2c,#ff8f98)}
+body[data-tab=verlauf]{--beet:light-dark(#1356d6,#2468ea);--beet3:light-dark(#0d7fd0,#1b8bdc);--beet2:light-dark(#0f50c8,#86b6ff)}
+body[data-tab=profil]{--beet:light-dark(#6a2fe0,#7a42f0);--beet3:light-dark(#a53bd6,#b04be0);--beet2:light-dark(#5f28d0,#c3a6ff)}
+body{--l1:light-dark(#ff4d9552,#e0226b66);--l2:light-dark(#ffb0205c,#d9581f38);--l3:light-dark(#5f6dff4d,#4354ff66);--l4:light-dark(#c06bff33,#8a3df04d);background:radial-gradient(460px 420px at 100% 24%,var(--l1),#0000 72%),radial-gradient(440px 440px at -6% 52%,var(--l2),#0000 72%),radial-gradient(480px 420px at 96% 92%,var(--l3),#0000 72%),radial-gradient(360px 300px at 8% 0%,var(--l4),#0000 72%),var(--bg)}
+body[data-tab=naehr]{--l1:light-dark(#2fd07a52,#0f9a5559);--l2:light-dark(#f2d02a52,#8a8a1033);--l3:light-dark(#2fc6d94d,#0f7f9a59);--l4:light-dark(#9be04a40,#3f8a1f4d)}
+body[data-tab=blut]{--l1:light-dark(#ff4d5e4d,#d31f3f66);--l2:light-dark(#ff9a4d57,#c2481f3d);--l3:light-dark(#ff6fb052,#a5246a59);--l4:light-dark(#ff7f9a3d,#a01f4f4d)}
+body[data-tab=verlauf]{--l1:light-dark(#4d9bff57,#1f62e066);--l2:light-dark(#3fd6d64d,#0f8a9a45);--l3:light-dark(#8a6bff4d,#5a3df059);--l4:light-dark(#6bb6ff40,#2f5fd04d)}
+body[data-tab=profil]{--l1:light-dark(#a35bff4d,#7a35e066);--l2:light-dark(#ff7fc04d,#b02a7a40);--l3:light-dark(#4d8dff4d,#2f55f059);--l4:light-dark(#c98bff47,#8a3df04d)}
+.raster>.farbig{background:radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--beet3) 34%,#0000),#0000 62%),radial-gradient(110% 120% at 0% 100%,color-mix(in srgb,var(--beet) 20%,#0000),#0000 62%),linear-gradient(165deg,light-dark(#ffffffe6,#ffffff24),light-dark(#ffffffa6,#ffffff0f))}
+.tabl{--beet2:light-dark(#0a7040,#63dc97)}.wasser{--beet2:light-dark(#0f50c8,#86b6ff);--blau:light-dark(#1a7cf0,#5aaeff)}.praep{--beet2:light-dark(#a04800,#ffb56b)}
+.g-k{--beet2:light-dark(#b80f3e,#ff8fae)}.g-b{--beet2:light-dark(#0f50c8,#86b6ff)}.g-m{--beet2:light-dark(#0a7040,#63dc97)}.g-a{--beet2:light-dark(#a04800,#ffb56b)}.gruppe button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--beet2);flex:none}
+.punkt{display:flex;align-items:center;gap:9px}.punkt::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--p);box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 22%,#0000);margin-left:4px}
+.kachel{position:relative}.kachel .zeichen{position:absolute;top:12px;right:12px;width:38px;height:38px}.zeile.mehr .zeichen{width:36px;height:36px}.zeile.mehr .zeichen svg{width:20px;height:20px}
+.mehr>span:first-of-type{flex:1 0 auto}
+.mass div:nth-child(1) b{color:light-dark(#b0145a,#ff9cc0)}.mass div:nth-child(2) b{color:light-dark(#c2264f,#ff8fa6)}.mass div:nth-child(3) b{color:light-dark(#9a5200,#ffc35c)}.mass div:nth-child(4) b{color:light-dark(#3a50c8,#a0b0ff)}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){body{background:var(--bg)}.raster>.farbig{background:var(--voll)}}
+.kachel{min-height:124px}.kachel .zeichen{width:32px;height:32px;top:11px;right:12px}.kachel .zeichen svg{width:18px;height:18px}.kachel>span{line-height:26px}
+.gruppe button{font-size:16px;letter-spacing:-.03em}.gruppe button::before{width:9px;height:9px}
+.wahl [aria-pressed=true]{background:light-dark(#fff,color-mix(in srgb,var(--beet2) 34%,#2a1d25))}
+.wochen [aria-current] b{box-shadow:none}@media(max-width:350px){.zeile.mehr{gap:8px}.mehr>.leise{font-size:14px;letter-spacing:-.03em}}
