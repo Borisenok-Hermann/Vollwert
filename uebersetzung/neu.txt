@@ -41,3 +41,6 @@ Ernährungstipps sind in diesem Profil aus~Nutrition tips are off in this profil
 Ernährungstipps sind wieder an~Nutrition tips are on again~Советы по питанию снова включены
 Profile können jetzt nur Werte zeigen, ganz ohne Ernährungstipps.~Profiles can now show values only, with no nutrition tips at all.~Профили теперь могут показывать только значения, совсем без советов по питанию.
 Merci-Kugeln: Lovelies~Merci balls: Lovelies and Christmas balls.~Шарики Merci: Lovelies и рождественские.
+Die Uhr ist in dieser App~The watch is not connected in this app. No new values are coming in.~Часы в этом приложении не подключены. Новые данные не приходят.
+Uhr verbinden~Connect watch~Подключить часы
+Die Startseite zeigt jetzt~The start page now shows when the watch is no longer connected.~На главной странице теперь видно, если часы отключены.
