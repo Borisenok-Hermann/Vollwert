@@ -12,14 +12,23 @@ const seite = (titel, inhalt, status = 200, extra = {}) => {
   return new Response(`<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titel}</title><style nonce="${n}">:root{color-scheme:light dark}body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:480px;margin:auto;padding:32px 20px;background:light-dark(#f6f1f6,#0d070b);color:light-dark(#1c1016,#f9f3f6)}h1{font-size:28px;line-height:1.15}textarea,button{width:100%;box-sizing:border-box;font:inherit;border:0;border-radius:18px;padding:14px}textarea{height:96px;font-size:14px;background:light-dark(#fff,#2a1d25);color:inherit}button{margin-top:12px;background:#0f50c8;color:#fff;font-weight:600;min-height:52px}</style><h1>${titel}</h1>${inhalt.replaceAll('<script>', `<script nonce="${n}">`)}</html>`,
     {status, headers: {...KOPF, 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${n}'; script-src 'nonce-${n}'; frame-ancestors 'none'; base-uri 'none'`, ...extra}});
 };
-class Fehler extends Error { constructor(art, status) { super(art); this.art = art; this.status = status; } }
+class Fehler extends Error { constructor(art, status, text = '') { super(art); this.art = art; this.status = status; this.text = String(text).slice(0, 160); } }
 async function ruf(pfad, daten, token) {
   const a = await fetch(API + pfad, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', ...(token ? {Authorization: 'Bearer ' + token} : {})}, body: new URLSearchParams(daten)});
   if (!a.ok) throw new Fehler(a.status >= 500 || a.status === 429 ? 'pause' : 'withings', a.status);
-  const j = await a.json(); if (j.status !== 0) throw new Fehler(j.status === 601 ? 'pause' : 'withings', j.status);
+  const j = await a.json(); if (j.status !== 0) throw new Fehler(j.status === 601 ? 'pause' : 'withings', j.status, j.error);
   return j.body;
 }
 const zugang = (env, d) => ruf('/v2/oauth2', {action: 'requesttoken', client_id: env.CLIENT_ID, client_secret: env.CLIENT_SECRET, ...d});
+// Prüft Client ID und Secret mit einer signierten Anfrage: true passt, false passt nicht, null unklar
+async function geheimPasst(env) {
+  try {
+    const timestamp = String(Math.floor(Date.now() / 1000)), k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.CLIENT_SECRET), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+    const s = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(['getnonce', env.CLIENT_ID, timestamp].join(',')));
+    await ruf('/v2/signature', {action: 'getnonce', client_id: env.CLIENT_ID, timestamp, signature: [...new Uint8Array(s)].map(b => b.toString(16).padStart(2, '0')).join('')}); return true;
+  } catch (e) { console.log('geheim', e.status, e.text); return e.status === 342 || /signature|secret/i.test(e.text ?? '') ? false : null; }
+}
+const sicher = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // Holt alle Seiten einer Liste
 async function alle(pfad, daten, token, feld) {
   const l = []; let offset = 0, zone;
@@ -46,7 +55,8 @@ async function holen(token, von, bis) {
 }
 const TAG = /^\d{4}-\d\d-\d\d$/;
 export default {
-  async fetch(r, env) {
+  async fetch(r, roh) {
+    const env = {CLIENT_ID: (roh.CLIENT_ID ?? '').trim(), CLIENT_SECRET: (roh.CLIENT_SECRET ?? '').trim()}; // Leerzeichen vom Kopieren stören sonst
     const u = new URL(r.url), rueck = u.origin + '/callback';
     if (r.method === 'HEAD') return new Response(null, {headers: KOPF});
     if (r.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
@@ -62,7 +72,10 @@ export default {
         const b = await zugang(env, {grant_type: 'authorization_code', code: u.searchParams.get('code'), redirect_uri: rueck});
         if (!/^[\w.-]+$/.test(b.refresh_token)) throw new Fehler('withings', 0);
         return seite('Verbunden', `<p>Kopiere den Code und füge ihn in Vollwert ein. Gib ihn niemandem, er öffnet deine Messwerte.</p><textarea id="c" readonly>${b.refresh_token}</textarea><button id="k">Code kopieren</button><script>k.onclick=async()=>{try{await navigator.clipboard.writeText(c.value)}catch{c.select();document.execCommand('copy')}k.textContent='Kopiert. Jetzt zurück zu Vollwert.'}</script>`, 200, {'Set-Cookie': 'state=; Path=/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax'});
-      } catch (e) { console.log('callback', e.status); return seite('Das hat nicht geklappt', `<p>Withings hat die Anmeldung abgelehnt (Fehler ${Number(e.status) || 0}). Prüfe CLIENT_ID und CLIENT_SECRET und versuch es noch einmal.</p>`, 502); }
+      } catch (e) {
+        console.log('callback', e.status, e.text); const ok = await geheimPasst(env), info = `<p>Meldung von Withings: ${Number(e.status) || 0}${e.text ? ', ' + sicher(e.text) : ''}</p>`;
+        return seite('Das hat nicht geklappt', (ok === false ? '<p><b>Client ID und Client Secret passen nicht zusammen.</b> Trag beide bei Cloudflare noch einmal ein.</p>' : ok ? '<p><b>Client ID und Client Secret stimmen.</b> Nur der Anmelde-Code war schon verbraucht oder abgelaufen. Geh zurück zu Vollwert, tippe noch einmal auf „Bei Withings anmelden“ und lade diese Seite nicht neu.</p>' : '<p>Geh zurück zu Vollwert und versuch die Anmeldung noch einmal.</p>') + info, 502);
+      }
     }
     if (u.pathname === '/daten' && r.method === 'POST') {
       if (r.headers.get('Origin') !== APP) return json({fehler: 'herkunft'}, 403);
