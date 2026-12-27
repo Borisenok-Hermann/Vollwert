@@ -247,7 +247,7 @@ Für die Produktsuche~You need internet for the product search.~Для поис�
 Version {0} ist aktuell.~Version {0} is up to date.~Версия {0}, самая новая.
 Update {0} wird gerade~Update {0} is being rolled out. Try again in a few minutes.~Обновление {0} сейчас распространяется. Попробуйте через несколько минут.
 Keine Verbindung.~No connection.~Нет соединения.
-Aktualisiert auf {0}. {1}~Updated to {0}.~Обновлено до {0}.
+Aktualisiert auf {0}. {1}~Updated to {0}. {1}~Обновлено до {0}. {1}
 Nichts Passendes erkannt.~Nothing suitable recognised. Move closer, hold the phone straight and make sure there is light.~Ничего подходящего не найдено. Подойдите ближе, держите телефон ровно и добавьте света.
 Ausschnitt: {0}~Section: {0}~Фрагмент: {0}
 Gelesen auf dem Foto~Read on the photo~Прочитано на фото

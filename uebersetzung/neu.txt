@@ -7,3 +7,25 @@ z. B. seit 2016~e.g. since 2016~например с 2016
 z. B. 1985~e.g. 1985~например 1985
 z. B. 40 mg~e.g. 40 mg~например 40 mg
 z. B. vor dem Essen~e.g. before meals~например перед едой
+Was ist neu~What’s new~Что нового
+Neueste~Latest~Новейшая
+Copyright und Kaffee-Button auf jeder Seite, dazu diese Liste der Neuerungen.~Copyright and coffee button on every page, plus this list of changes.~Авторские права и кнопка «Угостить кофе» на каждой странице, а также этот список изменений.
+Die App heißt jetzt Vitamika.~The app is now called Vitamika.~Приложение теперь называется Vitamika.
+Vitamika spricht jetzt auch Englisch und Russisch.~Vitamika now also speaks English and Russian.~Vitamika теперь говорит и на английском, и на русском.
+Neues App-Icon im Glas-Look.~New app icon in a glass look.~Новый значок в стиле стекла.
+34 Snacks aus Russland, der Türkei und weiteren Ländern.~34 snacks from Russia, Turkey and other countries.~34 снека из России, Турции и других стран.
+Bonbons, Chips, Riegel, Pralinen und Kekse mit Portionen.~Sweets, crisps, bars, pralines and biscuits with serving sizes.~Конфеты, чипсы, батончики, шоколад и печенье с порциями.
+Trinken mit 50 und 100 ml, kein Zoom beim Doppeltippen.~Drinks with 50 and 100 ml, no zoom on double tap.~Питьё по 50 и 100 ml, без увеличения при двойном нажатии.
+Eigene Farbe für jeden Bereich und bunte Symbole.~A colour for each section and colourful icons.~Свой цвет у каждого раздела и цветные значки.
+Glas-Design überarbeitet und kompakter.~Glass design reworked and more compact.~Стеклянный дизайн переработан и стал компактнее.
+Griechischer Joghurt und Elinas; der Scanner prüft Kalorien genauer.~Greek yoghurt and Elinas; the scanner checks calories more precisely.~Греческий йогурт и Elinas; сканер точнее проверяет калории.
+Tabletten anlegen und nach Tageszeit abhaken.~Add tablets and tick them off by time of day.~Таблетки: добавить и отмечать приём по времени дня.
+Krankheiten, Behandlungen und Allergien im Profil.~Illnesses, treatments and allergies in the profile.~Болезни, лечение и аллергии в профиле.
+Profilbild und Symbole für Profile.~Profile photo and icons for profiles.~Фото и значки для профилей.
+Lexikon mit einfachen Erklärungen.~Encyclopedia with simple explanations.~Справочник с простыми объяснениями.
+245 Gerichte aus aller Welt.~245 dishes from around the world.~245 блюд со всего мира.
+Updates kommen von selbst.~Updates arrive by themselves.~Обновления приходят сами.
+Kamera in der App, Befunde auch als PDF.~Camera in the app, reports also as PDF.~Камера в приложении, анализы также в PDF.
+Mehrere Profile mit getrennten Daten.~Several profiles with separate data.~Несколько профилей с отдельными данными.
+Laborbefund, Vitaminpackung und Nährwerttabelle scannen.~Scan lab reports, vitamin packages and nutrition tables.~Сканирование анализов, упаковок витаминов и таблиц пищевой ценности.
+Erste Version: Ernährungstagebuch mit Vitaminen, Blutwerten und Barcode-Scanner.~First version: food diary with vitamins, blood tests and barcode scanner.~Первая версия: дневник питания с витаминами, анализами и сканером штрихкодов.

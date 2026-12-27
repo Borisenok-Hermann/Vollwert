@@ -136,3 +136,5 @@ body[data-tab=profil]{--l1:light-dark(#a35bff4d,#7a35e066);--l2:light-dark(#ff7f
 /* Doppeltippen zoomt nicht, mit zwei Fingern geht es weiter */
 *{touch-action:manipulation}
 .uhrs{row-gap:18px}:root{--uf4:light-dark(#0a7bd0,#6cc0ff);--ekg:light-dark(#f2a6b8,#7a3446)}.ekgp{overflow:auto hidden;border-radius:16px;background:light-dark(#fff7f8,#1f1015);-webkit-overflow-scrolling:touch}.ekgp svg{display:block}#ekgk{min-height:60px;display:grid;gap:8px}
+
+.fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 18px;padding-block:4px 12px;color:var(--mut);font-size:14px}.fuss a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600}
