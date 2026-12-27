@@ -1,0 +1,286 @@
+Zbeschbarmak~Beshbarmak
+Zbeschbarmakr~Beshbarmak with beef
+Zkuyrdak~Kuyrdak
+Zkasy~Kazy, horse sausage
+Zschuschyk~Shuzhyk, horse sausage
+Zsorpa~Sorpa, broth with meat
+Zkespe~Kespe, noodle soup
+Znauryskosche~Nauryz kozhe
+Zbaursak~Baursak, fried dough
+Zschelpek~Shelpek, fried flatbread
+Ztabanan~Taba nan, flatbread
+Zzhent~Zhent, millet sweet
+Zkurt~Kurt, dried curd balls
+Zirimschik~Irimshik, curd cheese
+Zairankz~Ayran
+Zkojekz~Kozhe with kefir
+Zsyrne~Syrne, braised lamb
+Zorama~Orama, steamed dough roll
+Zmanty~Manti
+Zmantyk~Manti with pumpkin
+Zplov~Plov
+Zplovr~Plov with beef
+Zplovh~Plov with chicken
+Zlagman~Lagman
+Zguiru~Guiru lagman, fried noodles
+Zsamsa~Samsa with meat
+Zsamsah~Samsa with chicken
+Zsamsak~Samsa with pumpkin
+Zschaschlik~Lamb shashlik
+Zschaschlikr~Beef shashlik
+Zschaschliks~Pork shashlik
+Zschaschlikh~Chicken shashlik
+Zschurpa~Shurpa
+Zmastava~Mastava, rice soup
+Zdimlama~Dimlama, vegetable stew
+Znaryn~Naryn
+Zaschljamfu~Ashlyamfu
+Zfunchosa~Funchoza salad, glass noodle salad
+Zatschutschuk~Achichuk, tomato salad
+Zlepjoschka~Lepyoshka, flatbread
+Ztschaktschak~Chak-chak
+Zpelmeni~Pelmeni, boiled
+Zpelmenis~Pelmeni with sour cream
+Zpelmenib~Pelmeni, fried
+Zborschtsch~Borscht with beef
+Zborschtschs~Borscht with sour cream
+Zschtschi~Shchi, cabbage soup
+Zschtschis~Shchi with sauerkraut
+Zsoljanka~Solyanka with meat
+Zrassolnik~Rassolnik, pickle soup
+Zucha~Ukha, fish soup
+Zokroschkak~Okroshka with kefir
+Zgriboj~Russian mushroom soup
+Zgorochsup~Pea soup with smoked meat
+Zharcho~Kharcho
+Zolivier~Olivier salad
+Zschuba~Herring under a fur coat
+Zwinegret~Vinegret, beetroot salad
+Zmimosa~Mimosa salad
+Zkrabsalat~Crab stick salad
+Zcholodez~Kholodets, meat in aspic
+Zblini~Blini, pancakes
+Zblinyfl~Blinchiki with minced meat
+Zblinytw~Blinchiki with curd cheese
+Zblinyka~Blini with salmon and sour cream
+Zoladji~Oladyi, thick pancakes
+Zsyrniki~Syrniki, curd cheese pancakes
+Zdraniki~Draniki, potato pancakes
+Zpiroschkif~Pirozhki with meat, fried
+Zpiroschkik~Pirozhki with cabbage
+Zpiroschkika~Pirozhki with potato
+Zpiroschkia~Pirozhki with apple
+Zbeljaschi~Belyashi
+Ztschebureki~Cheburek
+Zkulebjaka~Kulebyaka with fish
+Zkurnik~Kurnik, chicken pie
+Zwatruschka~Vatrushka
+Zstroganoff~Beef Stroganoff
+Zkotlety~Kotlety, meat patties
+Zkotletykiew~Chicken Kyiv
+Zkotletypoz~Pozharsky cutlets
+Ztefteli~Tefteli in tomato sauce
+Zgolubzy~Golubtsy, cabbage rolls
+Zpercy~Peppers stuffed with rice and meat
+Zzharkoe~Zharkoye, meat with potatoes
+Zkartoschka~Fried potatoes with mushrooms
+Zgretschkaf~Buckwheat with butter
+Zgretschkam~Buckwheat with meat
+Zkaschagr~Mannaya kasha, semolina porridge
+Zkaschahi~Millet porridge with milk
+Zkaschare~Rice porridge with milk
+Zkaschaha~Oat porridge with milk
+Zflotski~Makarony po-flotski, navy-style pasta
+Ztworog~Tvorog with sour cream and sugar
+Zzapekanka~Zapekanka, curd cheese bake
+Zrjaschenka~Ryazhenka
+Zseljodka~Herring with onions and oil
+Zsalo~Salo, cured pork fat
+Zadjika~Adjika
+Zikrakab~Courgette ikra
+Zikrabak~Aubergine ikra
+Zkwaskap~Kvashenaya kapusta, sauerkraut
+Zmedowik~Medovik, honey cake
+Znapoleon~Napoleon cake
+Zptitsche~Bird’s milk cake
+Zprjaniki~Pryaniki, spiced biscuits
+Zkissel~Kissel
+Zkompot~Kompot, dried fruit drink
+Zmors~Mors, berry drink
+Zwarenikik~Varenyky with potato
+Zwarenikit~Varenyky with curd cheese
+Zwarenikiki~Varenyky with cherries
+Zgaluschki~Halushky, dumplings
+Zbanosch~Banosh, cornmeal with sour cream
+Zbograch~Bograch
+Zchinkali~Khinkali
+Zchatschapuri~Khachapuri
+Zadscharuli~Adjarian khachapuri with egg
+Zlobio~Lobio, bean stew
+Zsatsivi~Satsivi, chicken in walnut sauce
+Ztschachochbili~Chakhokhbili
+Zadschapsandali~Ajapsandali
+Zdolma~Dolma, stuffed cabbage or vine leaves
+Zljuljakebab~Lula kebab
+Zkutab~Qutab with herbs
+Zborek~Börek with cheese
+Zborekh~Börek with minced meat
+Zpide~Pide with cheese
+Zmercimek~Mercimek, lentil soup
+Zadana~Adana kebab
+Ztaboule~Tabbouleh
+Zschawarma~Chicken shawarma
+Zschawarmar~Beef shawarma
+Zkibbeh~Kibbeh, fried
+Zkabsa~Kabsa, rice with chicken
+Zfesendschan~Fesenjan
+Zhalva~Sesame halva
+Zmhalabia~Muhallebi, milk pudding
+Zdal~Dal, lentil curry
+Zbiryanih~Chicken biryani
+Zlassi~Mango lassi
+Zgebrnudhuhn~Fried noodles with chicken
+Zgebrnudente~Fried noodles with crispy duck
+Zgebrnudrind~Fried noodles with beef
+Zgebrnudgem~Fried noodles with vegetables
+Zgebrnudgarn~Fried noodles with prawns
+Zreisnudgebr~Fried rice noodles with chicken
+Zbratreishuhn~Fried rice with chicken
+Zbratreisente~Fried rice with crispy duck
+Zbratreisgarn~Fried rice with prawns
+Zhuhnsuesssauer~Sweet and sour chicken, crispy
+Zentesuesssauer~Sweet and sour crispy duck
+Zgarnsuesssauer~Sweet and sour prawns
+Zentegemuese~Crispy duck with vegetables
+Zenteerdnuss~Crispy duck with peanut sauce
+Zentecurry~Crispy duck with red curry
+Zachtkost~Eight treasures
+Zchopsueyh~Chop suey with chicken
+Zchopsueys~Chop suey with pork
+Zrindzwiebel~Beef with onions
+Zrindbrokkoli~Beef with broccoli
+Zrindszechuan~Szechuan beef, spicy
+Zhuhnerdnuss~Chicken with peanut sauce
+Zhuhncashew~Chicken with cashews
+Zhuhnbambus~Chicken with bamboo and mushrooms
+Zhuhncurrychin~Chicken with curry sauce
+Zhuhnknusper~Crispy chicken with vegetables
+Zzitronenhuhn~Lemon chicken
+Zschweinzweimal~Twice-cooked pork
+Zcharsiu~Char siu, barbecued pork
+Ztofugemuese~Fried tofu with vegetables
+Zgemuesechin~Chinese fried vegetables
+Zfoyoung~Foo young, Chinese omelette
+Zdandan~Dan dan noodles
+Zpekingsuppe~Hot and sour soup
+Zwantansuppe~Wonton soup
+Zeierblumen~Egg drop soup
+Zhuhnglas~Chicken soup with glass noodles
+Zmaissuppe~Sweetcorn soup with chicken
+Zfruehlingsgem~Mini spring rolls with vegetables
+Zwantanfrit~Fried wontons
+Zjiaozi~Jiaozi, boiled dumplings
+Zhagao~Har gow, prawn dim sum
+Zsiumai~Siu mai, pork dim sum
+Zbaozi~Baozi, steamed buns with meat
+Zkrupuk~Krupuk, prawn crackers
+Zgurkchin~Chinese cucumber salad
+Zsuesssauersosse~Sweet and sour sauce
+Zgebbanane~Fried banana with honey
+Zgebananas~Fried pineapple with honey
+Zpekingente~Peking duck with pancakes
+Zsuesssauer~Sweet and sour pork
+Zkungpao~Kung pao chicken
+Zmapotofu~Mapo tofu
+Zbratreis~Fried rice with egg
+Zfruehlingsr~Spring rolls, fried
+Zmarkowtscha~Korean carrot salad
+Zkuksu~Kuksi, cold noodle soup
+Zpigodi~Pigodi, steamed dumplings
+Zramen~Ramen with pork belly
+Zmisosuppe~Miso soup with tofu
+Zudon~Udon with chicken
+Zonigiri~Onigiri with salmon
+Zsushiphil~Philadelphia roll
+Zsushikali~California roll
+Znigiri~Nigiri with salmon
+Zpokebowl~Poke bowl with salmon
+Zsommerrolle~Summer rolls with prawns
+Zpadthai~Pad thai with prawns
+Ztomyam~Tom yum with prawns
+Zgruenescurry~Thai curry with chicken
+Zsatay~Satay skewers with peanut sauce
+Zcaesar~Caesar salad with chicken
+Zpaellam~Seafood paella
+Zgriechsalat~Greek salad
+Zsarma~Sarma, sauerkraut rolls
+Zlangos~Lángos with sour cream and cheese
+Zmamaliga~Mămăligă with cheese and sour cream
+Zzeppelin~Cepelinai, potato dumplings with meat
+Zcrepes~Crêpe with sugar
+Zfondue~Cheese fondue with bread
+Zburritoh~Burrito with beef and beans
+Ztacos~Beef tacos
+Zquesadilla~Chicken quesadilla
+Zenchiladas~Chicken enchiladas
+Zfajitas~Chicken fajitas
+Zpulledpork~Pulled pork burger
+Zempanadas~Beef empanadas
+Zarepas~Arepas with cheese
+Ztajinelamm~Tagine with lamb and prunes
+Ztajinehuhn~Tagine with chicken and olives
+Zcouscousgem~Couscous with lamb and vegetables
+Zjollof~Jollof rice with chicken
+Zmaafe~Mafé, peanut stew
+Zgrjog10~Greek yoghurt, 10% fat
+Zgrjog2~Greek yoghurt, 2% fat
+Zgrjog0~Greek yoghurt, 0% fat
+Zelinashonig~Elinas Greek yoghurt with honey
+Zelinasnatur~Elinas Greek yoghurt, plain
+ZSkinderschoko~Kinder Chocolate
+ZSkinderei~Kinder Surprise
+ZShanuta~Hazelnut wafer, Hanuta style
+ZSmilchschnitte~Milk cream slice, Milchschnitte style
+ZStoffifee~Toffee with hazelnut, Toffifee style
+ZSmmerdnuss~M&M’s Peanut
+ZSknoppersnuss~Knoppers nut bar
+ZSmilka~Milka Alpine Milk
+ZSrittermarzipan~Ritter Sport Marzipan
+ZSgoldbaeren~Haribo Goldbears
+ZSnimm2~nimm2 candy
+ZSwerthersfrei~Werther’s Original, sugar-free
+ZSricola~Ricola herb candy
+ZSchupa~Chupa Chups lollipop
+ZSchipsungarisch~Chipsfrisch paprika crisps
+ZSchipsgesalzen~Chipsfrisch salted crisps
+ZSbutterkeks~Leibniz butter biscuit
+ZSleibnizchoco~Leibniz Choco milk
+ZSRmischka~Mishka Kosolapy, wafer sweet
+ZSRptitschje~Ptichye Moloko, sweet
+ZSRgriljasch~Grilyazh, nut brittle sweet
+ZSRkorowka~Korovka, milk fudge
+ZSRaljonka~Alyonka milk chocolate
+ZSRsuschki~Sushki, small bread rings
+ZSRsefir~Zefir, marshmallow sweet
+ZSRsyrok~Syrok, chocolate-coated curd bar
+ZSRplazma~Plazma biscuit
+ZSRsmoki~Smoki, peanut puffs
+ZSTcubuk~Çubuk Kraker, pretzel sticks
+ZSTcanga~Eti Canga, peanut bar
+ZSTcin~Eti Cin, biscuit with orange jelly
+ZSTcekirdek~Roasted sunflower seeds
+ZSTlokumnuss~Turkish delight with hazelnut
+ZSIpocky~Pocky chocolate
+ZSImochi~Mochi with sesame
+ZSRhalwa~Sunflower seed halva
+ZSRkosinaki~Kozinaki, sunflower brittle
+ZSRtschurtsch~Churchkhela
+ZSRpastila~Apple pastila
+ZSRsuchariki~Sukhariki, bread chips
+ZSTlokum~Turkish delight
+ZSTpismaniye~Pişmaniye, sugar threads
+ZSTcezerye~Cezerye, carrot sweet
+ZSTleblebi~Leblebi, roasted chickpeas
+ZSTdubai~Dubai chocolate with pistachio
+ZSIturron~Turrón, almond nougat
+ZSIbombay~Bombay mix, spicy

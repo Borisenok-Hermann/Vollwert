@@ -42,3 +42,7 @@ Kein Build-Schritt.
 ## Rechte
 
 © 2026 Dennis Hermann. Alle Rechte vorbehalten, siehe [`LICENSE`](LICENSE). Nährwerte, Schriften und Scanner-Bibliothek haben eigene Lizenzen, die dort stehen.
+
+## Sprachen
+
+Deutsch, Englisch und Russisch. Bearbeitet werden nur `app.js`, `scan.js`, `wissen.js` und `lexikon.js`; die Fassungen `*.en.js` und `*.ru.js` sowie `namen-*.csv` baut `uebersetzung/bau.js` daraus.

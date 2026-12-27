@@ -1,0 +1,359 @@
+Deine Körperdaten~Your body data~Ваши данные
+Geschlecht~Sex~Пол
+Bitte wählen~Please choose~Выберите
+Männlich~Male~Мужской
+Weiblich~Female~Женский
+Geburtsjahr~Year of birth~Год рождения
+Größe in cm~Height in cm~Рост в cm
+Gewicht in kg~Weight in kg~Вес в kg
+Bewegung im Alltag~Everyday activity~Активность
+Meist sitzend, wenig~Mostly sitting, little exercise~В основном сидя, мало движения
+Sitzend, zeitweise~Sitting, sometimes walking or standing~Сидя, иногда ходьба или стоя
+Überwiegend gehend~Mostly walking or standing~В основном на ногах
+Körperlich anstrengend~Physically demanding~Тяжёлый физический труд
+Ziel~Goal~Цель
+Gewicht halten~Keep weight~Держать вес
+Langsam abnehmen~Lose weight slowly~Медленно худеть
+Zunehmen~Gain weight~Набрать вес
+0,8 g je kg~0.8 g per kg (reference)~0,8 g на kg (норма)
+1,2 g je kg~1.2 g per kg (active)~1,2 g на kg (активные)
+1,6 g je kg~1.6 g per kg (strength training)~1,6 g на kg (силовой спорт)
+Ernährungsweise~Diet~Питание
+Ich esse alles~I eat everything~Ем всё
+Vegetarisch~Vegetarian~Вегетарианское
+Vegan~Vegan~Веганское
+Schwanger oder stillend~Pregnant or breastfeeding~Беременность или кормление
+Nein~No~Нет
+Schwanger, Monat 1 bis~Pregnant, months 1 to 3~Беременность, 1–3 месяц
+Schwanger, Monat 4 bis~Pregnant, months 4 to 6~Беременность, 4–6 месяц
+Schwanger, Monat 7 bis~Pregnant, months 7 to 9~Беременность, 7–9 месяц
+Stillend~Breastfeeding~Кормлю грудью
+Monatsblutung~Periods~Месячные
+Ja~Yes~Да
+Nein, z. B. wegen Pille~No, e.g. because of the pill or a coil~Нет, например из-за таблеток или спирали
+Wechseljahre vorbei~After menopause~После менопаузы
+Ich rauche~I smoke~Я курю
+Ich nehme Marcumar~I take Marcumar, warfarin or a similar blood thinner~Принимаю маркумар, варфарин или похожий препарат
+Ich habe eine Nieren~I have kidney disease~У меня болезнь почек
+Richtwerte wählen~Choose reference values~Выбор норм
+Ausgewählt~Selected~Выбрано
+Die App vergleicht dein~The app compares your food with this country’s recommendations.~Приложение сравнивает ваше питание с рекомендациями этой страны.
+Nennt ein Land für einen~If a country gives no value for a nutrient or for pregnancy, the German one applies. The safe upper limits are always those of the EU.~Если у страны нет нормы для вещества или беременности, действует немецкая. Безопасные пределы всегда берутся европейские.
+Gerade ausgewählt~Currently selected~Выбран сейчас
+Zu diesem Profil~Switch to this profile~Перейти к этому профилю
+Neues Profil anlegen~Create new profile~Создать профиль
+Jedes Profil hat eigene~Each profile has its own meals, blood tests, supplements and goals. Profiles are not password-protected: anyone who opens this app on your device can see them all.~У каждого профиля свои приёмы пищи, анализы, добавки и цели. Паролем они не защищены: кто откроет приложение на вашем устройстве, увидит всё.
+Profil bearbeiten~Edit profile~Изменить профиль
+Neues Profil~New profile~Новый профиль
+Das Foto wird verkleinert und nur~The photo is made smaller and stored only in your private area of this app.~Фото уменьшается и хранится только в вашей личной области приложения.
+Das Foto wird verkleinert und bleibt~The photo is made smaller and stays on this device.~Фото уменьшается и остаётся на этом устройстве.
+Profil löschen~Delete profile~Удалить профиль
+Foto wählen~Choose photo~Выбрать фото
+Nur Buchstabe~Letter only~Только буква
+Symbol~Icon~Значок
+Farbe~Colour~Цвет
+Profil löschen?~Delete profile?~Удалить профиль?
+{0} wird mit allen Daten~{0} will be deleted with all data: {1} days, {2} reports, supplements and goals. This cannot be undone.~{0}: будут удалены все данные: дней {1}, анализов {2}, добавки и цели. Отменить это нельзя.
+Endgültig löschen~Delete permanently~Удалить навсегда
+Abbrechen~Cancel~Отмена
+Auch eintragen für~Also add for~Записать также для
+{0} vom {1} mit gleichen~Copy {0} from {1} with the same amounts. You can change amounts in the other profile afterwards.~Скопировать: {0}, {1}, в тех же количествах. Потом их можно изменить в другом профиле.
+Körperwerte~Body values~Показатели тела
+Bauchumfang in cm~Waist in cm~Талия в cm
+Blutdruck oben~Blood pressure, upper~Давление, верхнее
+Blutdruck unten~Blood pressure, lower~Давление, нижнее
+Für {0}~For {0}~Для: {0}
+Die Werte kommen in das~The values go into the profile {0}.~Данные попадут в профиль {0}.
+Letzte 90 Tage neu holen~Fetch the last 90 days again~Загрузить последние 90 дней заново
+Verbinden~Connect~Подключить
+Trennen~Disconnect~Отключить
+Vollwert liest Ruhepuls,~Vollwert reads resting heart rate, heart rate, sleep, steps, oxygen, heart rate variability, weight and blood pressure. Nothing is written, and the values stay on this iPhone.~Vollwert читает пульс в покое, пульс, сон, шаги, кислород, вариабельность пульса, вес и давление. Ничего не записывается, данные остаются на этом iPhone.
+Damit deine Uhr dabei~To include your watch, the Withings app must be connected to Apple Health.~Чтобы учитывались часы, приложение Withings должно быть связано с Apple Health.
+Verbrannte Kalorien~Vollwert does not import calories burned; they do not change your daily goal.~Сожжённые калории Vollwert не загружает, дневная цель от них не меняется.
+{0} Schläge pro Minute~{0} beats per minute~{0} ударов в минуту
+Withings hat Anzeichen~Withings detected signs of atrial fibrillation. Show this recording to your doctor soon. For chest pain, shortness of breath, fainting or paralysis call 112 immediately.~Withings нашёл признаки мерцательной аритмии. Покажите эту запись врачу в ближайшее время. При боли в груди, нехватке воздуха, обмороке или параличе сразу звоните 112.
+{0} Uhr{1}~{0}{1}~{0}{1}
+Uhr~~
+Kurve wird geholt~Fetching trace …~Загрузка кривой …
+Die Einordnung kommt von~The rating comes from Withings, not from Vollwert. It does not detect a heart attack and does not replace an ECG at your doctor’s. If you have symptoms, how you feel counts, not the watch’s result.~Оценку даёт Withings, а не Vollwert. Она не распознаёт инфаркт и не заменяет ЭКГ у врача. При жалобах важно ваше самочувствие, а не результат часов.
+Werte deiner Uhr~Values from your watch~Данные ваших часов
+Schnitt der Woche: {0}~Weekly average: {0}{1}~Среднее за неделю: {0}{1}
+Verlauf ansehen~View trend~Посмотреть динамику
+Noch nicht von Withings~Not yet received from Withings: {0}. Your watch may not measure this, or it has not synced with the Withings app for a while.~От Withings ещё не пришло: {0}. Возможно, часы это не измеряют или давно не синхронизировались с приложением Withings.
+Noch kein Wert da.~No value yet. Take one measurement directly on the watch. Withings may not pass on what it measures automatically at night.~Данных пока нет. Сделайте одно измерение прямо на часах. То, что часы сами измеряют ночью, Withings может не передавать.
+Aufzeichnung~Recording~Запись
+Für EKGs braucht deine~Your relay needs the new code for ECGs.~Для ЭКГ промежуточному серверу нужен новый код.
+Withings gibt EKGs für~Withings does not release ECGs for your access (message {0}). In the Withings app you can share every ECG as a PDF.~Withings не выдаёт ЭКГ для вашего доступа (сообщение {0}). В приложении Withings любую ЭКГ можно отправить как PDF.
+Noch kein EKG gefunden.~No ECG found yet. Start the measurement on the watch.~ЭКГ пока нет. Запустите измерение на часах.
+Tippe auf einen Wert,~Tap a value to see its trend.~Нажмите на показатель, чтобы увидеть динамику.
+Zuletzt abgeglichen: {0}.~Last synced: {0}.~Последнее обновление: {0}.
+{0}Solange Vollwert offen~{0}While Vollwert is open this happens by itself every 10 minutes, and each time you open it.~{0}Пока Vollwert открыт, это происходит само каждые 10 минут и при каждом открытии.
+Letzte 90 Tage holen~Fetch the last 90 days~Загрузить последние 90 дней
+1. Adresse deiner~1. Address of your relay~1. Адрес вашего промежуточного сервера
+3. Code einfügen~3. Paste code~3. Вставьте код
+2. Anmelden und Code~2. Sign in and copy the code~2. Войдите и скопируйте код
+Bei Withings anmelden~Sign in to Withings~Войти в Withings
+Die Messwerte laufen nur~The values only pass through your relay and are not stored there. Access stays on this device.~Данные только проходят через ваш промежуточный сервер и там не хранятся. Доступ остаётся на этом устройстве.
+Zwischenstation einrichten~Set up relay~Настроить промежуточный сервер
+Vollwert holt Schritte,~Vollwert fetches steps, heart rate, sleep, oxygen, ECG, weight and blood pressure from your Withings account. What you enter by hand stays.~Vollwert загружает шаги, пульс, сон, кислород, ЭКГ, вес и давление из вашего аккаунта Withings. То, что вы ввели вручную, остаётся.
+Erinnerungen~Reminders~Напоминания
+Einschalten~Turn on~Включить
+Ausschalten~Turn off~Выключить
+Dein iPhone erinnert dich~Your iPhone reminds you every day. The notification contains no names of medicines.~iPhone будет напоминать каждый день. Названий лекарств в уведомлении нет.
+Die Mitteilung kommt auch,~The notification also arrives if you have already ticked it off.~Уведомление придёт, даже если приём уже отмечен.
+Tablette ändern~Edit tablet~Изменить таблетку
+Aus deinem Profil~Copy from your profile~Взять из профиля
+Stärke (freiwillig~Strength (optional)~Дозировка (по желанию)
+Wann nimmst du sie?~When do you take it?~Когда вы её принимаете?
+Jeden Tag zu festen~Every day at fixed times~Каждый день в определённое время
+Nur bei Bedarf~Only as needed~Только по необходимости
+Hinweis (freiwillig~Note (optional)~Примечание (по желанию)
+Trag alles so ein,~Enter everything as it appears on your medication plan or prescription. The app checks neither the dose nor interactions.~Записывайте всё так, как указано в плане приёма или рецепте. Приложение не проверяет ни дозу, ни взаимодействие лекарств.
+Wie viele?~How many?~Сколько?
+Präparat ändern~Edit supplement~Изменить добавку
+Folsäure (µg~Folic acid (µg)~Фолиевая кислота (µg)
+Selen (µg~Selenium (µg)~Селен (µg)
+Vom Foto gelesen. Prüfe~Read from the photo. Check every number. Many packages first list the amount per capsule and next to it the daily dose; the daily dose belongs here.~Прочитано с фото. Проверьте каждое число. На многих упаковках сначала указано количество на капсулу, а рядом на суточную дозу; здесь нужна суточная доза.
+Packung scannen~Scan package~Сканировать упаковку
+Die Vorlagen sind Beispiele.~The templates are examples. Change the amounts to match your package.~Шаблоны даны для примера. Измените количество по своей упаковке.
+Folsäure in µg~Folic acid in µg~Фолиевая кислота в µg
+Selen in µg~Selenium in µg~Селен в µg
+{0} in {1}~{0} in {1}~{0} в {1}
+Menge je Tagesdosis~Amount per daily dose~Количество на суточную дозу
+Vitamin D: 40 I.E. sind~Vitamin D: 40 IU are 1 µg.~Витамин D: 40 МЕ = 1 µg.
+Nummer unter dem~Number below the barcode~Номер под штрихкодом
+Kamera startet~Camera starting …~Камера включается …
+Suchen~Search~Найти
+Suchen, z. B. Mangan~Search, e.g. manganese~Поиск, например марганец
+Lexikon durchsuchen~Search the encyclopedia~Поиск в справочнике
+Gesucht wird bei Open~The search uses Open Food Facts. Only the number is sent there; the camera picture stays on your device.~Поиск идёт в Open Food Facts. Туда отправляется только номер, изображение с камеры остаётся на устройстве.
+Kalorien (kcal~Calories (kcal)~Калории (kcal)
+Fett (g~Fat (g)~Жиры (g)
+davon gesättigt~of which saturated (g)~из них насыщенные (g)
+Kohlenhydrate (g~Carbohydrates (g)~Углеводы (g)
+davon Zucker~of which sugar (g)~из них сахар (g)
+Ballaststoffe (g~Fibre (g)~Клетчатка (g)
+Eiweiß (g~Protein (g)~Белки (g)
+Salz (g~Salt (g)~Соль (g)
+Calcium (mg~Calcium (mg)~Кальций (mg)
+Eisen (mg~Iron (mg)~Железо (mg)
+Magnesium (mg~Magnesium (mg)~Магний (mg)
+Vitamin D (µg~Vitamin D (µg)~Витамин D (µg)
+Vitamin C (mg~Vitamin C (mg)~Витамин C (mg)
+Vitamin B12 (µg~Vitamin B12 (µg)~Витамин B12 (µg)
+Jod (µg~Iodine (µg)~Йод (µg)
+Lebensmittel ändern~Edit food~Изменить продукт
+Eigenes Lebensmittel~Your own food~Свой продукт
+Nährwerttabelle scannen~Scan nutrition table~Сканировать таблицу пищевой ценности
+Vom Foto gelesen. Vergleiche~Read from the photo. Compare each number with the “per 100 g” column and give the product a name.~Прочитано с фото. Сверьте каждое число со столбцом «на 100 g» и дайте продукту название.
+Vergleiche die Werte kurz~Briefly compare the values with the package. They come from volunteers.~Быстро сверьте данные с упаковкой. Их вносят добровольцы.
+Dieses Produkt ist noch~This product is not known yet. Scan the nutrition table or enter the values; they will be there for the next scan.~Этот продукт пока неизвестен. Отсканируйте таблицу или впишите значения, при следующем сканировании они уже будут.
+Übliche Portion in g~Usual serving in g~Обычная порция в g
+Werte je 100 g von~Copy the values per 100 g from the package. Empty fields count as unknown.~Перепишите значения на 100 g с упаковки. Пустые поля считаются неизвестными.
+Du findest es danach~You will then find it at the very top when adding food.~Потом он будет в самом верху при добавлении еды.
+Der Bericht enthält~The report contains health data. Send it only to people you trust.~В отчёте есть данные о здоровье. Отправляйте его только тем, кому доверяете.
+{0}Weiterleiten~{0}Share~{0}Отправить
+Als Datei speichern~Save as file~Сохранить как файл
+Bericht~Report~Отчёт
+Text kopieren~Copy text~Копировать текст
+Sicherung~Backup~Резервная копия
+Die Sicherung enthält~The backup contains the health data of all profiles. Keep it safe.~В резервной копии данные о здоровье из всех профилей. Храните её надёжно.
+Kopieren~Copy~Копировать
+Datei wählen~Choose file~Выбрать файл
+oder Text einfügen~or paste text~или вставьте текст
+Tage und Befunde aus~Days and reports from the backup replace matching entries. Everything else stays.~Дни и анализы из копии заменят такие же записи. Всё остальное останется.
+Einspielen~Restore~Загрузить
+Mahlzeit erkennen~Recognise a meal~Распознать еду
+Beschreibe, was du gegessen~Describe what you ate. Claude finds the foods and estimates the amounts. You check everything before adding it.~Опишите, что вы съели. Claude найдёт продукты и оценит количество. Перед записью вы всё проверите.
+Foto (freiwillig~Photo (optional)~Фото (по желанию)
+Fotografiere den Laborbefund~Photograph the lab report or load it as a PDF. The app reads values, units and normal ranges. You check everything before saving.~Сфотографируйте бланк анализа или загрузите PDF. Приложение прочитает значения, единицы и нормы. Перед сохранением вы всё проверите.
+PDF oder Foto~PDF or photo~PDF или фото
+Fotografiere die Tabelle~Photograph the table with the amounts on the package, ideally so that “per daily dose” is visible.~Сфотографируйте таблицу с количеством на упаковке, лучше так, чтобы было видно «pro Tagesdosis».
+Foto der Packung~Photo of the package~Фото упаковки
+Fotografiere die Nährwert~Photograph the nutrition table on the package. The “per 100 g” column is needed.~Сфотографируйте таблицу пищевой ценности. Нужен столбец «je 100 g».
+Foto der Tabelle~Photo of the table~Фото таблицы
+Beschreibung~Description~Описание
+Zwei Scheiben Roggenbrot~Two slices of rye bread with butter and Gouda, an apple, a cup of coffee~Два куска ржаного хлеба с маслом и сыром, яблоко, чашка кофе
+Kamera öffnen~Open camera~Открыть камеру
+Licht an~Light on~Включить свет
+Foto aufnehmen~Take photo~Сделать фото
+Oder ein Foto aus der~Or a photo from your library~Или фото из галереи
+Oder PDF oder Foto~Or choose a PDF or photo~Или выберите PDF либо фото
+PDF oder Foto auswählen~Choose PDF or photo~Выбрать PDF или фото
+Gute Fotos: Papier~Good photos: paper flat, straight from above, plenty of light, only the table in the picture.~Хорошее фото: бумага ровная, снимок строго сверху, много света, в кадре только таблица.
+Foto oder PDF wird auf~The photo or PDF is read on your device and not sent anywhere. The first time, the app loads a few MB for this.~Фото или PDF читается на вашем устройстве и никуда не отправляется. В первый раз приложение загрузит для этого несколько мегабайт.
+Decke Name, Geburtsdatum~Cover your name, date of birth and insurance number beforehand.~Заранее закройте имя, дату рождения и номер страховки.
+Text und Fotos gehen dafür~Text and photos are sent to Claude for this. It counts towards your Claude usage.{0}~Текст и фото отправляются в Claude. Это расходует ваш лимит Claude.{0}
+Erkennen~Read~Распознать
+Stopp~Stop~Стоп
+Stimmt das so?~Is this right?~Всё верно?
+Lebensmittel~Food~Продукт
+Gramm~Grams~Граммы
+Mengen sind geschätzt.~Amounts are estimates. Change or untick them if needed.~Количество примерное. При необходимости измените или снимите галочку.
+eigenes Lebensmittel~your own food~свой продукт
+Gericht mit {0} Zutaten~Dish with {0} ingredients~Блюдо, ингредиентов: {0}
+Süßes und Knabbern~Sweets and nibbles~Сладости и закуски
+Russland und Osteuropa~Russia and Eastern Europe~Россия и Восточная Европа
+Türkei und Orient~Turkey and the Middle East~Турция и Восток
+Weitere Länder~Other countries~Другие страны
+Bekannt in Deutschland~Popular in Germany~Популярное в Германии
+‹ Zurück~‹ Back~‹ Назад
+Nichts gefunden. Versuch~Nothing found. Try a shorter word or add the food yourself.~Ничего не найдено. Попробуйте короче, по-немецки или добавьте продукт сами.
+Gerichte und Eigenes~Dishes and your own~Блюда и своё
+Favoriten~Favourites~Избранное
+Zuletzt~Recent~Недавнее
+Oft gegessen~Eaten often~Часто едят
+Gerichte nach Region~Dishes by region~Блюда по регионам
+Süßes und Snacks~Sweets and snacks~Сладости и снеки
+Vollwert, Bericht vom~Vollwert, report from {0}~Vollwert, отчёт от {0}
+Selbst erfasste Daten,~Self-recorded data, not a diagnosis.~Данные внесены самостоятельно, это не диагноз.
+{0}, {1} Jahre, {2} cm, {3} kg, BMI {4}~{0}, {1} years, {2} cm, {3} kg, BMI {4}~{0}, возраст {1}, {2} cm, {3} kg, ИМТ {4}
+Schwangerschaftsdrittel~Trimester {0}~Триместр {0}
+Nimmt Gerinnungshemmer~Takes a blood thinner~Принимает препарат против свёртывания крови
+Nierenkrankheit angegeben~Kidney disease stated~Указана болезнь почек
+Ernährung~Diet~Питание
+eigene Angaben~own details~со слов пользователя
+BLUTWERTE (letzter~BLOOD TESTS (latest value, older ones after it)~АНАЛИЗЫ (последнее значение, затем более старые)
+Bereich {0}~Range {0}~Норма {0}
+keine eingetragen~none entered~не записано
+TABLETTEN (eigene~TABLETS (own details)~ТАБЛЕТКИ (со слов пользователя)
+{0}: bei Bedarf{1}; {2}-mal~{0}: as needed{1}; {2} times in the last 15 days~{0}: по необходимости{1}; раз за последние 15 дней: {2}
+abgehakt {0} von {1} seit~ticked off {0} of {1} since {2}~отмечено {0} из {1} с {2}
+VON DER UHR, Schnitt~FROM THE WATCH, average of the last 14 days (not a medical device result)~С ЧАСОВ, среднее за последние 14 дней (не медицинский прибор)
+EKG DER UHR~ECG FROM THE WATCH (rated by Withings)~ЭКГ С ЧАСОВ (оценка Withings)
+PRÄPARATE~SUPPLEMENTS~ДОБАВКИ
+BLUTDRUCK~BLOOD PRESSURE~ДАВЛЕНИЕ
+ERNÄHRUNG, Schnitt aus~NUTRITION, average of {0} {1} (last 14 days)~ПИТАНИЕ, среднее за {0} {1} (последние 14 дней)
+Energie: {0} kcal; Eiweiß~Energy: {0} kcal; protein {1} g; fat {2} g; carbohydrates {3} g; salt {4} g; alcohol {5} g~Энергия: {0} kcal; белки {1} g; жиры {2} g; углеводы {3} g; соль {4} g; алкоголь {5} g
+{0}: {1} {2} ({3} % vom~{0}: {1} {2} ({3}% of the reference value)~{0}: {1} {2} ({3} % от нормы)
+noch keine vollständigen~no complete days yet~полных дней пока нет
+Richtwerte: {0} ({1}~Reference values: {0} ({1})~Нормы: {0} ({1})
+Halte den Strichcode~Hold the barcode steady in the picture, about 15 cm away.~Держите штрихкод в кадре неподвижно, примерно в 15 см.
+Die Kamera ist nicht erlaubt. Du kannst die~The camera is not allowed. You can type in the number below the barcode.~Доступ к камере запрещён. Можно ввести номер под штрихкодом.
+Die Kamera geht hier nicht. Tippe~The camera does not work here. Type in the number below the barcode.~Камера здесь не работает. Введите номер под штрихкодом.
+Nur die Tabelle ins~Only the table in the picture, hold steady, then shoot.~В кадре только таблица, держите ровно и снимайте.
+Teller von schräg oben~Photograph the plate at an angle from above.~Снимайте тарелку сверху под углом.
+Die Kamera ist nicht erlaubt. Du kannst unten~The camera is not allowed. You can choose a photo below.~Доступ к камере запрещён. Можно выбрать фото ниже.
+Die Kamera geht hier nicht. Du~The camera does not work here. You can choose a photo below.~Камера здесь не работает. Можно выбрать фото ниже.
+Foto {0}~Photo {0}~Фото {0}
+Foto {0} löschen~Delete photo {0}~Удалить фото {0}
+Ein Foto~One photo~Фото: 1
+Fotos~photos~фото
+{0} aufgenommen. Ist die~{0} taken. Is the writing sharp? Then tap Read or take the next page.~{0}, снято. Текст чёткий? Тогда нажмите «Распознать» или снимите следующую страницу.
+Vier Fotos sind das~Four photos are the maximum.~Не больше четырёх фото.
+Produkt wird gesucht~Searching for product …~Поиск продукта …
+Die Produktsuche antwortet~The product search is not responding. Please try again shortly.~Поиск продуктов не отвечает. Попробуйте чуть позже.
+Für die Produktsuche~You need internet for the product search.~Для поиска продуктов нужен интернет.
+Version {0} ist aktuell.~Version {0} is up to date.~Версия {0}, самая новая.
+Update {0} wird gerade~Update {0} is being rolled out. Try again in a few minutes.~Обновление {0} сейчас распространяется. Попробуйте через несколько минут.
+Keine Verbindung.~No connection.~Нет соединения.
+Aktualisiert auf {0}. {1}~Updated to {0}.~Обновлено до {0}.
+Nichts Passendes erkannt.~Nothing suitable recognised. Move closer, hold the phone straight and make sure there is light.~Ничего подходящего не найдено. Подойдите ближе, держите телефон ровно и добавьте света.
+Ausschnitt: {0}~Section: {0}~Фрагмент: {0}
+Gelesen auf dem Foto~Read on the photo~Прочитано на фото
+Bitte beschreiben oder~Please describe it or take a photo.~Опишите или сделайте фото.
+Bitte zuerst ein Foto~Please take a photo or choose a file first.~Сначала сделайте фото или выберите файл.
+Wird vorbereitet~Preparing …~Подготовка …
+Claude liest …~Claude is reading …~Claude читает …
+Claude liest höchstens~Claude reads at most {0} pages at once. Please load the rest separately afterwards.~Claude читает не больше {0} страниц за раз. Остальные загрузите потом отдельно.
+siehe Foto~see photo~см. фото
+Es wurde kein Lebensmittel~No food was recognised.~Продукты не распознаны.
+Gelesen: {0} {1}. Diese~Read: {0} {1}. The app does not know this unit, please enter it yourself.~Прочитано: {0} {1}. Эта единица приложению неизвестна, впишите сами.
+Selen~Selenium~Селен
+gesättigte Fettsäuren~saturated fatty acids~насыщенные жирные кислоты
+Brennwert~Energy value~Энергетическая ценность
+Abgebrochen.~Cancelled.~Отменено.
+Ohne deine Erlaubnis~Claude cannot help without your permission. You can enter everything by hand.~Без вашего разрешения Claude не поможет. Всё можно ввести вручную.
+Dein Claude-Kontingent~Your Claude usage is used up for now. Try again later.~Ваш лимит Claude сейчас исчерпан. Попробуйте позже.
+Die Texterkennung konnte~Text recognition could not be loaded. You need internet the first time.~Не удалось загрузить распознавание текста. В первый раз нужен интернет.
+Dieses PDF ist mit einem~This PDF is password-protected. Open it, take screenshots of the pages and choose the pictures here.~Этот PDF защищён паролем. Откройте его, сделайте снимки экрана и выберите их здесь.
+Dieses PDF lässt sich~This PDF cannot be opened. Try screenshots of the pages.~Не удалось открыть PDF. Попробуйте снимки экрана со страницами.
+Das Foto kann nicht~The photo cannot be read. Use JPG or PNG.~Не удалось прочитать фото. Возьмите JPG или PNG.
+Das hat nicht geklappt. Bitte~That did not work. Please try again.~Не получилось. Попробуйте ещё раз.
+Neu fotografieren~Take a new photo~Снять заново
+Die Datei wurde nicht~The file was not saved.~Файл не сохранён.
+Rückgängig~Undo~Отменить
+Bitte einen Namen~Please enter a name.~Введите название.
+Eintrag gelöscht~Entry deleted~Запись удалена
+Kein Eintrag erkannt. Prüfe~No entry recognised. Check the bars between the parts.~Записей не найдено. Проверьте черту между частями.
+Diese Einträge gibt~These entries already exist.~Такие записи уже есть.
+1 Eintrag übernommen~1 entry added~Добавлена 1 запись
+{0} Einträge übernommen~{0} entries added~Добавлено записей: {0}
+Licht aus~Light off~Выключить свет
+Diesen Namen gibt~This name already exists.~Такое имя уже есть.
+Mehr als 12 Profile~No more than 12 profiles are possible.~Больше 12 профилей создать нельзя.
+Profil gelöscht~Profile deleted~Профиль удалён
+Auch bei {0} eingetragen~Also added for {0}~Записано также для: {0}
+Richtwerte: {0}~Reference values: {0}~Нормы: {0}
+Die Nummer stimmt nicht.~The number is not right. It usually has 13 or 8 digits.~Номер неверный. Обычно в нём 13 или 8 цифр.
+Bitte eine Menge zwischen~Please enter an amount between 1 and 5000 g.~Введите количество от 1 до 5000 g.
+{0} eingetragen~{0} added~{0}: записано
+Mahlzeiten übernommen~Meals copied~Приёмы пищи скопированы
+Gericht gemerkt~Dish saved~Блюдо сохранено
+Gericht gelöscht~Dish deleted~Блюдо удалено
+Bitte prüfen: {0} liegt~Please check: {0} is outside {1} to {2}.~Проверьте: {0} вне пределов {1}–{2}.
+Sehr hoher Blutdruck.~Very high blood pressure. Rest for 5 minutes and measure again. If it stays like this, see a doctor today; with symptoms call 112.~Очень высокое давление. Отдохните 5 минут и измерьте снова. Если останется таким, обратитесь к врачу сегодня, при жалобах звоните 112.
+Bitte das Geschlecht~Please choose the sex.~Выберите пол.
+Bitte das Geburtsjahr~Please check the year of birth.~Проверьте год рождения.
+Die Richtwerte der App gelten~The app’s reference values apply from age 18. For younger people the paediatrician is the right place.~Нормы в приложении действуют с 18 лет. Для детей и подростков обращайтесь к педиатру.
+Bitte die Größe in~Please check the height in cm.~Проверьте рост в cm.
+Bitte das Gewicht in~Please check the weight in kg.~Проверьте вес в kg.
+Profil gespeichert~Profile saved~Профиль сохранён
+Bitte nur Zahlen~Please enter numbers only.~Вводите только числа.
+Bitte Name und mindestens~Please enter a name and at least one amount.~Введите название и хотя бы одно количество.
+{0}: höchstens {1} {2}~{0}: at most {1} {2}~{0}: не более {1} {2}
+Selen: höchstens 255~Selenium: at most 255 µg~Селен: не более 255 µg
+Über der sicheren Tagesmenge. {0}~Above the safe daily amount. {0}. Take only on medical advice.~Выше безопасной суточной нормы. {0}. Принимать только по совету врача.
+Withings-Uhr ist jetzt~Withings watch is now visible in your profile.~Часы Withings теперь видны в профиле.
+Werte werden geholt~Fetching values …~Загрузка данных …
+Trag zuerst die Adresse~Enter the address of your relay first.~Сначала введите адрес промежуточного сервера.
+Der Code ist nicht~The code is incomplete. Copy it again.~Код неполный. Скопируйте его ещё раз.
+Getrennt. Übernommene~Disconnected. Imported values are kept.~Отключено. Загруженные данные сохранены.
+Bitte alle Uhrzeiten~Please fill in all times.~Заполните все часы приёма.
+Erinnerungen gespeichert~Reminders saved~Напоминания сохранены
+Erinnerungen ausgeschaltet~Reminders turned off~Напоминания выключены
+Bitte mindestens eine Tages~Please fill in at least one time of day.~Заполните хотя бы одно время дня.
+Tablette gelöscht~Tablet deleted~Таблетка удалена
+Präparat gelöscht~Supplement deleted~Добавка удалена
+Name und Kalorien~Name and calories are still missing.~Не хватает названия и калорий.
+Die Werte je 100 g können~The values per 100 g cannot be right. Please check.~Значения на 100 g не могут быть верными. Проверьте.
+Lebensmittel gespeichert~Food saved~Продукт сохранён
+Lebensmittel gelöscht~Food deleted~Продукт удалён
+Bitte das Datum prüfen.~Please check the date.~Проверьте дату.
+Bitte {0} prüfen: nur~Please check {0}: one number only.~Проверьте {0}: только одно число.
+{0}: Der Bereich ist~{0}: the range is the wrong way round.~{0}: границы нормы перепутаны.
+{0} {1} ist ungewöhnlich.~{0} {1} is unusual. Is the unit right? If so, save again.~{0} {1}: необычное значение. Единица верна? Если да, сохраните ещё раз.
+Bitte mindestens einen~Please enter at least one value.~Введите хотя бы одно значение.
+Befund gespeichert~Report saved~Анализ сохранён
+Befund gelöscht~Report deleted~Анализ удалён
+Vollwert: Ernährung,~Vollwert: nutrition, vitamins and blood tests at a glance. Free and without an account.~Vollwert: питание, витамины и анализы в одном месте. Бесплатно и без регистрации.
+Vollwert-Bericht~Vollwert report~Отчёт Vollwert
+Link kopiert.~Link copied. You can paste it now.~Ссылка скопирована. Теперь её можно вставить.
+Kopiert~Copied~Скопировано
+Text ist markiert.~The text is selected. Please copy it by hand.~Текст выделен. Скопируйте его вручную.
+Das ist keine Vollwert~This is not a Vollwert backup.~Это не резервная копия Vollwert.
+{0} Einträge eingespielt~{0} entries restored~Загружено записей: {0}
+Bitte die Mengen prüfen.~Please check the amounts.~Проверьте количество.
+Nichts ausgewählt.~Nothing selected.~Ничего не выбрано.
+{0} Lebensmittel eingetragen~{0} foods added~Записано продуктов: {0}
+Kamera angehalten.~Camera stopped. Close the window and open the scanner again.~Камера остановлена. Закройте окно и откройте сканер снова.
+Die Lebensmittel konnten~The foods could not be loaded. Please reopen the page.~Не удалось загрузить продукты. Откройте страницу заново.
+Gelesen wurde {0}, die~Read as {0}; the last digit was probably doubled. Please compare.~Прочитано {0}, последняя цифра, вероятно, удвоена. Сверьте.
+Gelesen wurde {0}, das~Read as {0}; the decimal point was probably missing. Please compare carefully.~Прочитано {0}, вероятно, пропала запятая. Сверьте внимательно.
+Im Bereich fehlte vermutlich~A decimal point was probably missing in the range, please check.~В норме, вероятно, пропала запятая, проверьте.
+Die Einheit war nicht lesbar.~The unit was not readable. Please enter number and unit yourself.~Единицу не удалось прочитать. Впишите число и единицу сами.
+Zahl oder Bereich sieht~The number or range looks unusual. Is a decimal point missing?~Число или норма выглядят необычно. Не пропала ли запятая?
+Der Bereich hat ein Komma,~The range has a decimal point but the value does not. Is it missing?~В норме есть запятая, а в значении нет. Не пропала ли она?
+Auf diesem Foto passt~Much does not add up in this photo; lines may have shifted. Please compare carefully or take a new photo.~На этом фото многое не сходится, возможно, сместились строки. Сверьте внимательно или снимите заново.
+Aus I.E. umgerechnet.~Converted from IU.~Пересчитано из МЕ.
+Die Einheit g war nicht~The unit g was not readable, please compare.~Единицу g не удалось прочитать, сверьте.
+Aus der Prozentangabe~Calculated from the percentage.~Рассчитано по процентам.
+Passt nicht zur Prozentangabe~Does not match the percentage, which would give {0}.~Не совпадает с процентами, по ним выходит {0}.
+Hier fehlte vermutlich~A decimal point was probably missing here.~Здесь, вероятно, пропала запятая.
+Die Kalorien passen nicht~The calories do not match fat, carbohydrates and protein. Please compare every line.~Калории не сходятся с жирами, углеводами и белками. Сверьте каждую строку.
+Unsicher gelesen, möglich~Read with uncertainty, {0} is also possible.~Прочитано неуверенно, возможно также {0}.
+Unsicher gelesen, bitte~Read with uncertainty, please compare carefully.~Прочитано неуверенно, сверьте внимательно.
+Hämatokrit, Erythrozyten und~Haematocrit, red blood cells and MCV do not match. One of the three was probably misread.~Гематокрит, эритроциты и MCV не сходятся. Одно из трёх значений, вероятно, прочитано неверно.
+PDF wird gelesen~Reading PDF …~Чтение PDF …
+Liest … {0} %~Reading … {0}%~Чтение … {0} %
+Bild wird vorbereitet~Preparing picture …~Подготовка изображения …

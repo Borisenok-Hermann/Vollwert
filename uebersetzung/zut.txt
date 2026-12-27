@@ -1,0 +1,171 @@
+Zwiebeln~onions~лук
+Sonnenblumenöl~sunflower oil~подсолнечное масло
+Weizenmehl~wheat flour~пшеничная мука
+Ei~egg~яйцо
+Karotten~carrots~морковь
+Zucker~sugar~сахар
+Sojasauce~soy sauce~соевый соус
+Butter~butter~сливочное масло
+Knoblauch~garlic~чеснок
+Tomaten~tomatoes~помидоры
+Paprika~pepper~сладкий перец
+Fleischbrühe~meat broth~мясной бульон
+Kartoffeln~potatoes~картофель
+Milch~milk~молоко
+Petersilie und Kräuter~parsley and herbs~петрушка и зелень
+Reis~rice~рис
+Tomatenmark~tomato paste~томатная паста
+Frühlingszwiebeln~spring onions~зелёный лук
+Weißkohl~white cabbage~белокочанная капуста
+Olivenöl~olive oil~оливковое масло
+Essig~vinegar~уксус
+Chili~chilli~чили
+geschmortes Rindfleisch~braised beef~тушёная говядина
+Champignons~mushrooms~шампиньоны
+Hefe~yeast~дрожжи
+Stärke~starch~крахмал
+Gurke~cucumber~огурец
+Rinderhackfleisch~minced beef~говяжий фарш
+geschmortes Hähnchen~braised chicken~тушёная курица
+Zitronensaft~lemon juice~лимонный сок
+Sprossen~bean sprouts~ростки
+gekochtes Hähnchen~boiled chicken~варёная курица
+Chinakohl~Chinese cabbage~пекинская капуста
+Rinderfett~beef fat~говяжий жир
+Garnelen~prawns~креветки
+Sesamöl~sesame oil~кунжутное масло
+Ingwer~ginger~имбирь
+Bambussprossen~bamboo shoots~побеги бамбука
+geschmortes Lammfleisch~braised lamb~тушёная баранина
+gekochtes Rindfleisch~boiled beef~варёная говядина
+gemischtes Hackfleisch~mixed minced meat~смешанный фарш
+Nudeln~noodles~лапша
+Schmand~thick sour cream~сметана
+Käse~cheese~сыр
+Joghurt~yoghurt~йогурт
+Honig~honey~мёд
+Hähnchenschenkel~chicken thigh~куриное бедро
+Lauch~leek~лук-порей
+Schweinehackfleisch~minced pork~свиной фарш
+geschmortes Schweinefleisch~braised pork~тушёная свинина
+gekochtes Ei~boiled egg~варёное яйцо
+Erbsen~peas~горошек
+saure Sahne~sour cream~сметана
+Sesam~sesame~кунжут
+Mayonnaise~mayonnaise~майонез
+Weißbrot~white bread~белый хлеб
+Sahne~cream~сливки
+Aubergine~aubergine~баклажан
+Speck~bacon~сало
+Kokosmilch~coconut milk~кокосовое молоко
+Lammfleisch~lamb~баранина
+Kichererbsen~chickpeas~нут
+Rindfleisch~beef~говядина
+Schafskäse~feta~брынза
+Eiernudeln~egg noodles~яичная лапша
+Ente~duck~утка
+Brokkoli~broccoli~брокколи
+Rosinen~raisins~изюм
+Walnüsse~walnuts~грецкие орехи
+Quark~quark~творог
+Butterschmalz~clarified butter~топлёное масло
+Ananas~pineapple~ананас
+Sauerkraut~sauerkraut~квашеная капуста
+Spinat~spinach~шпинат
+Salat~lettuce~салат
+Mandeln~almonds~миндаль
+Reisnudeln~rice noodles~рисовая лапша
+Tofu~tofu~тофу
+Nori~nori~нори
+Weizentortilla~wheat tortilla~пшеничная тортилья
+Pferdefleisch~horse meat~конина
+Kefir~kefir~кефир
+Stangensellerie~celery~стеблевой сельдерей
+Glasnudeln~glass noodles~стеклянная лапша
+Rote Bete~beetroot~свёкла
+Salzgurke~pickled cucumber~солёный огурец
+geräuchertes Schweinefleisch~smoked pork~копчёная свинина
+Oliven~olives~оливки
+getrocknete Pflaumen~prunes~чернослив
+roher Lachs~raw salmon~сырой лосось
+Schweineschmalz~lard~свиной жир
+Fladenbrot~flatbread~лепёшка
+Tahin~tahini~тахини
+Erdnussmus~peanut butter~арахисовая паста
+Erdnüsse~peanuts~арахис
+Parmesan~Parmesan~пармезан
+Rotwein~red wine~красное вино
+Hirse~millet~пшено
+Quark (40 %)~quark (40%)~творог (40 %)
+Fleischwurst~cooked sausage~варёная колбаса
+Gelatine~gelatine~желатин
+Zucchini~courgette~кабачок
+Johannisbeeren~currants~смородина
+Maisgrieß~cornmeal~кукурузная крупа
+Shiitake~shiitake~шиитаке
+gekochter Schweinebauch~boiled pork belly~варёная свиная грудинка
+Sushireis~sushi rice~рис для суши
+Avocado~avocado~авокадо
+Hähnchenbrust~chicken breast~куриная грудка
+Räucherwurst~smoked sausage~копчёная колбаса
+Bohnen~beans~фасоль
+gekochtes Lammfleisch~boiled lamb~варёная баранина
+Weizenkörner~wheat grains~зёрна пшеницы
+Magerquark~low-fat quark~обезжиренный творог
+Kürbis~pumpkin~тыква
+Rettich~radish (daikon)~редька
+Graupen~pearl barley~перловка
+Radieschen~radishes~редис
+Hering~herring~сельдь
+Surimi~surimi~крабовые палочки
+Mais~sweetcorn~кукуруза
+Buchweizen~buckwheat~гречка
+Weizengrieß~semolina~манная крупа
+Kartoffelstärke~potato starch~картофельный крахмал
+Mozzarella~mozzarella~моцарелла
+Kidneybohnen~kidney beans~красная фасоль
+rote Linsen~red lentils~красная чечевица
+Bulgur~bulgur~булгур
+gebratene Aubergine~fried aubergine~жареный баклажан
+Cashewkerne~cashews~кешью
+Frischkäse~cream cheese~сливочный сыр
+Miesmuscheln~mussels~мидии
+Kabeljau~cod~треска
+Linsen~lentils~чечевица
+Rinderleber~beef liver~говяжья печень
+Ayran~ayran~айран
+Zander~zander~судак
+Steinpilze~porcini~белые грибы
+Thunfisch~tuna~тунец
+Graved Lachs~cured salmon~солёный лосось
+Apfel~apple~яблоко
+Bratkartoffeln~fried potatoes~жареный картофель
+Haferflocken~oats~овсяные хлопья
+Dickmilch~soured milk~простокваша
+Bitterschokolade~dark chocolate~тёмный шоколад
+gezuckerte Kondensmilch~sweetened condensed milk~сгущённое молоко
+getrocknete Aprikosen~dried apricots~курага
+Sauerkirschen~sour cherries~вишня
+Granatapfel~pomegranate~гранат
+Pistazien~pistachios~фисташки
+Mango~mango~манго
+Tapiokastärke~tapioca starch~крахмал тапиоки
+Banane~banana~банан
+Lachs~salmon~лосось
+Sojabohnen~soybeans~соевые бобы
+grüne Bohnen~green beans~стручковая фасоль
+Eigelb~egg yolk~желток
+Tintenfisch~squid~кальмар
+Mascarpone~mascarpone~маскарпоне
+Kaffee~coffee~кофе
+Löffelbiskuits~ladyfingers~печенье савоярди
+Kakaopulver~cocoa powder~какао-порошок
+Roggenmehl~rye flour~ржаная мука
+Pommes frites~French fries~картофель фри
+Weißwein~white wine~белое вино
+Buttermilch~buttermilk~пахта
+Brötchen~bread roll~булочка
+Süßkartoffel~sweet potato~батат
+Couscous~couscous~кускус
+dicke Bohnen~broad beans~бобы
+Konfitüre~jam~варенье

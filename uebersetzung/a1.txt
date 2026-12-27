@@ -1,0 +1,392 @@
+de-DE~en-GB~ru-RU
+Frühstück~Breakfast~Завтрак
+Mittagessen~Lunch~Обед
+Abendessen~Dinner~Ужин
+Snacks und Getränke~Snacks and drinks~Перекусы и напитки
+Gespeichert~Saved~Сохранено
+Speichert …~Saving …~Сохранение …
+Nur auf diesem Gerät~On this device only~Только на этом устройстве
+Nicht gespeichert~Not saved~Не сохранено
+Der Speicher ist voll.~Storage is full.~Память заполнена.
+Das Speichern hat nicht geklappt.~Saving did not work.~Не удалось сохранить.
+Nochmal~Try again~Ещё раз
+Ich~Me~Я
+Profil {0}, wechseln~Profile {0}, switch~Профиль {0}, сменить
+Deine Daten laden noch.~Your data is still loading. Please wait a moment.~Данные ещё загружаются. Подождите немного.
+Dieser Browser erlaubt kein~This browser does not allow saving. Your data will be gone when you close it.~Этот браузер не разрешает сохранять данные. После закрытия они пропадут.
+Verbindung dauert länger~Connecting is taking longer …~Соединение занимает больше времени …
+Keine Verbindung~No connection~Нет соединения
+Deine Daten sind gerade nicht~Your data cannot be reached right now. Please reopen the page.~Данные сейчас недоступны. Откройте страницу заново.
+Verbindung getrennt~Connection lost~Соединение прервано
+Unbekannt~Unknown~Неизвестно
+1 Glas~1 glass~1 стакан
+1 Flasche~1 bottle~1 бутылка
+1 Stück~1 piece~1 шт.
+1 Scheibe~1 slice~1 ломтик
+1 EL~1 tbsp~1 ст. л.
+1 TL~1 tsp~1 ч. л.
+2 Stück~2 pieces~2 шт.
+1 Handvoll~1 handful~1 горсть
+1 Portion~1 serving~1 порция
+In Schwangerschaft und Stillzeit rechnet~During pregnancy and breastfeeding the app does not calculate a calorie deficit.~При беременности и кормлении грудью приложение считает без дефицита калорий.
+Unter 18 rechnet~Under 18 the app does not calculate a calorie deficit.~До 18 лет приложение считает без дефицита калорий.
+Dein Gewicht ist im gesunden~Your weight is in the healthy range, so the app calculates without a deficit.~Ваш вес в здоровых пределах, поэтому приложение считает без дефицита.
+weit~far~сильно
+möglichst bald~as soon as possible~как можно скорее
+Die App rechnet ohne Abnehmen.~The app calculates without weight loss.~Приложение считает без похудения.
+Stimmen Größe und Gewicht?~Are height and weight correct? They would put you {0}below a healthy weight. If they are right, please talk {1}to your doctor. Only they can say which targets suit you.{2}~Рост и вес указаны верно? С такими данными вес {0}ниже нормы. Если всё верно, поговорите {1}со своим врачом. Только он может сказать, какие цели вам подходят.{2}
+Bereich fehlt~Range missing~Нет нормы
+Grenzbereich~Borderline~На границе
+Zu niedrig~Too low~Понижен
+Zu hoch~Too high~Повышен
+Im Bereich~In range~В норме
+{0} bis {1}~{0} to {1}~{0}–{1}
+ab {0}~from {0}~от {0}
+bis {0}~up to {0}~до {0}
+Bereich vom Befund eintragen~Enter the range from your report~Впишите норму из бланка анализа
+Dieser Wert weicht stark ab.~This value is far off. First check the number and unit. If it is correct, call your doctor today; outside opening hours call 116117 (Germany). For chest pain, shortness of breath, confusion or fainting call 112.~Это значение сильно отклоняется. Сначала проверьте число и единицу. Если всё верно, позвоните врачу сегодня же, в нерабочее время по номеру 116117 (Германия). При боли в груди, нехватке воздуха, спутанности или обмороке звоните 112.
+Heute~Today~Сегодня
+Nährstoffe~Nutrients~Нутриенты
+Blutwerte~Blood tests~Анализы
+Verlauf~History~История
+Profil~Profile~Профиль
+{0}: {1} Prozent~{0}: {1} percent~{0}: {1} процентов
+noch~left~осталось
+darüber~over~сверх нормы
+Nährstoffrad~Nutrient wheel~Круг нутриентов
+von {0} kcal~of {0} kcal~из {0} kcal
+von {0} g~of {0} g~из {0} g
+Eiweiß~Protein~Белки
+Fett~Fat~Жиры
+Kohlenhydrate~Carbs~Углеводы
+Morgens~Morning~Утром
+Mittags~Midday~Днём
+Abends~Evening~Вечером
+Zur Nacht~Bedtime~На ночь
+Stück~pcs~шт.
+{0}Genommen um {1}~{0}Taken at {1}~{0}Принято в {1}
+{0} ändern~Change {0}~Изменить: {0}
+Ändern~Change~Изменить
+{0}-mal genommen{1}~Taken {0} times{1}~Принято раз: {0}{1}
+Noch nicht genommen~Not taken yet~Ещё не принято
+Letzte zurück~Undo last~Отменить последнее
+Genommen~Taken~Принято
+Bei Bedarf~As needed~По необходимости
+{0} von {1}~{0} of {1}~{0} из {1}
+Medikamente anlegen und~Add your medicines and tick them off in the morning, at midday, in the evening or at bedtime~Добавьте лекарства и отмечайте приём утром, днём, вечером или на ночь
+Erinnerungen ändern~Change reminders~Изменить напоминания
+Erinnerungen einschalten~Turn on reminders~Включить напоминания
+Tabletten~Tablets~Таблетки
+Tablette anlegen~Add tablet~Добавить таблетку
+{0} von etwa {1} Litern getrunken~{0} of about {1} litres drunk~Выпито {0} из примерно {1} л
+Ruhepuls~Resting heart rate~Пульс в покое
+Puls~Heart rate~Пульс
+Niedrigster Puls~Lowest heart rate~Самый низкий пульс
+Höchster Puls~Highest heart rate~Самый высокий пульс
+Puls im Schlaf~Heart rate asleep~Пульс во сне
+Schlaf~Sleep~Сон
+Std.~h~ч
+Tiefschlaf~Deep sleep~Глубокий сон
+Schritte~Steps~Шаги
+Sauerstoff~Oxygen~Кислород
+Pulsvariabilität~Heart rate variability~Вариабельность пульса
+gestern~yesterday~вчера
+am Tag davor~the day before~накануне
+kein Vorhofflimmern~no atrial fibrillation~без мерцательной аритмии
+Vorhofflimmern möglich~possible atrial fibrillation~возможна мерцательная аритмия
+nicht eindeutig~inconclusive~неоднозначно
+ohne Einordnung~not classified~без оценки
+Für die Kurve muss die Uhr~The watch must be connected to show the trace.~Чтобы увидеть кривую, подключите часы.
+EKG-Kurve, {0} Sekunden~ECG trace, {0} seconds~Кривая ЭКГ, {0} секунд
+Zum Weiterlesen nach links~Swipe left to read on. 25 mm per second, 10 mm per millivolt.~Листайте влево. 25 мм в секунду, 10 мм на милливольт.
+Die Kurve ist gerade nicht~The trace is not available right now. You can view the ECG in the Withings app and share it as a PDF.~Кривая сейчас недоступна. В приложении Withings можно посмотреть ЭКГ и отправить его как PDF.
+bisher~so far~пока
+an dem Tag~that day~в тот день
+noch nichts~nothing yet~пока ничего
+Abgleichen~Sync~Обновить
+EKG~ECG~ЭКГ
+Letzter Puls: {0} um {1}~Last heart rate: {0} at {1}~Последний пульс: {0} в {1}
+Stand {0}{1}~As of {0}{1}~Данные на {0}{1}
+Alle Werte ansehen~View all values~Все показатели
+Withings hat noch keine Werte~Withings has not delivered any values yet.~Withings пока не передал данных.
+Apple Health hat noch keine~Apple Health has not delivered any values yet.~Apple Health пока не передал данных.
+Puls, Schlaf, Schritte und Gewicht~Import heart rate, sleep, steps and weight from Apple Health~Загружать пульс, сон, шаги и вес из Apple Health
+Mit Apple Health verbinden~Connect to Apple Health~Подключить Apple Health
+Von deiner Uhr~From your watch~С ваших часов
+Tag~day~день
+Tage~days~дн.
+Werte für {0} {1} übernommen~Values for {0} {1} imported~Загружены данные за {0} {1}
+Keine Werte gefunden. Prüf~No values found. Check in the Health app whether Vollwert may read data and whether Withings stores data there.~Данных нет. Проверьте в приложении «Здоровье», разрешено ли Vollwert чтение и сохраняет ли Withings туда данные.
+Apple Health antwortet nicht.~Apple Health is not responding. Please try again shortly.~Apple Health не отвечает. Попробуйте чуть позже.
+Withings hat den Zugang abgelehnt.~Withings refused access. Please sign in again in your profile under “Withings watch”.~Withings отклонил доступ. Войдите заново в профиле, раздел «Часы Withings».
+In der Zwischenstation fehlen~CLIENT_ID and CLIENT_SECRET are still missing in the relay.~На промежуточном сервере ещё нет CLIENT_ID и CLIENT_SECRET.
+Withings macht gerade Pause.~Withings is pausing requests. Try again in a few minutes.~Withings временно не отвечает на запросы. Попробуйте через несколько минут.
+Withings antwortet nicht.~Withings is not responding. Please try again shortly.~Withings не отвечает. Попробуйте чуть позже.
+{0}Ein Teil fehlt noch,~{0}Some data is still missing, try again later.~{0}Часть данных ещё не пришла, попробуйте позже.
+Verbunden, aber Withings~Connected, but Withings has no values for this period. Open the Withings app once so the watch uploads them.~Подключено, но у Withings нет данных за это время. Откройте приложение Withings, чтобы часы их передали.
+Die Zwischenstation ist nicht~The relay cannot be reached. Check the address and your internet connection.~Промежуточный сервер недоступен. Проверьте адрес и интернет.
+{0}{1} einnehmen und~{0}{1}: take and tick off in Vollwert~{0}{1}: примите и отметьте в Vollwert
+Mitteilungen sind ausgeschaltet.~Notifications are off. Allow them in the iPhone settings under Vollwert.~Уведомления выключены. Разрешите их в настройках iPhone, раздел Vollwert.
+Noch leer~Still empty~Пока пусто
+knapp~low~мало
+Alles da~All covered~Всего хватает
+Trag etwas ein~Add something~Добавьте еду
+Vitamine und Mineralstoffe~Vitamins and minerals~Витамины и минералы
+Wiegen~Weigh in~Взвеситься
+Blutdruck {0}/{1}~Blood pressure {0}/{1}~Давление {0}/{1}
+Puls {0}~Heart rate {0}~Пульс {0}
+Bauch {0} cm~Waist {0} cm~Талия {0} cm
+Gewicht, Blutdruck, Puls~Weight, blood pressure, heart rate~Вес, давление, пульс
+Erst kurz zu dir~First, a little about you~Сначала немного о вас
+Bis dahin rechnet die App mit einem 40-jährigen Mann mit 78 kg. Mit~Until then the app uses a 40-year-old man weighing 78 kg. With your details, calories and daily needs will be right.~Пока приложение считает для мужчины 40 лет весом 78 кг. С вашими данными калории и суточная норма будут верными.
+Körperdaten ausfüllen~Enter body data~Указать свои данные
+{0} von höchstens {1} {2} ({3}).~{0} of at most {1} {2} ({3}). A single day is usually no problem, but in the long run it is too much.~{0} при максимуме {1} {2} ({3}). Один день обычно не страшен, но постоянно это слишком много.
+Über der sicheren Tagesmenge~Above the safe daily amount~Выше безопасной суточной нормы
+Noch nichts eingetragen~Nothing entered yet~Пока ничего не записано
+Als Gericht merken~Save as a dish~Сохранить как блюдо
+Auch für andere eintragen~Add for others too~Записать и другим
+{0}: Lebensmittel eintragen~{0}: add food~{0}: добавить продукт
+Mahlzeiten vom Vortag~Copy meals from the day before~Скопировать еду за вчера
+{0} ml weniger~{0} ml less~{0} ml меньше
+Vitamin D, Magnesium und Ähnliches~Add vitamin D, magnesium and the like and tick them off daily~Добавьте витамин D, магний и другое и отмечайте каждый день
+Vitaminpackung scannen~Scan vitamin package~Сканировать упаковку витаминов
+Körper~Body~Тело
+Mahlzeiten~Meals~Приёмы пищи
+Trinken~Drinks~Питьё
+von etwa {0} l~of about {0} l~из примерно {0} л
+Kaffee, Saft und andere~Coffee, juice and other drinks you entered are already included.~Кофе, сок и другие записанные напитки уже учтены.
+Präparate~Supplements~Добавки
+Präparat anlegen~Add supplement~Добавить препарат
+hoch~high~много
+über der Grenze~over the limit~выше предела
+passt~fine~норма
+zu viel~too much~слишком много
+von höchstens~of at most~из максимум
+von~of~из
+Noch keine Daten~No data yet~Пока нет данных
+Ein Nährstoff ist knapp~One nutrient is low~Не хватает одного нутриента
+{0} Nährstoffe sind knapp~{0} nutrients are low~Не хватает нутриентов: {0}
+Alles Wichtige ist gedeckt~Everything important is covered~Всего важного хватает
+vollständigen Tag~complete day~полный день
+vollständigen Tagen~complete days~полных дн.
+Schnitt aus {0} {1}. Tage~Average of {0} {1}. Days with less than half of your calories do not count.~Среднее за {0} {1}. Дни, где меньше половины ваших калорий, не учитываются.
+Sobald ein Tag vollständig~Once one day is completely entered, your average appears here.~Когда хотя бы один день записан полностью, здесь появится среднее.
+Der Bedarf muss nicht jeden~You do not have to meet your needs every day. The weekly average tells you more.~Норму не обязательно выполнять каждый день. Важнее среднее за неделю.
+Kaliumreiche Lebensmittel sind~Foods rich in potassium are left out because of your kidney disease. Discuss your diet with your doctor.~Продукты с большим содержанием калия исключены из-за болезни почек. Обсудите питание с врачом.
+Das füllt die Lücken~This fills the gaps~Чем восполнить
+Salz~Salt~Соль
+Gesättigte Fette~Saturated fat~Насыщенные жиры
+Alkohol~Alcohol~Алкоголь
+Am gesündesten ist gar keiner.~None at all is healthiest.~Полезнее всего совсем не пить.
+Schnitt der Woche~Weekly average~За неделю
+Lexikon~Encyclopedia~Справочник
+Richtwerte ändern~Change reference values~Изменить нормы
+Besser nicht zu viel~Better not too much~Лучше не слишком много
+Zucker, auch aus Obst~Sugar, including from fruit and milk~Сахар, включая фрукты и молоко
+Cholesterin~Cholesterol~Холестерин
+Selen fehlt, weil der Gehalt~Selenium is missing because its content in food varies a lot and the database gives no values. If another value is missing for a food, it counts as 0, so the result may be too low.~Селена здесь нет: его содержание в продуктах сильно колеблется, и в базе нет значений. Если у продукта нет другого значения, оно считается нулём, и результат может быть занижен.
+{0}{1} seit {2}~{0}{1} since {2}~{0}{1} с {2}
+Blutwerte im Blick~Your blood tests at a glance~Ваши анализы
+Ein Wert liegt außerhalb~One value is out of range~Один показатель вне нормы
+{0} Werte liegen außerhalb~{0} values are out of range~Вне нормы показателей: {0}
+Alle Werte unauffällig oder~All values normal or borderline~Все показатели в норме или на границе
+Labore haben eigene Bereiche.~Labs have their own ranges. The range on your report is the one that counts. The app does not make a diagnosis.~У каждой лаборатории свои нормы. Главная норма указана в вашем бланке. Приложение не ставит диагноз.
+Trag deinen Laborbefund ein.~Enter your lab report. The app rates each value, shows the trend and links it to what you eat.~Впишите результаты анализов. Приложение оценит каждый показатель, покажет динамику и свяжет её с вашим питанием.
+Befund scannen~Scan report~Сканировать анализ
+Von Hand eintragen~Enter by hand~Ввести вручную
+Befund eintragen~Enter report~Добавить анализ
+Du nimmst Biotin in hoher~You take high-dose biotin. It distorts some lab values such as TSH and troponin. Tell your doctor before the next blood test.~Вы принимаете биотин в высокой дозе. Он искажает некоторые анализы, например ТТГ и тропонин. Скажите об этом врачу до следующего забора крови.
+In der Schwangerschaft gelten~Different ranges apply to many values during pregnancy. Enter the ranges from your report.~При беременности для многих показателей другие нормы. Впишите нормы из своего бланка.
+Ohne Labornamen~No lab name~Без названия лаборатории
+{0} Werte~{0} values~показателей: {0}
+Befunde~Reports~Анализы
+Welche Werte zur Ernährung~Which values relate to nutrition~Какие анализы связаны с питанием
+Blutwerte einfach erklärt~Blood tests explained simply~Анализы простыми словами
+Gewicht~Weight~Вес
+Kalorien~Calories~Калории
+Ballaststoffe~Fibre~Клетчатка
+Blutdruck~Blood pressure~Давление
+Bauchumfang~Waist~Талия
+2 Wochen~2 weeks~2 недели
+30 Tage~30 days~30 дней
+3 Monate~3 months~3 месяца
+1 Jahr~1 year~1 год
+Deine Einträge liegen in deinem~Your entries are stored in your private area of this app in your Claude account. People you share the app with cannot see them.~Ваши записи лежат в вашей личной области приложения в аккаунте Claude. Другие люди их не видят, даже если вы поделились приложением.
+nicht verschickt. Nur~not sent anywhere. Only for the watch does Vollwert query your relay to Withings.~никуда не отправляются. Только для часов Vollwert обращается к вашему промежуточному серверу Withings.
+nirgendwohin geschickt.~not sent anywhere.~никуда не отправляются.
+Lösch die App nicht,~Do not delete the app without making a backup first.~Не удаляйте приложение, не сделав резервную копию.
+Leg die App auf den~Add the app to your home screen, otherwise Safari may delete the data after a week without a visit.~Добавьте приложение на экран «Домой», иначе Safari может удалить данные через неделю без посещений.
+Deine Einträge liegen nur~Your entries are stored only on this device and are {0} {1} A backup protects against loss and moves your data to another device.~Ваши записи хранятся только на этом устройстве и {0} {1} Резервная копия защищает от потери и переносит данные на другое устройство.
+Was~What~Что
+Zeitraum~Period~Период
+Diagramm {0}~Chart {0}~График: {0}
+Bericht für die Praxis~Report for your doctor~Отчёт для врача
+Fasst Blutwerte, Tabletten,~Summarises blood tests, tablets, supplements, body values and your average nutrients over the last 14 days.~Собирает анализы, таблетки, добавки, показатели тела и среднее по нутриентам за последние 14 дней.
+Bericht ansehen~View report~Открыть отчёт
+Daten sichern~Back up data~Сохранение данных
+Sicherung erstellen~Create backup~Создать резервную копию
+Sicherung einspielen~Restore backup~Загрузить резервную копию
+Dein Profil~Your profile~Ваш профиль
+Frau~Woman~Женщина
+Mann~Man~Мужчина
+{0}, {1} Jahre, {2} cm, {3} kg~{0}, {1} years, {2} cm, {3} kg~{0}, возраст {1}, {2} cm, {3} kg
+Deine Körperdaten fehlen~Your body data is still missing. Until then the app uses a 40-year-old man weighing 78 kg.~Ваших данных ещё нет. Пока приложение считает для мужчины 40 лет весом 78 кг.
+Körperdaten~Body data~Данные о теле
+BMI {0}~BMI {0}~ИМТ {0}
+Richtwerte~Reference values~Нормы
+Profile~Profiles~Профили
+Verbunden~Connected~Подключено
+Nicht verbunden~Not connected~Не подключено
+Withings-Uhr~Withings watch~Часы Withings
+Trag hier Krankheiten,~Enter illnesses, treatments, medicines and allergies here. They will also appear in the report for your doctor.~Запишите сюда болезни, лечение, лекарства и аллергии. Они попадут и в отчёт для врача.
+{0} Zutaten, {1} kcal~{0} ingredients, {1} kcal~ингредиентов: {0}, {1} kcal
+Löschen~Delete~Удалить
+eigenes Lebensmittel, {0} kcal~your own food, {0} kcal per 100 g~свой продукт, {0} kcal на 100 g
+Gerichte entstehen aus~Dishes are created from a meal you have entered.~Блюда создаются из записанного приёма пищи.
+Hi, ich bin Dennis~Hi, I’m Dennis~Привет, я Деннис
+Inhaber von Hermann'S~Owner of Hermann'S Repair in Bremen. By day I repair phones, tablets and more so your devices live longer instead of ending up in the bin.~Владелец мастерской Hermann'S Repair в Бремене. Днём я чиню телефоны, планшеты и другую технику, чтобы она служила дольше, а не попадала в мусор.
+Abends baue ich eigene~In the evenings I build my own apps and little games, all by myself, for the joy of tinkering. A coffee supports exactly that. Thanks for being here!~По вечерам я делаю свои приложения и небольшие игры, сам, просто потому что люблю мастерить. Чашка кофе помогает именно этому. Спасибо, что вы здесь!
+Kaffee spendieren~Buy me a coffee~Угостить кофе
+{0}App weiterleiten~{0}Share app~{0}Поделиться приложением
+Nach Update suchen~Check for updates~Проверить обновления
+Version {0}. Updates kommen~Version {0}. Updates arrive automatically.~Версия {0}. Обновления приходят сами.
+Produktdaten: Open Food Facts~Product data: Open Food Facts~Данные о продуктах: Open Food Facts
+Barcode-Erkennung ZXing~Barcode detection ZXing and text recognition Tesseract: Apache License 2.0~Распознавание штрихкодов ZXing и текста Tesseract: Apache License 2.0
+Ganze Lizenz lesen~Read the full licence~Полный текст лицензии
+Foto oder Symbol ändern~Change photo or icon~Изменить фото или значок
+Bearbeiten~Edit~Изменить
+Deine Tageswerte~Your daily values~Ваши суточные нормы
+Gesundheit~Health~Здоровье
+Eintragen~Add~Записать
+Text einfügen~Paste text~Вставить текст
+Gerichte und eigene Lebensmittel~Dishes and your own foods~Блюда и свои продукты
+Eigenes Lebensmittel anlegen~Add your own food~Добавить свой продукт
+Gut zu wissen~Good to know~Полезно знать
+Die Richtwerte gelten für gesunde~The reference values are for healthy adults. If you are ill, pregnant or take medicines, your doctor’s advice comes first. Never stop a medicine because of this app. Calorie needs are estimated with the Mifflin-St Jeor formula and can be off by about 10%.~Нормы рассчитаны на здоровых взрослых. При болезни, беременности и приёме лекарств главное слово за врачом. Никогда не отменяйте лекарства из-за приложения. Потребность в калориях оценена по формуле Миффлина — Сан-Жеора и может отличаться примерно на 10 %.
+Quellen~Sources~Источники
+Rechte~Rights~Права
+© 2026 Dennis Hermann.~© 2026 Dennis Hermann. All rights reserved.~© 2026 Dennis Hermann. Все права защищены.
+Du darfst Vollwert kostenlos~You may use Vollwert free of charge. You may copy, change or pass on the code, design, app icon and texts only with written permission. What you enter belongs to you.~Пользоваться Vollwert можно бесплатно. Код, дизайн, значок и тексты можно копировать, менять и передавать только с письменного разрешения. Всё, что вы записываете, принадлежит вам.
+Teile von anderen~Parts by others~Чужие компоненты
+Nährwerte: Max Rubner~Nutrition values: Max Rubner-Institut (2025), German Nutrient Database (BLS) 4.0~Пищевая ценность: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0
+bearbeitet~adapted~с изменениями
+Schriften Figtree~Fonts Figtree and Gabarito: SIL Open Font License 1.1~Шрифты Figtree и Gabarito: SIL Open Font License 1.1
+PDF-Anzeige PDF.js~PDF display PDF.js: Apache License 2.0~Показ PDF, PDF.js: Apache License 2.0
+Folsäure~Folic acid~Фолиевая кислота
+Gestern~Yesterday~Вчера
+Noch keine Werte~No values yet~Пока нет данных
+mmHg (oberer Wert~mmHg (upper value)~mmHg (верхнее)
+Schläge pro Minute~beats per minute~ударов в минуту
+Stunden~hours~часов
+In diesem Zeitraum hat die~The watch delivered no values in this period.~За этот период часы не передали данных.
+Trag Körperwerte unter~Enter body values under Today.~Записывайте показатели тела на вкладке «Сегодня».
+Sobald du Mahlzeiten~As soon as you enter meals, the trend appears here.~Когда вы запишете еду, здесь появится график.
+Unverändert~Unchanged~Без изменений
+Plus~Plus~Плюс
+Minus~Minus~Минус
+{0} {1} seit {2}, zuletzt~{0} {1} since {2}, latest {3}.~{0} {1} с {2}, последнее {3}.
+Ziel {0}~Target {0}~Цель {0}
+höchstens 6~at most 6~не более 6
+Schnitt {0} {1}{2}.~Average {0} {1}{2}.~Среднее {0} {1}{2}.
+Profil: {0}~Profile: {0}~Профиль: {0}
+Schließen~Close~Закрыть
+Krankheit~Illness~Болезнь
+Krankheiten~Illnesses~Болезни
+Behandlung~Treatment~Лечение
+Operationen und Behandlungen~Operations and treatments~Операции и лечение
+Medikament~Medicine~Лекарство
+Medikamente~Medicines~Лекарства
+Allergie~Allergy~Аллергия
+Allergien und Unvertr~Allergies and intolerances~Аллергии и непереносимость
+Ausschnitt des Fotos~Photo crop~Область фото
+Größe~Size~Размер
+Foto mit dem Finger~Move the photo with your finger.~Двигайте фото пальцем.
+Symbol {0}~Icon {0}~Значок {0}
+Farbe {0}~Colour {0}~Цвет {0}
+Dieses Bild lässt sich~This picture cannot be opened. Try another photo.~Не удалось открыть картинку. Попробуйте другое фото.
+Im Lexikon lesen~Read in the encyclopedia~Читать в справочнике
+Eintrag ändern~Edit entry~Изменить запись
+Gesundheit eintragen~Add health entry~Запись о здоровье
+Was ist es?~What is it?~Что это?
+Name~Name~Название
+Seit wann oder zuletzt~Since when or last time (optional)~С какого времени или когда последний раз (по желанию)
+Nur in deinem privaten Bereich~Stored only in your private area of this app.~Хранится только в вашей личной области приложения.
+Bleibt auf diesem Gerät.~Stays on this device.~Остаётся на этом устройстве.
+Notiz (freiwillig~Note (optional)~Заметка (по желанию)
+{0} Die Richtwerte der App~{0} This does not change the app’s reference values.~{0} Нормы в приложении от этого не меняются.
+Speichern~Save~Сохранить
+Eine Zeile je Eintrag. Teile~One line per entry. Separate the parts with a vertical bar~Одна строка на запись. Части разделяйте вертикальной чертой
+Krankheit | Name~Illness | name | since when | note~Болезнь | название | с какого времени | заметка
+Möglich sind Krankheit,~Possible: illness, treatment, medicine and allergy.~Можно: болезнь, лечение, лекарство, аллергия.
+Text~Text~Текст
+Übernehmen~Apply~Применить
+Noch kein Eintrag erkannt.~No entry recognised yet.~Записей пока не найдено.
+Kurz erklärt für Gesunde. Ersetzt~Short explanations for healthy people. No substitute for medical advice.~Коротко и для здоровых людей. Не заменяет совет врача.
+Dazu gibt es noch keinen~There is no entry on this yet.~Такой статьи пока нет.
+Was ist das?~What is it?~Что это?
+Was zeigt der Wert?~What does the value show?~Что показывает анализ?
+Wofür braucht man es?~What is it for?~Для чего это нужно?
+Zu wenig~Too little~Слишком мало
+Zu viel~Too much~Слишком много
+Lebensmittel und Tipps~Foods and tips~Продукты и советы
+Sichere Obergrenze~Safe upper limit~Безопасный предел
+Dein Richtwert am Tag~Your daily reference value~Ваша суточная норма
+Meine Versorgung und~My intake and foods~Моё потребление и продукты
+Mein Wert und Verlauf~My value and trend~Мой показатель и динамика
+‹ Lexikon~‹ Encyclopedia~‹ Справочник
+Mehr bei Wikipedia~More on Wikipedia~Подробнее в Википедии
+Kurz erklärt für Gesunde. Bei~Short explanations for healthy people. If you have symptoms, an illness or take medicines, ask your doctor.~Коротко и для здоровых людей. При жалобах, болезни или приёме лекарств спросите врача.
+Barcode scannen~Scan barcode~Сканировать штрихкод
+Beschreiben oder fotografieren~Describe or photograph~Описать или сфотографировать
+Mahlzeit beschreiben~Describe a meal~Описать еду
+Suchen, z. B. Apfel~Search, e.g. apple or Плов~Поиск, например яблоко или плов
+Lebensmittel suchen~Search for food~Поиск продуктов
+Typisches Rezept: {0}.~Typical recipe: {0}. Yours may differ.~Типичный рецепт: {0}. Ваш может отличаться.
+Menge in g oder ml~Amount in g or ml~Количество в g или ml
+Mahlzeit~Meal~Приём пищи
+Favorit entfernen~Remove favourite~Убрать из избранного
+Als Favorit~Add to favourites~В избранное
+{0}{1}{2} kcal je 100 g~{0}{1}{2} kcal per 100 g~{0}{1}{2} kcal на 100 g
+{0} % vom Tag~{0}% of the day~{0} % от дня
+Energie~Energy~Энергия
+Eiweiß, Fett, Kohlenhydrate~Protein, fat, carbs~Белки, жиры, углеводы
+Höchstens 6 g am Tag.~At most 6 g a day. A lot of salt can raise blood pressure. Most of it is in bread, sausage, cheese and ready meals.~Не более 6 g в день. Много соли может повышать давление. Больше всего её в хлебе, колбасе, сыре и готовой еде.
+Höchstens 10 % der Kalorien.~At most 10% of calories. They raise LDL cholesterol. Butter, cheese, sausage and coconut fat contain a lot, rapeseed and olive oil little.~Не более 10 % калорий. Они повышают холестерин ЛПНП. Много их в масле, сыре, колбасе и кокосовом жире, мало в рапсовом и оливковом масле.
+Wofür~What for~Для чего
+höchstens~at most~не более
+Bei {0} eingetragenen Lebens~This value is missing in the database for {0} of the foods you entered.~В базе нет этого значения для записанных продуктов: {0}.
+Du nimmst einen Gerinnungshemmer. Iss~You take a blood thinner. Keep your vitamin K intake steady and change your diet only after talking to your doctor.~Вы принимаете препарат против свёртывания крови. Ешьте витамин K равномерно и меняйте питание только после разговора с врачом.
+Bei einer Nierenkrankheit kann~With kidney disease too much of this can be dangerous. The amount your doctor gives you applies.~При болезни почек избыток может быть опасен. Действует количество, которое назвал врач.
+Woher es kam~Where it came from~Откуда
+Gute Quellen je Portion~Good sources per serving~Хорошие источники на порцию
+Stillende~breastfeeding women~кормящих женщин
+Schwangere~pregnant women~беременных
+Frauen~women~женщин
+Männer~men~мужчин
+Empfehlung nach Land~Recommendation by country~Рекомендации по странам
+Für {0} wie dich.~For {0} like you. Countries use their own assumptions, so the values differ.~Для {0} с вашими данными. Страны исходят из разных предположений, поэтому значения отличаются.
+Land ändern~Change country~Сменить страну
+Passende Blutwerte~Related blood tests~Связанные анализы
+{0} von {1}{2} {3}~{0} of {1}{2} {3}~{0} из {1}{2} {3}
+Zucker~Sugar~Сахар
+Wasser aus Essen und~Water from food and drinks~Вода из еды и напитков
+laut deinem Befund~from your report~из вашего бланка
+Bereich {0}{1}{2}, gemessen~Range {0}{1}{2}, measured {3}~Норма {0}{1}{2}, дата {3}
+Üblicher Bereich: {0}~Usual range: {0} {1}. No value entered yet.~Обычная норма: {0} {1}. Пока нет значения.
+Schnitt aus {0} {1} der~Average of {0} {1} from the last two weeks.~Среднее за {0} {1} из последних двух недель.
+Dafür braucht die App~The app needs at least one completely entered day for this.~Для этого нужен хотя бы один полностью записанный день.
+Was du dazu isst~What you eat for it~Что вы для этого едите
+Einordnung nach üblichen~Rated by usual lab ranges, not a diagnosis. Discuss unusual values with your doctor.~Оценка по обычным лабораторным нормам, это не диагноз. Необычные показатели обсудите с врачом.
+Befund ändern~Edit report~Изменить анализ
+Automatisch gelesen.~Read automatically. Please compare every number, every decimal point and every unit with your report.~Прочитано автоматически. Сверьте каждое число, каждую запятую и каждую единицу со своим бланком.
+Prüfe auch das Datum:~Check the date too: it is on the report but may not be the day the blood was taken.~Проверьте и дату: она указана в бланке, но может быть не днём забора крови.
+Das Datum wurde nicht~The date was not recognised, please enter it.~Дата не распознана, впишите её.
+Abgenommen am~Taken on~Дата забора
+Labor (freiwillig~Lab (optional)~Лаборатория (по желанию)
+eintragen~enter~вписать
+Einheit {0}~Unit {0}~Единица: {0}
+Bereich{0}~Range{0}~Норма{0}
+Bereich laut Befund, von~Range from the report, from and to, same unit~Норма из бланка, от и до, та же единица
+{0} untere Grenze~{0} lower limit~{0} нижняя граница
+{0} obere Grenze~{0} upper limit~{0} верхняя граница
+Nur ausfüllen, was~Fill in only what is on the report. Watch the unit. With “Range” you copy your lab’s normal range.~Заполняйте только то, что есть в бланке. Следите за единицей. Кнопкой «Норма» можно вписать норму вашей лаборатории.

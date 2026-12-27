@@ -1,0 +1,9 @@
+Sprache{0}~Language{0}~Язык{0}
+=Russland~Russia~Россия
+=1 Ei~1 egg~1 яйцо
+weit~far~сильно
+Bundeslebensmittelschlüssel~Food composition data~Химический состав пищевых продуктов
+z. B. seit 2016~e.g. since 2016~например с 2016
+z. B. 1985~e.g. 1985~например 1985
+z. B. 40 mg~e.g. 40 mg~например 40 mg
+z. B. vor dem Essen~e.g. before meals~например перед едой

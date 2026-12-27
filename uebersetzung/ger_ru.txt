@@ -1,0 +1,40 @@
+Zgrjog10~Греческий йогурт, 10 %
+Zgrjog2~Греческий йогурт, 2 %
+Zgrjog0~Греческий йогурт, 0 %
+Zelinashonig~Греческий йогурт Elinas с мёдом
+Zelinasnatur~Греческий йогурт Elinas натуральный
+Zchopsueyh~Чоп-суи с курицей
+Zschawarma~Шаурма с курицей
+ZSkinderschoko~Kinder Шоколад
+ZSkinderei~Kinder Сюрприз
+ZShanuta~Вафля с фундуком, как Hanuta
+ZSmilchschnitte~Пирожное с молочным кремом, как Milchschnitte
+ZStoffifee~Карамель с фундуком, как Toffifee
+ZSmmerdnuss~M&M’s с арахисом
+ZSmilka~Milka молочный шоколад
+ZSrittermarzipan~Ritter Sport с марципаном
+ZSgoldbaeren~Haribo мармеладные мишки
+ZSchupa~Чупа-чупс
+ZSchipsungarisch~Чипсы Chipsfrisch с паприкой
+ZSchipsgesalzen~Чипсы Chipsfrisch с солью
+ZSbutterkeks~Печенье Leibniz сливочное
+ZSleibnizchoco~Печенье Leibniz с молочным шоколадом
+ZSRmischka~Мишка косолапый
+ZSRptitschje~Птичье молоко, конфета
+ZSRplazma~Печенье Plazma
+ZSRsmoki~Smoki, арахисовые палочки
+ZSTcubuk~Çubuk Kraker, солёная соломка
+ZSTcanga~Eti Canga, батончик с арахисом
+ZSTcin~Eti Cin, печенье с апельсиновым желе
+ZSTcekirdek~Семечки жареные
+ZSTlokumnuss~Лукум с фундуком
+ZSTlokum~Лукум
+ZSIpocky~Pocky с шоколадом
+ZSImochi~Моти с кунжутом
+ZSTpismaniye~Пишмание, сахарные нити
+ZSTcezerye~Джезерье, сладость из моркови
+ZSTleblebi~Леблеби, жареный нут
+ZSTdubai~Дубайский шоколад с фисташкой
+ZSIturron~Туррон, миндальная нуга
+ZSIbombay~Бомбейская смесь, острая
+ZSRsuchariki~Сухарики

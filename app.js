@@ -12,6 +12,7 @@ const dkurz = s => datum(s).toLocaleDateString('de-DE', {day: 'numeric', month: 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ßłıœæøқғңұүһөәі]/g, c => ({ß: 'ss', ł: 'l', ı: 'i', œ: 'oe', æ: 'a', ø: 'o', қ: 'к', ғ: 'г', ң: 'н', ұ: 'у', ү: 'у', һ: 'х', ө: 'о', ә: 'а', і: 'и'})[c]);
 const klon = o => JSON.parse(JSON.stringify(o));
+const SPR = 'de', SPRACHEN = [['de', 'Deutsch'], ['en', 'English'], ['ru', 'Русский']]; // Übersetzte Fassungen (app.en.js, app.ru.js …) werden aus dieser Datei gebaut, siehe uebersetzung/
 const WEB = !window.claude?.use, VERSION = new URL(document.currentScript.src).searchParams.get('v') ?? ''; // WEB: eigene Adresse statt Claude; Version steht in index.html
 const MAHL = [['f', 'Frühstück'], ['m', 'Mittagessen'], ['a', 'Abendessen'], ['s', 'Snacks und Getränke']];
 
@@ -95,12 +96,14 @@ async function ladeLebensmittel() {
   LM = zeilen.slice(1).map(s => { const a = teile(s), o = {c: a[0], n: a[1], r: a, s: norm(a[1] + ' ' + (BEK[a[0]]?.n ?? ''))}; NACH[o.c] = o; return o; });
   // Gerichte: aus Rezepten berechnet. Fehlt die Datei, läuft die App ohne sie weiter.
   try { const g = await fetch('gerichte.csv'); if (g.ok) (await g.text()).trim().split('\n').slice(1).forEach(s => { const a = teile(s), o = {c: a[0], n: a[1], r: ['', '', ...a.slice(8)], s: norm([a[1], a[2], a[3]].join(' ')), t: norm(a[1] + ', ' + a[2]), o: a[2], k: a[4], p: [+a[5], a[6]], z: a[7]}; LM.push(o); NACH[o.c] = o; }); } catch {}
+  // Andere Sprache: Namen austauschen, der deutsche Name bleibt für Suche und Portionen erhalten
+  if (SPR !== 'de') try { const g = await fetch(`namen-${SPR}.csv`); if (g.ok) (await g.text()).trim().split('\n').forEach(s => { const [c, n, p, zu, k, org] = s.split(';'), o = NACH[c]; if (!o) return; o.d = o.n; o.n = n; o.s = norm(n) + ' ' + o.s; if (o.t) o.t = norm(n) + ', ' + o.t; if (p) { o.p[1] = p; o.z = zu; o.k = k; o.o = org; } }); } catch {}
 }
 const werte = c => { const l = NACH[c]; if (!l) return null; if (!l.w) { l.w = {}; FELD.forEach((k, i) => { const v = l.r[i + 2]; l.w[k] = v === '' || v == null ? null : +v; }); l.r = null; } return l.w; };
 const anzeigename = c => BEK[c]?.n ?? NACH[c]?.n ?? 'Unbekannt';
 function portion(c) {
   const b = BEK[c]; if (b) return [b.g, b.p]; if (NACH[c]?.p) return NACH[c].p;
-  const n = NACH[c]?.n ?? '', g = c[0];
+  const n = NACH[c]?.d ?? NACH[c]?.n ?? '', g = c[0];
   if (/^P5/.test(c)) return [20, '1 Glas']; if (/^P2/.test(c)) return [200, '1 Glas']; if (g === 'P') return [330, '1 Flasche'];
   if (g === 'N' || /drink|saft$/i.test(n) || /^M1[15]/.test(c)) return [200, '1 Glas'];
   if (/^B5/.test(c)) return [60, '1 Stück']; if (g === 'B') return [50, '1 Scheibe'];
@@ -339,6 +342,7 @@ const ANS = {
     const b = basis(), p = P(), zi = ziele();
     return `<div class="wrap raster"><section class="ich farbig"><button data-a="person" data-v="${person().id || 'ich'}" aria-label="Foto oder Symbol ändern">${avatar(person(), 'width:92px;height:92px;font-size:42px')}<span>Bearbeiten</span></button><h2>${personen().length > 1 || person().name !== 'Ich' ? esc(person().name) : 'Dein Profil'}</h2><p>${b.profil ? `${p.sex === 'w' ? 'Frau' : 'Mann'}, ${p.alter} Jahre, ${z(p.gr, 0)} cm, ${z(p.kg, 1)} kg` : 'Deine Körperdaten fehlen noch. Bis dahin rechnet die App mit einem 40-jährigen Mann mit 78 kg.'}</p>${zi.notiz ? `<p class="hinweis">${zi.notiz}</p>` : ''}${b.profil ? '' : '<div class="knopfe"><button class="pri" data-a="profil">Körperdaten ausfüllen</button></div>'}</section>
     <section><h2>Deine Tageswerte</h2>${mass([['Kalorien', z(zi.kcal, 0), 'kcal'], ['Eiweiß', z(zi.ew, 0), 'g'], ['Fett', z(zi.fett, 0), 'g'], ['Kohlenhydrate', z(zi.kh, 0), 'g']])}<div style="margin-top:8px">${mehr('profil', 'Körperdaten', `BMI ${z(zi.bmi, 1)}`)}${mehr('land', 'Richtwerte', LAND[p.land].n)}${mehr('personen', 'Profile', personen().length > 1 ? personen().length + ' Profile' : '')}${NATIV ? mehr('uhr', 'Apple Health', b.uhr?.an ? 'Verbunden' : 'Nicht verbunden') : WEB && wiZeigen() ? mehr('withings', 'Withings-Uhr', withings() ? 'Verbunden' : 'Nicht verbunden') : ''}${mehr('lexikon', 'Lexikon')}</div></section>
+    <section><h2>Sprache${SPR === 'de' ? ' (Language, Язык)' : ''}</h2><div class="wahl">${SPRACHEN.map(([k, n]) => `<button lang="${k}" data-a="sprache" data-v="${k}" aria-pressed="${k === SPR}">${n}</button>`).join('')}</div></section>
     <section><h2>Gesundheit</h2>${b.gesund.length ? gesundListe(b.gesund, true) : '<p>Trag hier Krankheiten, Behandlungen, Medikamente und Allergien ein. Sie stehen dann auch im Bericht für die Praxis.</p>'}<div class="knopfe"><button class="sek" data-a="gesund">Eintragen</button><button class="sek" data-a="gesundtext">Text einfügen</button></div></section>
     <section><h2>Gerichte und eigene Lebensmittel</h2>${b.gerichte.map(g => `<div class="zeile"><span>${esc(g.name)}<small>${g.e.length} Zutaten, ${z(g.e.reduce((s, e) => s + kcalE(e), 0), 0)} kcal</small></span><button data-a="weggericht" data-v="${g.id}" class="leise">Löschen</button></div>`).join('')}${b.eigene.map(g => `<button class="zeile" data-a="eigen" data-v="${g.id}"><span>${esc(g.n)}<small>eigenes Lebensmittel, ${z(g.v.kcal, 0)} kcal je 100 g</small></span></button>`).join('')}${b.gerichte.length + b.eigene.length ? '' : '<p class="leise">Gerichte entstehen aus einer eingetragenen Mahlzeit.</p>'}<div class="knopfe"><button class="sek" data-a="eigen">Eigenes Lebensmittel anlegen</button></div></section>
     <section class="breit"><h2>Gut zu wissen</h2><p>Die Richtwerte gelten für gesunde Erwachsene. Bei Krankheit, in der Schwangerschaft und bei Medikamenten geht der Rat deiner Praxis vor. Setz Medikamente nie wegen der App ab. Der Kalorienbedarf ist nach der Formel von Mifflin und St. Jeor geschätzt und kann um etwa 10 % abweichen.</p></section>
@@ -740,6 +744,7 @@ const A = {
     catch (e) { if (e?.name === 'AbortError') return; if (v !== 'app') return A.btkopie(); try { await navigator.clipboard.writeText(d.url); toast('Link kopiert. Jetzt kannst du ihn einfügen.'); } catch { toast(d.url); } }
   },
   async btkopie() { const t = $('#btext'); try { await navigator.clipboard.writeText(t.value); toast('Kopiert'); } catch { t.focus(); t.select(); toast('Text ist markiert. Bitte von Hand kopieren.'); } },
+  sprache(v) { if (v !== SPR && leg(LS + 'sprache', v)) location.reload(); },
   btdatei: () => speichereDatei(`Vollwert-Bericht-${personen().length > 1 ? person().name.replace(/[^\p{L}\d]+/gu, '-') + '-' : ''}${heute()}.txt`, $('#btext').value), sichdatei: () => speichereDatei(`Vollwert-Sicherung-${heute()}.json`, $('#btext').value),
   ladenok() { let j; try { j = JSON.parse(wert('stext')); } catch {} const d = j?.vollwert && j.daten; if (!d || typeof d !== 'object') return toast('Das ist keine Vollwert-Sicherung.'); const roh = j.vollwert >= 2, ziel = roh ? '' : vor; let n = 0, l = klon(personen());
     if (roh && Array.isArray(d.personen?.liste)) for (const p of d.personen.liste.slice(0, 12)) if (p && /^[a-z0-9]*$/.test(p.id) && typeof p.name === 'string' && p.name.trim()) { const da = l.find(q => q.id === p.id); const b = bildOk(p.bild) ? {bild: p.bild} : SYMBOLE.includes(p.icon) ? {icon: p.icon} : {}; if (!da) l.push({id: p.id, name: p.name.slice(0, 24), farbe: Math.abs(Math.trunc(Number(p.farbe))) || 0, ...b}); else { if (!p.id && da.name === 'Ich') da.name = p.name.slice(0, 24); if (!da.bild && !da.icon) Object.assign(da, b); } }
