@@ -59,3 +59,4 @@ Withings hat den Zugang beendet.~Withings has ended the access. Your values are 
 Uhr neu anmelden~Sign in to watch again~Войти для часов заново
 =Neu anmelden~Sign in again~Войти заново
 Die Uhr verliert die Anmeldung~The watch no longer loses its Withings sign-in so easily. If it does, the card says so and has a button to sign in again.~Часы больше не теряют вход в Withings так легко. Если это случится, карточка сообщит об этом и покажет кнопку для повторного входа.
+Der Knopf „Eintragen“ ist wieder~The “Add” button is wide enough for its label again.~Кнопка «Записать» снова достаточно широка для надписи.
