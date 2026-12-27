@@ -1,15 +1,3 @@
-SORA
-Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
-JETBRAINS-MONO
-Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
-UNBOUNDED
-Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
-ONEST
-Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
-INSTRUMENT-SANS
-Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
-(alle unter der SIL Open Font License 1.1, Wortlaut unten)
-
 FIGTREE
 Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
