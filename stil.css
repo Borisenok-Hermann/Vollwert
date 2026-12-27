@@ -42,6 +42,11 @@ button,.btn{transition:transform .28s cubic-bezier(.3,1.6,.5,1),opacity .2s}butt
 .hinweis{border-radius:22px;background:var(--soft)}.hinweis.rot,.raster>.hinweis.rot{background:light-dark(#ffe9e7,#4a171b)}
 .balken{height:7px}
 
+/* Gesundheit in Kurzform */
+.gruppe{border-top:1px solid var(--line)}h2+.gruppe{border-top:0;margin-top:4px}.gruppe button,.kurz .zeile>button:first-child{display:flex;align-items:center;width:100%;padding:0;border-radius:8px;text-align:left}.gruppe button{min-height:48px;gap:8px;font-weight:600}.gruppe span{flex:1;color:var(--mut);font-weight:500;font-size:15px}
+.pfeil{flex:none;width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s}[aria-expanded=true]>.pfeil{rotate:180deg}
+.zeit.kurz{margin:0 0 8px}.zeit.kurz .zeile{display:block;padding:0;min-height:0}.kurz .zeile>button:first-child{min-height:44px;padding-block:5px;line-height:1.3}.kurz button>span{flex:1;padding:0 8px 0 22px}.zeit.kurz .zeile::before{top:18px}.zeit.kurz .zeile:not(:last-child)::after{top:31px;bottom:-14px}.kurz .mehrtext{padding:0 8px 8px 66px;color:var(--mut);font-size:15px;line-height:1.4}.kurz .textknopf{min-height:44px;margin-bottom:-6px}
+
 /* Knöpfe und Felder */
 .knopfe{gap:8px}.knopfe>.pri,.knopfe>.sek,.knopfe>.btn{flex:1 1 auto;justify-content:center;text-align:center;line-height:1.2}.knopfe.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.knopfe.drei button{padding-inline:4px}
 button,.btn,.pri,.sek{border-radius:99px}.pri,.sek,.btn{min-height:46px;padding-inline:18px;font-weight:600}

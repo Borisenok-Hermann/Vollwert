@@ -366,7 +366,15 @@ const zeitVon = s => { let t = ' ' + String(s ?? '').toLowerCase() + ' '; const 
   t.replace(new RegExp('[^\\d]' + J + '(?!\\d)', 'g'), (g, j) => ok(+j, 0, 0));
   return l.length ? Math.min(...l) : Infinity; };
 const nachZeit = l => l.map((x, i) => [zeitVon(x.s), i, x]).sort((a, b) => (a[0] === b[0] ? a[1] - b[1] : a[0] < b[0] ? -1 : 1)).map(x => x[2]);
-const gesundListe = (l, klick) => GART.map(([a, , n]) => { const e = nachZeit(l.filter(x => x.a === a)); let vj = 0; return e.length ? `<h3 class="unter">${n}</h3><div class="zeit">${e.map(x => { const v = zeitVon(x.s), j = v === Infinity ? '' : Math.floor(v / 1e4), i = `<b class="jahr">${j === vj ? '' : j}</b><span>${esc(x.n)}${x.s || x.t ? `<small>${esc([x.s === String(j) ? '' : x.s, x.t].filter(Boolean).join('. '))}</small>` : ''}</span>`; vj = j; return klick ? `<button class="zeile" data-a="gesund" data-v="${x.id}">${i}</button>` : `<div class="zeile">${i}</div>`; }).join('')}</div>` : ''; }).join('');
+// Kurzform: Gruppen und Einträge klappen auf Tippen auf, GAUF merkt sich, was offen ist
+const GAUF = new Set(['k']), pfeil = '<svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
+const gesundListe = (l, klick) => GART.map(([a, , n]) => {
+  const e = nachZeit(l.filter(x => x.a === a)); let vj = 0; if (!e.length) return ''; const zu = klick && !GAUF.has(a);
+  return `${klick ? `<h3 class="gruppe"><button data-a="gesundauf" data-v="${a}" aria-expanded="${!zu}">${n}<span>${e.length}</span>${pfeil}</button></h3>` : `<h3 class="unter">${n}</h3>`}${zu ? '' : `<div class="zeit ${klick ? 'kurz' : ''}">${e.map(x => {
+    const v = zeitVon(x.s), j = v === Infinity ? '' : Math.floor(v / 1e4), jahr = `<b class="jahr">${j === vj ? '' : j}</b>`, notiz = esc([x.s === String(j) ? '' : x.s, x.t].filter(Boolean).join('. ')), auf = klick && GAUF.has(x.id); vj = j;
+    return klick ? `<div class="zeile"><button data-a="gesundauf" data-v="${x.id}" aria-expanded="${auf}">${jahr}<span>${esc(x.n)}</span>${pfeil}</button>${auf ? `<div class="mehrtext">${notiz ? `<p>${notiz}</p>` : ''}<button class="textknopf" data-a="gesund" data-v="${x.id}">Ändern</button></div>` : ''}</div>` : `<div class="zeile">${jahr}<span>${esc(x.n)}${notiz ? `<small>${notiz}</small>` : ''}</span></div>`;
+  }).join('')}</div>`}`;
+}).join('');
 let AV = {};
 const TEILBILD = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M8 10.500H6.500a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H16"/></svg>`;
 const kannTeilen = !!navigator.share || !!NATIV;
@@ -606,6 +614,7 @@ const setzBasis = fn => { const b = klon(basis()); fn(b); return setze('basis', 
 const eintragen = (liste, text) => { const vor = klon(tagVon(sicht.tag)), d = sicht.tag; if (!setzTag(t => t.e.push(...liste))) return; const c = liste.map(e => e.c).filter(Boolean); if (c.length) setzBasis(b => { b.zuletzt = [...new Set([...c, ...b.zuletzt])].slice(0, 30); }); zu(); toast(text, 'Rückgängig', () => setze('tag-' + d, vor)); };
 const A = {
   tab(v) { sicht.tab = v; male(); $('#rolle').scrollTo(0, 0); }, tag(v) { const n = plus(sicht.tag, +v); if (n <= heute()) { sicht.tag = n; male(); } }, tagzu(v) { if (v <= heute()) { sicht.tag = v; male(); } }, zeit(v) { sicht.zeit = v; male(); }, zu,
+  gesundauf(k) { GAUF.has(k) ? GAUF.delete(k) : GAUF.add(k); male(); $(`[data-a=gesundauf][data-v="${CSS.escape(k)}"]`)?.focus({preventScroll: true}); },
   gesund: id => oeffne('gesund', {id}), gesundtext: () => oeffne('gesundtext'),
   gesundok(id) { const e = {a: wert('g-a'), n: wert('g-n'), s: wert('g-s'), t: wert('g-t')}; if (!e.n) return toast('Bitte einen Namen eintragen.'); if (setzBasis(b => { b.gesund ??= []; const i = b.gesund.findIndex(x => x.id === id); if (i < 0) b.gesund.push({id: uid(), ...e}); else b.gesund[i] = {id, ...e}; })) { zu(); toast('Gespeichert'); } },
   gesundweg(id) { const vor = klon(basis()); if (setzBasis(b => { b.gesund = b.gesund.filter(x => x.id !== id); })) { zu(); toast('Eintrag gelöscht', 'Rückgängig', () => setze('basis', vor)); } },
