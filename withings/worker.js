@@ -36,12 +36,12 @@ async function alle(pfad, daten, token, feld) {
   return {l, zone};
 }
 async function holen(token, von, bis) {
-  const T = {}, tag = d => T[d] ??= {}, fehler = [], O2 = []; let zone, alt = 0; const bereich = {startdateymd: von, enddateymd: bis};
+  const T = {}, tag = d => T[d] ??= {}, fehler = [], O2 = [], NACHT = {}; let zone, alt = 0; const bereich = {startdateymd: von, enddateymd: bis};
   const teile = {
     async aktiv() { const {l} = await alle('/v2/measure', {action: 'getactivity', ...bereich, data_fields: 'steps,hr_average,hr_min,hr_max'}, token, 'activities'); for (const a of l) { zone ??= a.timezone; if (a.hr_min > 0) tag(a.date).pmin = a.hr_min; if (a.hr_max > 0) tag(a.date).pmax = a.hr_max; if (a.steps > 0) tag(a.date).schritte = Math.max(tag(a.date).schritte ?? 0, a.steps); if (a.hr_average > 0) tag(a.date).puls = a.hr_average; } },
     async schlaf() {
-      const {l} = await alle('/v2/sleep', {action: 'getsummary', ...bereich, data_fields: 'total_sleep_time,lightsleepduration,deepsleepduration,remsleepduration,hr_average,hr_min'}, token, 'series'), lang = {};
-      for (const s of l) { const d = s.data ?? {}, dauer = d.total_sleep_time || (d.lightsleepduration || 0) + (d.deepsleepduration || 0) + (d.remsleepduration || 0); if (!(dauer > 0)) continue; const t = tag(s.date); t.schlaf = (t.schlaf ?? 0) + dauer / 3600; if (d.deepsleepduration > 0) t.tief = (t.tief ?? 0) + d.deepsleepduration / 3600; if (dauer > (lang[s.date] ?? 0)) { lang[s.date] = dauer; if (d.hr_average > 0) t.nacht = d.hr_average; } }
+      const {l} = await alle('/v2/sleep', {action: 'getsummary', ...bereich, data_fields: 'total_sleep_time,lightsleepduration,deepsleepduration,remsleepduration,hr_average,hr_min,sleep_score'}, token, 'series'), lang = {};
+      for (const s of l) { const d = s.data ?? {}, dauer = d.total_sleep_time || (d.lightsleepduration || 0) + (d.deepsleepduration || 0) + (d.remsleepduration || 0); if (!(dauer > 0)) continue; const t = tag(s.date); t.schlaf = (t.schlaf ?? 0) + dauer / 3600; if (d.deepsleepduration > 0) t.tief = (t.tief ?? 0) + d.deepsleepduration / 3600; if (dauer > (lang[s.date] ?? 0)) { lang[s.date] = dauer; if (d.hr_average > 0) t.nacht = d.hr_average; if (d.sleep_score > 0) t.punkte = d.sleep_score; if (s.startdate > 0 && s.enddate > s.startdate) NACHT[s.date] = [s.startdate, s.enddate]; } }
     },
     async messung() {
       const s = Date.parse(von + 'T00:00:00Z') / 1000 - 86400, e = Math.min(Date.parse(bis + 'T00:00:00Z') / 1000 + 2 * 86400, Math.floor(Date.now() / 1000));
@@ -62,16 +62,21 @@ async function holen(token, von, bis) {
   // Sauerstoff, den die Uhr von selbst misst, und EKG-Liste: gibt Withings nicht in jedem Zugang heraus, deshalb einzeln und ohne Abbruch
   if (Date.parse(bis + 'T00:00:00Z') > Date.now() - 2 * 864e5) try {
     const jetzt = Math.floor(Date.now() / 1000), f = tagIn(zone);
-    for (const b of await Promise.all([0, 1, 2].map(i => ruf('/v2/measure', {action: 'getintradayactivity', startdate: jetzt - (i + 1) * 86400, enddate: jetzt - i * 86400, data_fields: 'spo2_auto'}, token)))) for (const [z, m] of Object.entries(b.series ?? {})) if (m.spo2_auto > 0) O2.push({z: +z, d: f(z), w: m.spo2_auto});
+    for (const b of await Promise.all([0, 1, 2].map(i => ruf('/v2/measure', {action: 'getintradayactivity', startdate: jetzt - (i + 1) * 86400, enddate: jetzt - i * 86400, data_fields: 'spo2_auto'}, token)))) for (const [z, m] of Object.entries(b.series ?? {})) if (m.spo2_auto > 0) O2.push({z: +z, d: f(z), w: m.spo2_auto, auto: true});
   } catch (e) { console.log('spo2', e.status ?? e.message, e.text ?? ''); }
   // Wie in der Withings-App zählt die jüngste Messung des Tages. Uhrzeit, kleinster und größter Wert gehen mit.
   for (const m of O2.sort((a, b) => a.z - b.z)) { if (!(m.w > 0) || m.d < von || m.d > bis) continue; const t = tag(m.d); t.spo2 = m.w; t.spo2t = Math.floor(m.z / 60); t.spo2a = Math.min(t.spo2a ?? 200, m.w); t.spo2b = Math.max(t.spo2b ?? 0, m.w); }
+  // Sauerstoff im Schlaf: wie in der Withings-App der Durchschnitt aller Messungen der Nacht. Fehlen die Einzelwerte, zählt ein Wert zum Aufwachen.
+  for (const d in NACHT) {
+    const [a, b] = NACHT[d], fertig = O2.filter(m => !m.auto && Math.abs(m.z - b) <= 300).pop(), l = a >= Date.now() / 1000 - 3 * 86400 ? O2.filter(m => m.auto && m.w > 0 && m.z >= a && m.z <= b) : [];
+    const w = l.length ? l.reduce((x, m) => x + m.w, 0) / l.length : fertig?.w; if (w > 0) Object.assign(tag(d), {o2n: Math.round(w), o2nt: Math.floor(b / 60)});
+  }
   let ekg = {ok: true};
   try {
     const f = tagIn(zone), {l} = await alle('/v2/heart', {action: 'list', startdate: Date.parse(von + 'T00:00:00Z') / 1000 - 86400, enddate: Math.floor(Date.now() / 1000)}, token, 'series');
     for (const g of l) { const d = f(g.timestamp); if (!g.ecg?.signalid || d < von || d > bis) continue; (tag(d).ekg ??= []).push({id: g.ecg.signalid, z: Math.floor(g.timestamp / 60), hf: g.heart_rate > 0 ? g.heart_rate : null, a: [0, 1, 2].includes(g.ecg.afib) ? g.ecg.afib : null}); }
   } catch (e) { ekg = {ok: false, nr: Number(e.status) || 0}; console.log('ekg', e.status ?? e.message, e.text ?? ''); }
-  return {tage: T, fehler, ekg, v: 5};
+  return {tage: T, fehler, ekg, v: 6};
 }
 const tagIn = zone => { const f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}); return z => f.format(new Date(z * 1000)); };
 const PFADE = ['/zugang', '/daten', '/ekg'], TAG = /^\d{4}-\d\d-\d\d$/;
@@ -107,7 +112,7 @@ export default {
       // So hat die App den neuen Schlüssel sicher gespeichert, bevor der alte erlischt. Mit token statt zugriff geht es wie früher in einem Schritt.
       let zugriff = d.zugriff, neu = {};
       if (!direkt) try { const b = await zugang(env, {grant_type: 'refresh_token', refresh_token: d.token}); zugriff = b.access_token; neu = {token: b.refresh_token, zugriff, gilt: Number(b.expires_in) || 10800}; } catch (e) { console.log('zugang', e.status, e.text); return json({fehler: e.art === 'withings' ? 'zugang' : 'pause', nr: e.status}, 502); }
-      if (u.pathname === '/zugang') return json({...neu, v: 5});
+      if (u.pathname === '/zugang') return json({...neu, v: 6});
       try {
         if (u.pathname === '/daten') return json({...neu, ...(await holen(zugriff, d.von, d.bis))});
         const k = await ruf('/v2/heart', {action: 'get', signalid: d.id}, zugriff); return json({...neu, signal: k.signal, hz: k.sampling_frequency});

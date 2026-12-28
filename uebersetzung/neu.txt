@@ -64,7 +64,6 @@ Der Knopf „Eintragen“ ist wieder~The “Add” button is wide enough for its
 Sauerstoff zeigt die letzte Messung mit~Oxygen shows the latest reading with its time instead of the average; sleep is shown in hours and minutes.~Кислород показывает последнее измерение со временем, а не среднее; сон показан в часах и минутах.
 Gemessen um {0}~Measured at {0}{1}~Измерено в {0}{1}
 An dem Tag {0} bis~That day {0} to {1} %~В этот день от {0} до {1} %
-Das ist der Durchschnitt des Tages.~This is the average of the day. To show the latest reading with its time, your relay needs the new code.~Это среднее значение за день. Чтобы показать последнее измерение со временем, вашему серверу нужен новый код.
 Philadelphia in neun Sorten.~Philadelphia cream cheese in nine varieties.~Сыр Philadelphia в девяти вариантах.
 PIN-Schutz: Vitamika fragt beim~PIN lock: Vitamika asks for a PIN when it opens. Turn it on in your profile.~Защита PIN-кодом: Vitamika спрашивает PIN при открытии. Включается в профиле.
 =PIN-Schutz~PIN lock~Защита PIN-кодом
@@ -155,3 +154,9 @@ Bitte höchstens drei Ziele~Please choose three goals at most.~Выберите 
 Ausgeschaltet. Deine Blätter~Turned off. Your leaves stay saved.~Отключено. Ваши листья сохранены.
 In Ordnung. Du findest die Ziele~All right. You can find the goals in your profile at any time.~Хорошо. Цели всегда можно найти в профиле.
 Das hat die App aus deinen~The app recognised this from your entries.~Приложение определило это по вашим записям.
+Sauerstoff im Schlaf: der Durchschnitt~Oxygen during sleep: the night’s average as in the Withings app, plus the sleep score.~Кислород во сне: среднее за ночь, как в приложении Withings, и оценка сна.
+=Schlafergebnis~Sleep score~Оценка сна
+=Sauerstoff im Schlaf~Oxygen during sleep~Кислород во сне
+=Durchschnitt der Nacht~Average for the night~Среднее за ночь
+=Sauerstoff im Schlaf:~Oxygen during sleep:~Кислород во сне:
+Dafür braucht deine Zwischenstation~Your relay needs the new code for this.~Для этого вашему серверу нужен новый код.
