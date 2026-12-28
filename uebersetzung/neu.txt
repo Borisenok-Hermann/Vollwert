@@ -158,5 +158,63 @@ Sauerstoff im Schlaf: der Durchschnitt~Oxygen during sleep: the night’s averag
 =Schlafergebnis~Sleep score~Оценка сна
 =Sauerstoff im Schlaf~Oxygen during sleep~Кислород во сне
 =Durchschnitt der Nacht~Average for the night~Среднее за ночь
-=Sauerstoff im Schlaf:~Oxygen during sleep:~Кислород во сне:
-Dafür braucht deine Zwischenstation~Your relay needs the new code for this.~Для этого вашему серверу нужен новый код.
+Viel mehr von der Uhr: Schlafphasen~Much more from the watch: sleep stages, heart rate curve, workouts, distance, floors, active time and breathing rate.~Гораздо больше данных с часов: фазы сна, кривая пульса, тренировки, расстояние, этажи, активное время и дыхание.
+=Leichtschlaf~Light sleep~Лёгкий сон
+=REM-Schlaf~REM sleep~Быстрый сон (REM)
+=Wach in der Nacht~Awake at night~Без сна ночью
+=Aufgewacht~Woke up~Пробуждения
+=mal~times~раз
+=Zeit bis zum Einschlafen~Time to fall asleep~Время засыпания
+=Atemzüge im Schlaf~Breaths during sleep~Дыхание во сне
+=je Min.~per min~в мин
+=Min.~min~мин
+=Strecke~Distance~Расстояние
+=Etagen~Floors~Этажи
+=Aktive Zeit~Active time~Активное время
+=Fitness (VO2max)~Fitness (VO2max)~Выносливость (VO2max)
+=Körpertemperatur~Body temperature~Температура тела
+=Wach~Awake~Без сна
+=REM~REM~REM
+=Leicht~Light~Лёгкий
+=Tief~Deep~Глубокий
+Schlafphasen der Nacht~Sleep stages of the night~Фазы сна за ночь
+Puls der letzten 24 Stunden, {0}~Heart rate over the last 24 hours, {0} to {1}~Пульс за последние 24 часа, от {0} до {1}
+=Letzte 24 Stunden~Last 24 hours~Последние 24 часа
+=Gehen~Walking~Ходьба
+=Laufen~Running~Бег
+=Wandern~Hiking~Поход
+=Skaten~Skating~Ролики
+=Radfahren~Cycling~Велосипед
+=Schwimmen~Swimming~Плавание
+=Tennis~Tennis~Теннис
+=Tischtennis~Table tennis~Настольный теннис
+=Squash~Squash~Сквош
+=Badminton~Badminton~Бадминтон
+=Krafttraining~Strength training~Силовая тренировка
+=Gymnastik~Calisthenics~Гимнастика
+=Crosstrainer~Elliptical~Эллипсоид
+=Pilates~Pilates~Пилатес
+=Basketball~Basketball~Баскетбол
+=Fußball~Football~Футбол
+=Volleyball~Volleyball~Волейбол
+=Reiten~Riding~Верховая езда
+=Golf~Golf~Гольф
+=Yoga~Yoga~Йога
+=Tanzen~Dancing~Танцы
+=Boxen~Boxing~Бокс
+=Kampfsport~Martial arts~Единоборства
+=Skifahren~Skiing~Лыжи
+=Snowboard~Snowboarding~Сноуборд
+=Rudern~Rowing~Гребля
+=Klettern~Climbing~Скалолазание
+=Eislaufen~Ice skating~Коньки
+=Laufband~Treadmill~Беговая дорожка
+=Heimtrainer~Exercise bike~Велотренажёр
+=Training~Workout~Тренировка
+=Trainings~Workouts~Тренировки
+{0} Min.~{0} min~{0} мин
+Puls im Schnitt {0}~average heart rate {0}~средний пульс {0}
+=Herz~Heart~Сердце
+=Bewegung~Activity~Движение
+=Es gibt mehr Werte~More values available~Доступно больше данных
+Für Schlafphasen, Trainings~Your relay needs the new code for sleep stages, workouts, distance and oxygen during sleep.~Для фаз сна, тренировок, расстояния и кислорода во сне вашему серверу нужен новый код.

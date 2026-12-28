@@ -36,17 +36,17 @@ async function alle(pfad, daten, token, feld) {
   return {l, zone};
 }
 async function holen(token, von, bis) {
-  const T = {}, tag = d => T[d] ??= {}, fehler = [], O2 = [], NACHT = {}; let zone, alt = 0; const bereich = {startdateymd: von, enddateymd: bis};
+  const T = {}, tag = d => T[d] ??= {}, fehler = [], O2 = [], NACHT = {}, KURVE = []; let zone, alt = 0; const bereich = {startdateymd: von, enddateymd: bis};
   const teile = {
-    async aktiv() { const {l} = await alle('/v2/measure', {action: 'getactivity', ...bereich, data_fields: 'steps,hr_average,hr_min,hr_max'}, token, 'activities'); for (const a of l) { zone ??= a.timezone; if (a.hr_min > 0) tag(a.date).pmin = a.hr_min; if (a.hr_max > 0) tag(a.date).pmax = a.hr_max; if (a.steps > 0) tag(a.date).schritte = Math.max(tag(a.date).schritte ?? 0, a.steps); if (a.hr_average > 0) tag(a.date).puls = a.hr_average; } },
+    async aktiv() { const {l} = await alle('/v2/measure', {action: 'getactivity', ...bereich, data_fields: 'steps,distance,elevation,moderate,intense,hr_average,hr_min,hr_max'}, token, 'activities'); for (const a of l) { zone ??= a.timezone; if (a.hr_min > 0) tag(a.date).pmin = a.hr_min; if (a.hr_max > 0) tag(a.date).pmax = a.hr_max; if (a.steps > 0) tag(a.date).schritte = Math.max(tag(a.date).schritte ?? 0, a.steps); if (a.hr_average > 0) tag(a.date).puls = a.hr_average; const mehr = (k, w) => { if (w > 0) tag(a.date)[k] = Math.max(tag(a.date)[k] ?? 0, w); }; mehr('strecke', a.distance / 1000); mehr('etagen', a.elevation); mehr('aktiv', ((a.moderate || 0) + (a.intense || 0)) / 60); } },
     async schlaf() {
-      const {l} = await alle('/v2/sleep', {action: 'getsummary', ...bereich, data_fields: 'total_sleep_time,lightsleepduration,deepsleepduration,remsleepduration,hr_average,hr_min,sleep_score'}, token, 'series'), lang = {};
-      for (const s of l) { const d = s.data ?? {}, dauer = d.total_sleep_time || (d.lightsleepduration || 0) + (d.deepsleepduration || 0) + (d.remsleepduration || 0); if (!(dauer > 0)) continue; const t = tag(s.date); t.schlaf = (t.schlaf ?? 0) + dauer / 3600; if (d.deepsleepduration > 0) t.tief = (t.tief ?? 0) + d.deepsleepduration / 3600; if (dauer > (lang[s.date] ?? 0)) { lang[s.date] = dauer; if (d.hr_average > 0) t.nacht = d.hr_average; if (d.sleep_score > 0) t.punkte = d.sleep_score; if (s.startdate > 0 && s.enddate > s.startdate) NACHT[s.date] = [s.startdate, s.enddate]; } }
+      const {l} = await alle('/v2/sleep', {action: 'getsummary', ...bereich, data_fields: 'total_sleep_time,lightsleepduration,deepsleepduration,remsleepduration,hr_average,hr_min,sleep_score,wakeupduration,wakeupcount,sleep_latency,rr_average,chest_movement_rate_wellness_average'}, token, 'series'), lang = {};
+      for (const s of l) { const d = s.data ?? {}, dauer = d.total_sleep_time || (d.lightsleepduration || 0) + (d.deepsleepduration || 0) + (d.remsleepduration || 0); if (!(dauer > 0)) continue; const t = tag(s.date); t.schlaf = (t.schlaf ?? 0) + dauer / 3600; if (d.deepsleepduration > 0) t.tief = (t.tief ?? 0) + d.deepsleepduration / 3600; if (dauer > (lang[s.date] ?? 0)) { lang[s.date] = dauer; if (d.hr_average > 0) t.nacht = d.hr_average; for (const [k, w] of [['punkte', d.sleep_score], ['leicht', d.lightsleepduration / 3600], ['rem', d.remsleepduration / 3600], ['wach', d.wakeupduration / 60], ['wachn', d.wakeupcount], ['einschl', d.sleep_latency / 60], ['atem', d.rr_average || d.chest_movement_rate_wellness_average]]) if (w > 0) t[k] = w; else delete t[k]; if (s.startdate > 0 && s.enddate > s.startdate) NACHT[s.date] = [s.startdate, s.enddate]; } }
     },
     async messung() {
       const s = Date.parse(von + 'T00:00:00Z') / 1000 - 86400, e = Math.min(Date.parse(bis + 'T00:00:00Z') / 1000 + 2 * 86400, Math.floor(Date.now() / 1000));
-      const {l, zone: mz} = await alle('/measure', {action: 'getmeas', meastypes: '1,9,10,54', category: 1, startdate: s, enddate: e}, token, 'measuregrps');
-      const f = new Intl.DateTimeFormat('en-CA', {timeZone: mz || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), N = {1: 'kg', 9: 'rrd', 10: 'rrs'};
+      const {l, zone: mz} = await alle('/measure', {action: 'getmeas', meastypes: '1,9,10,54,71,123', category: 1, startdate: s, enddate: e}, token, 'measuregrps');
+      const f = new Intl.DateTimeFormat('en-CA', {timeZone: mz || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), N = {1: 'kg', 9: 'rrd', 10: 'rrs', 71: 'temp', 123: 'vo2'};
       for (const g of l.sort((a, b) => a.date - b.date)) { if (g.attrib === 1) continue; const d = f.format(new Date(g.date * 1000)); if (d < von || d > bis) continue; for (const m of g.measures ?? []) if (m.type === 54) O2.push({z: g.date, d, w: m.value * 10 ** m.unit}); else if (N[m.type]) tag(d)[N[m.type]] = m.value * 10 ** m.unit; } // attrib 1: Withings ist unsicher, wer gemessen hat
     }
   };
@@ -56,7 +56,7 @@ async function holen(token, von, bis) {
   if (Date.parse(bis + 'T00:00:00Z') > Date.now() - 2 * 864e5) try {
     const jetzt = Math.floor(Date.now() / 1000), f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), P = {}; let neu = 0;
     const l = await Promise.all([0, 1, 2].map(i => ruf('/v2/measure', {action: 'getintradayactivity', startdate: jetzt - (i + 1) * 86400, enddate: jetzt - i * 86400, data_fields: 'heart_rate'}, token)));
-    for (const b of l) for (const [z, m] of Object.entries(b.series ?? {})) if (m.heart_rate > 0) { const d = f.format(new Date(z * 1000)); if (d < von || d > bis) continue; (P[d] ??= new Map()).set(z, m.heart_rate); if (+z > neu) { neu = +z; for (const k in T) { delete T[k].letzt; delete T[k].letztt; } Object.assign(tag(d), {letzt: m.heart_rate, letztt: Math.floor(z / 60)}); } }
+    for (const b of l) for (const [z, m] of Object.entries(b.series ?? {})) if (m.heart_rate > 0) { const d = f.format(new Date(z * 1000)); if (d < von || d > bis) continue; (P[d] ??= new Map()).set(z, m.heart_rate); if (+z >= jetzt - 86400) KURVE.push([+z, m.heart_rate]); if (+z > neu) { neu = +z; for (const k in T) { delete T[k].letzt; delete T[k].letztt; } Object.assign(tag(d), {letzt: m.heart_rate, letztt: Math.floor(z / 60)}); } }
     for (const d in P) { const w = [...P[d].values()], t = tag(d); if (w.length < 3) continue; t.puls ??= w.reduce((a, b) => a + b, 0) / w.length; t.pmin ??= Math.min(...w); t.pmax ??= Math.max(...w); }
   } catch (e) { console.log('puls', e.status ?? e.message, e.text ?? ''); }
   // Sauerstoff, den die Uhr von selbst misst, und EKG-Liste: gibt Withings nicht in jedem Zugang heraus, deshalb einzeln und ohne Abbruch
@@ -71,12 +71,27 @@ async function holen(token, von, bis) {
     const [a, b] = NACHT[d], fertig = O2.filter(m => !m.auto && Math.abs(m.z - b) <= 300).pop(), l = a >= Date.now() / 1000 - 3 * 86400 ? O2.filter(m => m.auto && m.w > 0 && m.z >= a && m.z <= b) : [];
     const w = l.length ? l.reduce((x, m) => x + m.w, 0) / l.length : fertig?.w; if (w > 0) Object.assign(tag(d), {o2n: Math.round(w), o2nt: Math.floor(b / 60)});
   }
+  // Trainings und die Schlafphasen der letzten beiden Nächte: Fehlt etwas davon, kommt der Rest trotzdem an
+  try {
+    const f = tagIn(zone), {l} = await alle('/v2/measure', {action: 'getworkouts', ...bereich, data_fields: 'distance,steps,hr_average,pause_duration'}, token, 'series');
+    for (const g of l) { const d = f(g.startdate), min = (g.enddate - g.startdate - (g.data?.pause_duration || 0)) / 60; if (!(min >= 1) || g.category === 128 || d < von || d > bis) continue; (tag(d).tr ??= []).push({k: g.category, z: Math.floor(g.startdate / 60), n: Math.round(min), m: Math.round(g.data?.distance || 0), s: Math.round(g.data?.steps || 0), hf: Math.round(g.data?.hr_average || 0)}); }
+  } catch (e) { console.log('training', e.status ?? e.message, e.text ?? ''); }
+  await Promise.all(Object.keys(NACHT).sort().slice(-2).map(async d => {
+    try {
+      const [a, b] = NACHT[d], r = await ruf('/v2/sleep', {action: 'get', startdate: a, enddate: b, data_fields: 'hr'}, token), ph = [];
+      for (const g of (r.series ?? []).filter(g => g.state >= 0 && g.enddate > g.startdate && g.startdate < b && g.enddate > a).sort((x, y) => x.startdate - y.startdate)) { const v = Math.max(0, Math.round((g.startdate - a) / 60)), n = Math.round((Math.min(b, g.enddate) - Math.max(a, g.startdate)) / 60), o = ph.at(-1); if (n < 1) continue; if (o && o[2] === g.state && v <= o[0] + o[1] + 1) o[1] = Math.max(o[1], v + n - o[0]); else ph.push([v, n, g.state]); }
+      if (ph.length) Object.assign(tag(d), {ph: ph.slice(0, 200), phz: Math.floor(a / 60), phn: Math.round((b - a) / 60)});
+    } catch (e) { console.log('phasen', e.status ?? e.message, e.text ?? ''); }
+  }));
+  // Pulskurve der letzten 24 Stunden, Schnitt je 10 Minuten
+  const K = new Map(); for (const [z, w] of KURVE) { const m = Math.floor(z / 600) * 10, x = K.get(m) ?? [0, 0]; K.set(m, [x[0] + w, x[1] + 1]); }
+  const kurve = [...K].sort((a, b) => a[0] - b[0]).map(([m, [w, n]]) => [m, Math.round(w / n)]);
   let ekg = {ok: true};
   try {
     const f = tagIn(zone), {l} = await alle('/v2/heart', {action: 'list', startdate: Date.parse(von + 'T00:00:00Z') / 1000 - 86400, enddate: Math.floor(Date.now() / 1000)}, token, 'series');
     for (const g of l) { const d = f(g.timestamp); if (!g.ecg?.signalid || d < von || d > bis) continue; (tag(d).ekg ??= []).push({id: g.ecg.signalid, z: Math.floor(g.timestamp / 60), hf: g.heart_rate > 0 ? g.heart_rate : null, a: [0, 1, 2].includes(g.ecg.afib) ? g.ecg.afib : null}); }
   } catch (e) { ekg = {ok: false, nr: Number(e.status) || 0}; console.log('ekg', e.status ?? e.message, e.text ?? ''); }
-  return {tage: T, fehler, ekg, v: 6};
+  return {tage: T, fehler, ekg, kurve, v: 7};
 }
 const tagIn = zone => { const f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}); return z => f.format(new Date(z * 1000)); };
 const PFADE = ['/zugang', '/daten', '/ekg'], TAG = /^\d{4}-\d\d-\d\d$/;
@@ -112,7 +127,7 @@ export default {
       // So hat die App den neuen Schlüssel sicher gespeichert, bevor der alte erlischt. Mit token statt zugriff geht es wie früher in einem Schritt.
       let zugriff = d.zugriff, neu = {};
       if (!direkt) try { const b = await zugang(env, {grant_type: 'refresh_token', refresh_token: d.token}); zugriff = b.access_token; neu = {token: b.refresh_token, zugriff, gilt: Number(b.expires_in) || 10800}; } catch (e) { console.log('zugang', e.status, e.text); return json({fehler: e.art === 'withings' ? 'zugang' : 'pause', nr: e.status}, 502); }
-      if (u.pathname === '/zugang') return json({...neu, v: 6});
+      if (u.pathname === '/zugang') return json({...neu, v: 7});
       try {
         if (u.pathname === '/daten') return json({...neu, ...(await holen(zugriff, d.von, d.bis))});
         const k = await ruf('/v2/heart', {action: 'get', signalid: d.id}, zugriff); return json({...neu, signal: k.signal, hz: k.sampling_frequency});
