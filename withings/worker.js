@@ -36,7 +36,7 @@ async function alle(pfad, daten, token, feld) {
   return {l, zone};
 }
 async function holen(token, von, bis) {
-  const T = {}, tag = d => T[d] ??= {}, fehler = []; let zone, alt = 0; const bereich = {startdateymd: von, enddateymd: bis};
+  const T = {}, tag = d => T[d] ??= {}, fehler = [], O2 = []; let zone, alt = 0; const bereich = {startdateymd: von, enddateymd: bis};
   const teile = {
     async aktiv() { const {l} = await alle('/v2/measure', {action: 'getactivity', ...bereich, data_fields: 'steps,hr_average,hr_min,hr_max'}, token, 'activities'); for (const a of l) { zone ??= a.timezone; if (a.hr_min > 0) tag(a.date).pmin = a.hr_min; if (a.hr_max > 0) tag(a.date).pmax = a.hr_max; if (a.steps > 0) tag(a.date).schritte = Math.max(tag(a.date).schritte ?? 0, a.steps); if (a.hr_average > 0) tag(a.date).puls = a.hr_average; } },
     async schlaf() {
@@ -46,8 +46,8 @@ async function holen(token, von, bis) {
     async messung() {
       const s = Date.parse(von + 'T00:00:00Z') / 1000 - 86400, e = Math.min(Date.parse(bis + 'T00:00:00Z') / 1000 + 2 * 86400, Math.floor(Date.now() / 1000));
       const {l, zone: mz} = await alle('/measure', {action: 'getmeas', meastypes: '1,9,10,54', category: 1, startdate: s, enddate: e}, token, 'measuregrps');
-      const f = new Intl.DateTimeFormat('en-CA', {timeZone: mz || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), N = {1: 'kg', 9: 'rrd', 10: 'rrs', 54: 'spo2'};
-      for (const g of l.sort((a, b) => a.date - b.date)) { if (g.attrib === 1) continue; const d = f.format(new Date(g.date * 1000)); if (d < von || d > bis) continue; for (const m of g.measures ?? []) if (N[m.type]) tag(d)[N[m.type]] = m.value * 10 ** m.unit; } // attrib 1: Withings ist unsicher, wer gemessen hat
+      const f = new Intl.DateTimeFormat('en-CA', {timeZone: mz || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}), N = {1: 'kg', 9: 'rrd', 10: 'rrs'};
+      for (const g of l.sort((a, b) => a.date - b.date)) { if (g.attrib === 1) continue; const d = f.format(new Date(g.date * 1000)); if (d < von || d > bis) continue; for (const m of g.measures ?? []) if (m.type === 54) O2.push({z: g.date, d, w: m.value * 10 ** m.unit}); else if (N[m.type]) tag(d)[N[m.type]] = m.value * 10 ** m.unit; } // attrib 1: Withings ist unsicher, wer gemessen hat
     }
   };
   await Promise.all(Object.entries(teile).map(async ([k, f]) => { try { await f(); } catch (e) { fehler.push(k); if (e.status === 401) alt++; console.log(k, e.art ?? e.message, e.status ?? ''); } }));
@@ -61,16 +61,17 @@ async function holen(token, von, bis) {
   } catch (e) { console.log('puls', e.status ?? e.message, e.text ?? ''); }
   // Sauerstoff, den die Uhr von selbst misst, und EKG-Liste: gibt Withings nicht in jedem Zugang heraus, deshalb einzeln und ohne Abbruch
   if (Date.parse(bis + 'T00:00:00Z') > Date.now() - 2 * 864e5) try {
-    const jetzt = Math.floor(Date.now() / 1000), f = tagIn(zone), S = {};
-    for (const b of await Promise.all([0, 1, 2].map(i => ruf('/v2/measure', {action: 'getintradayactivity', startdate: jetzt - (i + 1) * 86400, enddate: jetzt - i * 86400, data_fields: 'spo2_auto'}, token)))) for (const [z, m] of Object.entries(b.series ?? {})) if (m.spo2_auto > 0) (S[f(z)] ??= []).push(m.spo2_auto);
-    for (const d in S) if (d >= von && d <= bis) tag(d).spo2 ??= S[d].reduce((a, b) => a + b, 0) / S[d].length;
+    const jetzt = Math.floor(Date.now() / 1000), f = tagIn(zone);
+    for (const b of await Promise.all([0, 1, 2].map(i => ruf('/v2/measure', {action: 'getintradayactivity', startdate: jetzt - (i + 1) * 86400, enddate: jetzt - i * 86400, data_fields: 'spo2_auto'}, token)))) for (const [z, m] of Object.entries(b.series ?? {})) if (m.spo2_auto > 0) O2.push({z: +z, d: f(z), w: m.spo2_auto});
   } catch (e) { console.log('spo2', e.status ?? e.message, e.text ?? ''); }
+  // Wie in der Withings-App zählt die jüngste Messung des Tages. Uhrzeit, kleinster und größter Wert gehen mit.
+  for (const m of O2.sort((a, b) => a.z - b.z)) { if (!(m.w > 0) || m.d < von || m.d > bis) continue; const t = tag(m.d); t.spo2 = m.w; t.spo2t = Math.floor(m.z / 60); t.spo2a = Math.min(t.spo2a ?? 200, m.w); t.spo2b = Math.max(t.spo2b ?? 0, m.w); }
   let ekg = {ok: true};
   try {
     const f = tagIn(zone), {l} = await alle('/v2/heart', {action: 'list', startdate: Date.parse(von + 'T00:00:00Z') / 1000 - 86400, enddate: Math.floor(Date.now() / 1000)}, token, 'series');
     for (const g of l) { const d = f(g.timestamp); if (!g.ecg?.signalid || d < von || d > bis) continue; (tag(d).ekg ??= []).push({id: g.ecg.signalid, z: Math.floor(g.timestamp / 60), hf: g.heart_rate > 0 ? g.heart_rate : null, a: [0, 1, 2].includes(g.ecg.afib) ? g.ecg.afib : null}); }
   } catch (e) { ekg = {ok: false, nr: Number(e.status) || 0}; console.log('ekg', e.status ?? e.message, e.text ?? ''); }
-  return {tage: T, fehler, ekg, v: 4};
+  return {tage: T, fehler, ekg, v: 5};
 }
 const tagIn = zone => { const f = new Intl.DateTimeFormat('en-CA', {timeZone: zone || 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'}); return z => f.format(new Date(z * 1000)); };
 const PFADE = ['/zugang', '/daten', '/ekg'], TAG = /^\d{4}-\d\d-\d\d$/;
@@ -106,7 +107,7 @@ export default {
       // So hat die App den neuen Schlüssel sicher gespeichert, bevor der alte erlischt. Mit token statt zugriff geht es wie früher in einem Schritt.
       let zugriff = d.zugriff, neu = {};
       if (!direkt) try { const b = await zugang(env, {grant_type: 'refresh_token', refresh_token: d.token}); zugriff = b.access_token; neu = {token: b.refresh_token, zugriff, gilt: Number(b.expires_in) || 10800}; } catch (e) { console.log('zugang', e.status, e.text); return json({fehler: e.art === 'withings' ? 'zugang' : 'pause', nr: e.status}, 502); }
-      if (u.pathname === '/zugang') return json({...neu, v: 4});
+      if (u.pathname === '/zugang') return json({...neu, v: 5});
       try {
         if (u.pathname === '/daten') return json({...neu, ...(await holen(zugriff, d.von, d.bis))});
         const k = await ruf('/v2/heart', {action: 'get', signalid: d.id}, zugriff); return json({...neu, signal: k.signal, hz: k.sampling_frequency});

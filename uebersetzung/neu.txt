@@ -60,3 +60,8 @@ Uhr neu anmelden~Sign in to watch again~Войти для часов занов�
 =Neu anmelden~Sign in again~Войти заново
 Die Uhr verliert die Anmeldung~The watch no longer loses its Withings sign-in so easily. If it does, the card says so and has a button to sign in again.~Часы больше не теряют вход в Withings так легко. Если это случится, карточка сообщит об этом и покажет кнопку для повторного входа.
 Der Knopf „Eintragen“ ist wieder~The “Add” button is wide enough for its label again.~Кнопка «Записать» снова достаточно широка для надписи.
+=Schnitt heute~Today’s average~Среднее за сегодня
+Sauerstoff zeigt die letzte Messung mit~Oxygen shows the latest reading with its time instead of the average; sleep is shown in hours and minutes.~Кислород показывает последнее измерение со временем, а не среднее; сон показан в часах и минутах.
+Gemessen um {0}~Measured at {0}{1}~Измерено в {0}{1}
+An dem Tag {0} bis~That day {0} to {1} %~В этот день от {0} до {1} %
+Das ist der Durchschnitt des Tages.~This is the average of the day. To show the latest reading with its time, your relay needs the new code.~Это среднее значение за день. Чтобы показать последнее измерение со временем, вашему серверу нужен новый код.
