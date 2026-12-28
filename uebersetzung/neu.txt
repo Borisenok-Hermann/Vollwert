@@ -132,7 +132,6 @@ Guten Morgen! Fang ruhig~Good morning! Feel free to start small.~Доброе у
 Jedes Ziel lässt ein Blatt~Every goal grows a leaf.~Каждая цель даёт новый лист.
 Auch ein kleines Ziel zählt~Even a small goal still counts today.~Даже маленькая цель сегодня ещё считается.
 =Kleine Ziele~Small goals~Маленькие цели
-Such dir bis zu drei aus.~Choose up to three. Your plant grows with each one.~Выберите до трёх. С каждой растёт ваше растение.
 =Aussuchen~Choose~Выбрать
 =Nicht jetzt~Not now~Не сейчас
 Pflanze mit {0} von {1} Blättern~Plant with {0} of {1} leaves. Change goals~Растение: {0} из {1} листьев. Изменить цели
@@ -146,11 +145,9 @@ Sie blüht! Das nächste~It’s in bloom! The next goal plants a new one.~Оно
 Hier steckt schon ein Samen.~There’s already a seed in here. Your first goal makes it sprout.~Здесь уже есть семечко. Первая цель поможет ему прорасти.
 =Dein Garten~Your garden~Ваш сад
 Welche Ziele möchtest du?~Which goals would you like?~Какие цели вы хотите?
-Bis zu drei. Lieber kleine~Up to three. Small ones you can manage are best.~До трёх. Лучше небольшие, которые легко выполнить.
 Essen, Trinken und Tabletten hakt~The app ticks off food, drinks and tablets by itself when you log them. If you skip a day, the plant simply waits. It never loses a leaf.~Еду, напитки и таблетки приложение отмечает само, когда вы их вносите. Если пропустить день, растение просто подождёт. Оно никогда не теряет листья.
 =Ausschalten~Turn off~Отключить
 Such dir mindestens ein Ziel~Please choose at least one goal.~Выберите хотя бы одну цель.
-Bitte höchstens drei Ziele~Please choose three goals at most.~Выберите не больше трёх целей.
 Ausgeschaltet. Deine Blätter~Turned off. Your leaves stay saved.~Отключено. Ваши листья сохранены.
 In Ordnung. Du findest die Ziele~All right. You can find the goals in your profile at any time.~Хорошо. Цели всегда можно найти в профиле.
 Das hat die App aus deinen~The app recognised this from your entries.~Приложение определило это по вашим записям.
@@ -218,3 +215,12 @@ Puls im Schnitt {0}~average heart rate {0}~средний пульс {0}
 =Bewegung~Activity~Движение
 =Es gibt mehr Werte~More values available~Доступно больше данных
 Für Schlafphasen, Trainings~Your relay needs the new code for sleep stages, workouts, distance and oxygen during sleep.~Для фаз сна, тренировок, расстояния и кислорода во сне вашему серверу нужен новый код.
+Tagesziele ohne Obergrenze~Daily goals without a limit, plus five new ones to choose from.~Цели на день без ограничения и пять новых на выбор.
+=Etwas Warmes gegessen~Ate something warm~Съесть что-то тёплое
+=Mit jemandem geredet~Talked to someone~С кем-то поговорить
+=Musik gehört oder gelesen~Listened to music or read~Послушать музыку или почитать
+=Etwas erledigt~Got something done~Сделать одно дело
+=Rechtzeitig ins Bett gegangen~Went to bed on time~Лечь спать вовремя
+Such dir aus, was zu dir passt.~Choose what suits you. Your plant grows with every goal.~Выберите то, что вам подходит. С каждой целью растёт ваше растение.
+So viele du magst.~As many as you like. Small ones you can manage are best.~Сколько хотите. Лучше небольшие, которые легко выполнить.
+{0} von {1} geschafft~{0} of {1} done~Сделано: {0} из {1}
