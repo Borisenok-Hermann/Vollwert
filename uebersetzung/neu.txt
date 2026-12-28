@@ -66,3 +66,46 @@ Gemessen um {0}~Measured at {0}{1}~Измерено в {0}{1}
 An dem Tag {0} bis~That day {0} to {1} %~В этот день от {0} до {1} %
 Das ist der Durchschnitt des Tages.~This is the average of the day. To show the latest reading with its time, your relay needs the new code.~Это среднее значение за день. Чтобы показать последнее измерение со временем, вашему серверу нужен новый код.
 Philadelphia in neun Sorten.~Philadelphia cream cheese in nine varieties.~Сыр Philadelphia в девяти вариантах.
+PIN-Schutz: Vitamika fragt beim~PIN lock: Vitamika asks for a PIN when it opens. Turn it on in your profile.~Защита PIN-кодом: Vitamika спрашивает PIN при открытии. Включается в профиле.
+=PIN-Schutz~PIN lock~Защита PIN-кодом
+=An~On~Вкл.
+=Aus~Off~Выкл.
+=Sofort~Immediately~Сразу
+=Nach 1 Minute~After 1 minute~Через 1 минуту
+=Nach 5 Minuten~After 5 minutes~Через 5 минут
+=Nach 15 Minuten~After 15 minutes~Через 15 минут
+Zu viele Versuche. Bitte {0} Minuten~Too many attempts. Please wait {0} minutes.~Слишком много попыток. Подождите {0} мин.
+Zu viele Versuche. Bitte {0} Sekunden~Too many attempts. Please wait {0} seconds.~Слишком много попыток. Подождите {0} сек.
+=PIN eingeben~Enter PIN~Введите PIN
+Gib deinen Notfallcode ein.~Enter your emergency code. This turns the PIN off.~Введите аварийный код. После этого PIN будет отключён.
+=Notfallcode~Emergency code~Аварийный код
+=Entsperren~Unlock~Разблокировать
+Zurück zur PIN~Back to PIN~Назад к PIN
+Auch den Code vergessen?~Forgot the code too? Then only a backup helps: delete the app, add it again and restore the backup.~Забыли и код? Тогда поможет только резервная копия: удалите приложение, добавьте его снова и загрузите копию.
+=PIN vergessen~Forgot PIN~Забыли PIN
+Letzte Ziffer löschen~Delete last digit~Удалить последнюю цифру
+Der Notfallcode hat 8 Ziffern.~The emergency code has 8 digits.~В аварийном коде 8 цифр.
+Der Notfallcode stimmt nicht.~The emergency code is wrong.~Аварийный код неверный.
+PIN ausgeschaltet. Im Profil~PIN turned off. You can set a new one in your profile.~PIN отключён. Новый можно задать в профиле.
+Die PIN stimmt nicht.~Wrong PIN.~Неверный PIN.
+Dein Notfallcode~Your emergency code~Ваш аварийный код
+Die PIN ist eingeschaltet.~The PIN is on. If you forget it, this code opens the app:~PIN включён. Если вы его забудете, приложение откроет этот код:
+Mach einen Screenshot oder schreib~Take a screenshot or write it down. It is shown only now.~Сделайте снимок экрана или запишите. Код показывается только сейчас.
+Hab ich notiert~I’ve noted it~Записано
+Vitamika fragt dann beim Öffnen~Vitamika then asks for your PIN when it opens, so nobody who briefly holds your device sees your data.~Тогда Vitamika будет спрашивать PIN при открытии. Никто, кто ненадолго взял ваше устройство, не увидит данные.
+Neue PIN (4 Ziffern)~New PIN (4 digits)~Новый PIN (4 цифры)
+=PIN wiederholen~Repeat PIN~Повторите PIN
+Wieder sperren~Lock again~Блокировать снова
+PIN einschalten~Turn on PIN~Включить PIN
+Die PIN gilt für alle Profile~The PIN applies to all profiles on this device. It locks the screen but does not encrypt the data. It’s best to make a backup first.~PIN действует для всех профилей на этом устройстве. Он закрывает экран, но не шифрует данные. Сначала лучше сделать резервную копию.
+Der PIN-Schutz ist an.~The PIN lock is on.~Защита PIN-кодом включена.
+Deine jetzige PIN stimmt nicht.~Your current PIN is wrong.~Текущий PIN неверный.
+=Deine jetzige PIN~Your current PIN~Текущий PIN
+Neue PIN (nur zum Ändern)~New PIN (only to change it)~Новый PIN (только для смены)
+Neue PIN wiederholen~Repeat new PIN~Повторите новый PIN
+=PIN ausschalten~Turn off PIN~Отключить PIN
+Jetzt sperren~Lock now~Заблокировать сейчас
+Die PIN braucht 4 Ziffern.~The PIN needs 4 digits.~PIN должен состоять из 4 цифр.
+Die beiden PINs sind verschieden.~The two PINs don’t match.~PIN-коды не совпадают.
+=PIN ausgeschaltet~PIN turned off~PIN отключён
+Der Speicher ist voll. Die PIN~Storage is full. The PIN was not turned on.~Память заполнена. PIN не включён.
