@@ -109,3 +109,7 @@ Die PIN braucht 4 Ziffern.~The PIN needs 4 digits.~PIN должен состоя
 Die beiden PINs sind verschieden.~The two PINs don’t match.~PIN-коды не совпадают.
 =PIN ausgeschaltet~PIN turned off~PIN отключён
 Der Speicher ist voll. Die PIN~Storage is full. The PIN was not turned on.~Память заполнена. PIN не включён.
+Der aktuelle Puls steht mit~The current heart rate is shown first in the watch card, with its time.~Текущий пульс теперь стоит первым в карточке часов, со временем.
+=Aktueller Puls~Current heart rate~Текущий пульс
+Schnitt {0}~average {0}~в среднем {0}
+Puls im Tagesschnitt~Daily average heart rate~Средний пульс за день
