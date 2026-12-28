@@ -343,6 +343,7 @@ const SYM = {pin: ['<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><p
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.20.2', '2026-12-28', 'PIN-Eingabe: Die Tasten reagieren jetzt auch, wenn beim Sperren noch ein Fenster offen war.'],
   ['3.20.1', '2026-12-28', 'Der aktuelle Puls steht mit Uhrzeit vorne in der Uhr-Karte.'],
   ['3.20.0', '2026-12-28', 'PIN-Schutz: Vitamika fragt beim Öffnen nach einer PIN. Einschalten im Profil.'],
   ['3.19.0', '2026-12-28', 'Philadelphia in neun Sorten.'],
@@ -482,9 +483,11 @@ if (navigator.standalone === true) {
 }
 addEventListener('focusout', () => setTimeout(() => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) window.scrollTo(0, 0); }, 80));
 let F = null; const dlg = $('#dlg');
-function oeffne(name, arg = {}) { kameraAus(); kistopp?.abort(); F = {name, arg}; const r = FEN[name](arg); if (!r) return; document.body.append(TO); TO.hidden = true; dlg.innerHTML = `<header><h2 id="dt">${r.t}${personen().length > 1 && ['neu', 'menge', 'gesund', 'gesundtext', 'befund', 'supp', 'med', 'koerper', 'profil', 'ki', 'kimahl', 'bericht', 'marker', 'gericht'].includes(name) ? `<small class="leise" style="display:block;font:400 14px var(--text)">Profil: ${esc(person().name)}</small>` : ''}</h2><button data-a="zu" aria-label="Schließen" style="font-size:24px">×</button></header><div class="in">${r.h}</div>`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; r.nach?.(); merke(); }
-const zu = () => { kameraAus(); kistopp?.abort(); F = null; document.body.append(TO); if (dlg.open) dlg.close(); dlg.innerHTML = ''; merke(); };
-dlg.addEventListener('close', () => { if (F) { kameraAus(); F = null; document.body.append(TO); } }); dlg.addEventListener('click', e => { if (e.target === dlg) zu(); });
+// Ein offenes Fenster macht alles außerhalb unbedienbar, auch die PIN-Sperre. Deshalb ruht es, solange gesperrt ist, und geht danach samt Eingaben wieder auf.
+let dlgRuht = false; const gesperrt = () => document.documentElement.classList.contains('gesperrt');
+function oeffne(name, arg = {}) { kameraAus(); kistopp?.abort(); F = {name, arg}; const r = FEN[name](arg); if (!r) return; document.body.append(TO); TO.hidden = true; dlg.innerHTML = `<header><h2 id="dt">${r.t}${personen().length > 1 && ['neu', 'menge', 'gesund', 'gesundtext', 'befund', 'supp', 'med', 'koerper', 'profil', 'ki', 'kimahl', 'bericht', 'marker', 'gericht'].includes(name) ? `<small class="leise" style="display:block;font:400 14px var(--text)">Profil: ${esc(person().name)}</small>` : ''}</h2><button data-a="zu" aria-label="Schließen" style="font-size:24px">×</button></header><div class="in">${r.h}</div>`; if (gesperrt()) dlgRuht = true; else if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; r.nach?.(); merke(); }
+const zu = () => { kameraAus(); kistopp?.abort(); F = null; dlgRuht = false; document.body.append(TO); if (dlg.open) dlg.close(); dlg.innerHTML = ''; merke(); };
+dlg.addEventListener('close', () => { if (F && !dlgRuht && !dlg.open) { kameraAus(); F = null; document.body.append(TO); } }); dlg.addEventListener('click', e => { if (e.target === dlg) zu(); });
 const feld = (id, n, v = '', x = 'inputmode="decimal"') => `<label class="f" for="${id}">${n}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`;
 const sel = (id, n, o, v) => `<label class="f" for="${id}">${n}<select id="${id}">${o.map(a => `<option value="${a[0]}" ${String(a[0]) === String(v) ? 'selected' : ''}>${a[1]}</option>`).join('')}</select></label>`;
 const kommav = v => v == null ? '' : String(v).replace('.', ',');
@@ -870,6 +873,7 @@ const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')
 async function pinHash(t, salz) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(t), 'PBKDF2', false, ['deriveBits']); return hex(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salz), iterations: 200000}, k, 256)); }
 // Nach je fünf falschen Versuchen eine Pause: 30 Sekunden, dann doppelt so lang, höchstens 15 Minuten
 const pinWarten = () => Math.max(0, Math.ceil(((lies(PINK)?.bis ?? 0) - Date.now()) / 1000));
+const pinPruefe = async (t, feld) => { pinPrueft = true; try { return await Promise.race([pinStimmt(t, feld), new Promise(f => setTimeout(f, 4000, false))]); } catch { return false; } finally { pinPrueft = false; } };
 async function pinStimmt(t, feld = 'h') {
   const p = lies(PINK); if (!p) return true; if (pinWarten()) return false; const ok = await pinHash(t, p.s) === p[feld], n = ok ? 0 : (p.f ?? 0) + 1;
   leg(PINK, {...p, f: n, bis: !ok && n % 5 === 0 ? Date.now() + Math.min(900, 30 * 2 ** (n / 5 - 1)) * 1000 : 0}); return ok;
@@ -880,11 +884,11 @@ async function pinPruefen() { if (pinWarten()) { toast(pinWarteText()); return f
 async function pinSetzen(a, nach) { const s = zufall(16), code = [...crypto.getRandomValues(new Uint32Array(8))].map(x => x % 10).join(''); if (!leg(PINK, {s, h: await pinHash(a, s), n: await pinHash(code, s), nach, f: 0, bis: 0})) return toast('Der Speicher ist voll. Die PIN wurde nicht eingeschaltet.'); pinZeit(Date.now()); male(); oeffne('pin', {code}); }
 let pinEin = '', pinTakt = 0, pinNot = false, pinPrueft = false;
 function sperren() {
-  if (!PINGEHT || !lies(PINK) || $('#sperre')) return; pinEin = ''; pinNot = false; document.activeElement?.blur?.(); pinZeit(null); document.documentElement.classList.add('gesperrt');
+  if (!PINGEHT || !lies(PINK) || $('#sperre')) return; pinEin = ''; pinNot = false; document.activeElement?.blur?.(); pinZeit(null); document.documentElement.classList.add('gesperrt'); if (dlg.open) { if (F?.name === 'scan') zu(); else { dlgRuht = true; dlg.close(); } }
   const el = document.createElement('div'); el.id = 'sperre'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'PIN eingeben'); document.body.append(el); pinBild();
   el.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (b?.dataset.t) pinTaste(b.dataset.t); });
 }
-function entsperren() { clearInterval(pinTakt); pinTakt = 0; $('#sperre')?.remove(); document.documentElement.classList.remove('gesperrt'); pinZeit(Date.now()); }
+function entsperren() { clearInterval(pinTakt); pinTakt = 0; $('#sperre')?.remove(); document.documentElement.classList.remove('gesperrt'); pinZeit(Date.now()); if (dlgRuht) { dlgRuht = false; if (F && !dlg.open) dlg.showModal(); } }
 function pinBild(text = '', falsch) {
   const el = $('#sperre'); if (!el) return; const w = pinWarten(); if (w && !pinTakt) pinTakt = setInterval(() => { if (!pinWarten()) { clearInterval(pinTakt); pinTakt = 0; pinBild(); } else { const m = $('#pmeld'); if (m) m.textContent = pinWarteText(); } }, 1000);
   el.innerHTML = `<div><img src="glas-192.png" alt="" width="72" height="72"><h1>Vitamika</h1>${pinNot ? `<p id="pmeld" role="status">${w ? pinWarteText() : text || 'Gib deinen Notfallcode ein. Danach ist die PIN ausgeschaltet.'}</p><input id="pnot" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Notfallcode" placeholder="1234 5678"><button class="pri" data-t="ok" ${w ? 'disabled' : ''}>Entsperren</button><button class="textknopf" data-t="pin">Zurück zur PIN</button><p class="leise">Auch den Code vergessen? Dann hilft nur eine Sicherung: Lösch die App, füg sie neu hinzu und spiel die Sicherung ein.</p>` : `<p id="pmeld" role="status">${w ? pinWarteText() : text || 'PIN eingeben'}</p><div class="punkte ${falsch ? 'falsch' : ''}" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < pinEin.length ? 'voll' : ''}"></i>`).join('')}</div><div class="tasten">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-t="${n}" ${w ? 'disabled' : ''}>${n}</button>`).join('')}<button class="klein" data-t="not">PIN vergessen</button><button data-t="0" ${w ? 'disabled' : ''}>0</button><button class="klein" data-t="weg" aria-label="Letzte Ziffer löschen">⌫</button></div>`}</div>`;
@@ -893,10 +897,10 @@ const pinPunkte = () => $$('#sperre .punkte i').forEach((i, n) => i.classList.to
 async function pinTaste(t) {
   if (pinPrueft) return;
   if (t === 'not' || t === 'pin') { pinNot = t === 'not'; pinEin = ''; pinBild(); $('#pnot')?.focus(); return; }
-  if (t === 'ok') { const v = wert('pnot').replace(/\D/g, ''); if (v.length !== 8) return pinBild('Der Notfallcode hat 8 Ziffern.'); pinPrueft = true; const ok = await pinStimmt(v, 'n'); pinPrueft = false; if (!ok) return pinBild('Der Notfallcode stimmt nicht.'); leg(PINK, null); entsperren(); male(); return toast('PIN ausgeschaltet. Im Profil kannst du eine neue festlegen.'); }
+  if (t === 'ok') { const v = wert('pnot').replace(/\D/g, ''); if (v.length !== 8) return pinBild('Der Notfallcode hat 8 Ziffern.'); const ok = await pinPruefe(v, 'n'); if (!ok) return pinBild('Der Notfallcode stimmt nicht.'); leg(PINK, null); entsperren(); male(); return toast('PIN ausgeschaltet. Im Profil kannst du eine neue festlegen.'); }
   if (t === 'weg') { pinEin = pinEin.slice(0, -1); return pinPunkte(); }
   if (pinWarten() || pinEin.length > 3) return; pinEin += t; pinPunkte(); if (pinEin.length < 4) return;
-  pinPrueft = true; const ok = await pinStimmt(pinEin); pinPrueft = false; pinEin = ''; if (ok) entsperren(); else pinBild('Die PIN stimmt nicht.', true);
+  const ok = await pinPruefe(pinEin); pinEin = ''; if (ok) entsperren(); else pinBild('Die PIN stimmt nicht.', true);
 }
 if (PINGEHT) {
   // Neuladen, etwa nach einem Update, fragt nicht noch einmal. Nach dem Schließen der App schon.

@@ -113,3 +113,4 @@ Der aktuelle Puls steht mit~The current heart rate is shown first in the watch c
 =Aktueller Puls~Current heart rate~Текущий пульс
 Schnitt {0}~average {0}~в среднем {0}
 Puls im Tagesschnitt~Daily average heart rate~Средний пульс за день
+PIN-Eingabe: Die Tasten~PIN entry: the keys now also respond if a window was still open when the app locked.~Ввод PIN: кнопки теперь работают, даже если при блокировке было открыто окно.
