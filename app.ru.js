@@ -118,7 +118,7 @@ function suche(q, max = 40) {
   const ganz = norm(q).trim(), tr = [];
   for (const l of LM) { if (!w.every(t => l.s.includes(t)) && !(l.k && roh.length && roh.every(t => l.s.includes(t)))) continue;
     let p = l.n.length; const b = BEK[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
-    if (l.c.startsWith('ZS') && l.s.startsWith(roh[0] + ' ')) p -= 60;
+    if (/^Z(S|phila)/.test(l.c) && l.s.startsWith(roh[0] + ' ')) p -= l.c === 'Zphilaoriginal' ? 90 : 60;
     if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^\p{L}0-9]/gu, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
 }
@@ -341,6 +341,7 @@ const SYM = {profil: ['<circle cx="12" cy="7.500" r="3.500"/><path d="M5 20.500c
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.19.0', '2026-12-28', "Сыр Philadelphia в девяти вариантах."],
   ['3.18.4', '2026-12-28', "Кислород показывает последнее измерение со временем, а не среднее; сон показан в часах и минутах."],
   ['3.18.3', '2026-12-27', "Кнопка «Записать» снова достаточно широка для надписи."],
   ['3.18.2', '2026-12-27', "Часы больше не теряют вход в Withings так легко. Если это случится, карточка сообщит об этом и покажет кнопку для повторного входа."],

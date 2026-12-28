@@ -65,3 +65,4 @@ Sauerstoff zeigt die letzte Messung mit~Oxygen shows the latest reading with its
 Gemessen um {0}~Measured at {0}{1}~Измерено в {0}{1}
 An dem Tag {0} bis~That day {0} to {1} %~В этот день от {0} до {1} %
 Das ist der Durchschnitt des Tages.~This is the average of the day. To show the latest reading with its time, your relay needs the new code.~Это среднее значение за день. Чтобы показать последнее измерение со временем, вашему серверу нужен новый код.
+Philadelphia in neun Sorten.~Philadelphia cream cheese in nine varieties.~Сыр Philadelphia в девяти вариантах.

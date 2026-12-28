@@ -288,3 +288,12 @@ ZSImiele~Honey-filled sweet (caramelle ripiene al miele)
 ZSmercilovelies~Merci Lovelies, praline balls
 ZSmerciweihnacht~Merci Christmas balls, praliné
 ZSR777~Suchariki 777, rye bread croutons
+Zphilaoriginal~Philadelphia Original, cream cheese
+Zphilabalance~Philadelphia Balance (light), cream cheese
+Zphilaleicht~Philadelphia extra light, cream cheese
+Zphilakraeuter~Philadelphia Herbs, cream cheese
+Zphilakraeuterbalance~Philadelphia Herbs light, cream cheese
+Zphilaschnittlauch~Philadelphia Chives, cream cheese
+Zphilajoghurt~Philadelphia Yoghurt light, cream cheese
+Zphilalachs~Philadelphia Smoked salmon and dill, cream cheese
+Zphilamilka~Philadelphia Milka, chocolate spread

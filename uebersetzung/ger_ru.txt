@@ -42,3 +42,12 @@ ZSImiele~Леденец с мёдом внутри (caramelle ripiene al miele)
 ZSmercilovelies~Merci Lovelies, шоколадные шарики
 ZSmerciweihnacht~Merci рождественские шарики, пралине
 ZSR777~Сухарики 777 «Три семёрки», гренки
+Zphilaoriginal~Филадельфия Original, сливочный сыр
+Zphilabalance~Филадельфия Balance (лёгкая), сливочный сыр
+Zphilaleicht~Филадельфия So leicht (очень лёгкая), сливочный сыр
+Zphilakraeuter~Филадельфия с травами, сливочный сыр
+Zphilakraeuterbalance~Филадельфия с травами Balance (лёгкая), сливочный сыр
+Zphilaschnittlauch~Филадельфия с зелёным луком, сливочный сыр
+Zphilajoghurt~Филадельфия с йогуртом, сливочный сыр
+Zphilalachs~Филадельфия с копчёным лососем и укропом, сливочный сыр
+Zphilamilka~Филадельфия Milka, шоколадная паста
