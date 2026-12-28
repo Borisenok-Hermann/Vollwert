@@ -228,3 +228,47 @@ Rechtzeitig ins Bett: Stell~To bed on time: set your preferred time and the watc
 Wann möchtest du schlafen?~When would you like to be asleep?~Во сколько вы хотите спать?
 Hat deine Uhr dich bis dahin~If your watch has detected you asleep by then, the app ticks off the goal the next morning for the evening before. Half an hour later still counts.~Если к этому времени часы определили, что вы спите, утром приложение отметит цель за прошлый вечер. Полчаса позже тоже засчитывается.
 Hak es einfach ab, bevor~Just tick it before you put your phone away, or the next morning on the day before.~Отметьте цель перед тем, как отложить телефон, или утром за предыдущий день.
+Abzeichen sammeln: 17 kleine~Collect badges: 17 little medals for leaves, drinking, sleep and more.~Собирайте значки: 17 маленьких медалей за листья, воду, сон и другое.
+=Abzeichen~Badges~Значки
+=Erstes Blatt~First leaf~Первый лист
+Dein erstes Tagesziel geschafft~Reached your first daily goal~Первая цель дня достигнута
+=Dreimal grün~Triple green~Трижды зелено
+Drei Ziele an einem Tag~Three goals in one day~Три цели за один день
+=Erste Blüte~First bloom~Первый цветок
+Eine Pflanze zum Blühen gebracht~Brought a plant into bloom~Растение расцвело
+=Kleiner Garten~Little garden~Маленький сад
+Drei blühende Pflanzen~Three plants in bloom~Три цветущих растения
+=Blumenmeer~Sea of flowers~Море цветов
+Zehn blühende Pflanzen~Ten plants in bloom~Десять цветущих растений
+=Gut gestartet~Off to a good start~Хорошее начало
+An 7 Tagen etwas eingetragen~Logged something on 7 days~Записи за 7 дней
+=Fester Bestandteil~Part of the routine~Уже привычка
+An 30 Tagen etwas eingetragen~Logged something on 30 days~Записи за 30 дней
+=Alter Hase~Old hand~Опытный пользователь
+An 100 Tagen etwas eingetragen~Logged something on 100 days~Записи за 100 дней
+=Durstlöscher~Thirst quencher~Водный баланс
+An 7 Tagen genug getrunken~Drank enough on 7 days~7 дней с достаточным питьём
+=Gut versorgt~Well fed~Сыт и доволен
+An 7 Tagen dreimal gegessen~Ate three times on 7 days~7 дней с тремя приёмами пищи
+=Bunter Teller~Colourful plate~Яркая тарелка
+10 verschiedene Obst- und Gemüsesorten~10 different fruits and vegetables~10 разных фруктов и овощей
+=Feinschmecker~Gourmet~Гурман
+50 verschiedene Lebensmittel~50 different foods~50 разных продуктов
+=Zuverlässig~Reliable~Надёжность
+An 7 Tagen alle Tabletten~Ticked off all tablets on 7 days~7 дней со всеми таблетками
+=Gut informiert~Well informed~В курсе
+Den ersten Blutbefund eingetragen~Logged your first blood test~Внесён первый анализ крови
+=Herzmoment~Heart moment~Момент сердца
+=Das erste EKG~Your first ECG~Первая ЭКГ
+=Ausgeschlafen~Well rested~Выспавшийся
+7 Nächte mit mindestens~7 nights with at least 7 hours of sleep~7 ночей со сном не менее 7 часов
+=Unterwegs~On the move~В движении
+5 Trainings mit der Uhr~5 workouts with the watch~5 тренировок с часами
+Neues Abzeichen: {0}~New badge: {0}~Новый значок: {0}
+{0} neue Abzeichen~{0} new badges~Новых значков: {0}
+=Ansehen~View~Посмотреть
+{0} von {1} hast du schon.~You already have {0} of {1}.~У вас уже {0} из {1}.
+Hier sammeln sich deine Abzeichen.~Your badges will collect here. The first one comes sooner than you think.~Здесь будут собираться ваши значки. Первый появится быстрее, чем вы думаете.
+=Noch zu holen~Still to earn~Ещё можно получить
+Gezählt wird immer insgesamt~It always counts in total, never in a row. A badge you’ve earned is yours to keep.~Считается всегда общее количество, а не подряд. Полученный значок остаётся у вас.
+Abzeichen ansehen~View badges~Посмотреть значки
