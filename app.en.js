@@ -348,7 +348,7 @@ async function wiHolen(tage = 14, laut, neu) {
     const r = await wiFrag(k, w, '/daten', {von: plus(heute(), 1 - tage), bis: heute()}, 40000, !!neu);
     if (r.fehler === 'zugang' && !neu) male(); if (!r.tage) return sag({zugang: neu ? "Withings does not accept the code. Please sign in to Withings again and copy the new code." : "Withings refused access. Please sign in to your watch again.", einrichtung: "CLIENT_ID and CLIENT_SECRET are still missing in the relay.", pause: "Withings is pausing requests. Try again in a few minutes."}[r.fehler] ?? "Withings is not responding. Please try again shortly.");
     if (lies(k)) leg(k, {...lies(k), z: r.fehler?.length ? w.z : Date.now(), v: r.v ?? 1, ekg: r.ekg ?? null}); if (person().id !== pid) return true; if (Array.isArray(r.kurve) && r.kurve.length > 1 && r.kurve.every(x => Array.isArray(x) && x.every(Number.isFinite))) leg(PUK(), r.kurve.slice(-150));
-    const n = uhrWerte(r.tage ?? {}, true, NATIV && !!basis().uhr?.an); male(); if (laut) toast(r.fehler?.length ? `${n ? uhrFertig(n) + '. ' : ''}Some data is still missing, try again later.` : n ? uhrFertig(n) : "Connected, but Withings has no values for this period. Open the Withings app once so the watch uploads them."); return true;
+    const n = uhrWerte(r.tage ?? {}, true, NATIV && !!basis().uhr?.an); motBett(); male(); if (laut) toast(r.fehler?.length ? `${n ? uhrFertig(n) + '. ' : ''}Some data is still missing, try again later.` : n ? uhrFertig(n) : "Connected, but Withings has no values for this period. Open the Withings app once so the watch uploads them."); return true;
   } catch { return sag("The relay cannot be reached. Check the address and your internet connection."); } finally { uhrLaeuft = false; }
 }
 const wiAuto = () => { const w = withings(); if (w && !document.hidden && Date.now() - (w.z ?? 0) > 6e5 && Date.now() - (w.ab || 0) > 36e5) wiHolen(Math.min(90, Math.max(14, Math.ceil((Date.now() - (w.z ?? 0)) / 864e5) + 2))); }; // Withings bittet um höchstens einen Abruf alle 10 Minuten; nach längerer Pause wird die ganze Lücke geholt
@@ -363,6 +363,7 @@ const SYM = {mot: ['<path d="M12 20.500V11M12 13C12 8.500 9 6 4.500 6 4.500 10.5
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.23.0', '2026-12-28', "To bed on time: set your preferred time and the watch ticks off the goal in the morning by itself."],
   ['3.22.1', '2026-12-28', "Daily goals without a limit, plus five new ones to choose from."],
   ['3.22.0', '2026-12-28', "Much more from the watch: sleep stages, heart rate curve, workouts, distance, floors, active time and breathing rate."],
   ['3.21.1', '2026-12-28', "Oxygen during sleep: the night’s average as in the Withings app, plus the sleep score."],
@@ -619,7 +620,7 @@ const FEN = {
   personweg({id}) { const p = personen().find(q => q.id === id), v = `p-${id}.`, n = Object.keys(R).filter(k => k.startsWith(v)); return p ? {t: "Delete profile?", h: `<p>${esc(p.name)} will be deleted with all data: ${n.filter(k => k.startsWith(v + 'tag-')).length} days, ${n.filter(k => k.startsWith(v + 'blut-')).length} reports, supplements and goals. This cannot be undone.</p><button class="pri" data-a="personwegja" data-v="${id}">Delete permanently</button><button class="sek" data-a="zu">Cancel</button>`} : null; },
   mot() {
     const m = basis().mot, B = blaetter(), w = m?.an ? m.z ?? [] : nurWerte() ? ['r', 'b'] : ['f', 'w', 'b'];
-    return {t: "Goals and plant", h: `<div class="garten"><div>${pflanze(B.jetzt, B.fertig)}</div><p>${B.n ? `${B.jetzt} of ${BLATT} leaves. ${B.jetzt === BLATT ? "It’s in bloom! The next goal plants a new one." : "Then it blooms."}` : "There’s already a seed in here. Your first goal makes it sprout."}</p></div>${B.fertig ? `<h3>Your garden</h3><div class="beet">${[...Array(Math.min(B.fertig, 24))].map((_, i) => pflanze(BLATT, B.fertig - 1 - i)).join('')}</div>` : ''}<h3>Which goals would you like?</h3><p class="leise">As many as you like. Small ones you can manage are best.</p><div>${Object.entries(MOT).filter(([, a]) => !(nurWerte() && a[1])).map(([k, a]) => `<label class="h"><input type="checkbox" class="motw" value="${k}" ${w.includes(k) ? 'checked' : ''}><b>${a[0]}</b></label>`).join('')}</div><p class="leise">The app ticks off food, drinks and tablets by itself when you log them. If you skip a day, the plant simply waits. It never loses a leaf.</p><div class="knopfe"><button class="pri" data-a="motok">Save</button>${m?.an ? "<button class=\"sek\" data-a=\"motnein\">Turn off<\/button>" : ''}</div>`};
+    return {t: "Goals and plant", h: `<div class="garten"><div>${pflanze(B.jetzt, B.fertig)}</div><p>${B.n ? `${B.jetzt} of ${BLATT} leaves. ${B.jetzt === BLATT ? "It’s in bloom! The next goal plants a new one." : "Then it blooms."}` : "There’s already a seed in here. Your first goal makes it sprout."}</p></div>${B.fertig ? `<h3>Your garden</h3><div class="beet">${[...Array(Math.min(B.fertig, 24))].map((_, i) => pflanze(BLATT, B.fertig - 1 - i)).join('')}</div>` : ''}<h3>Which goals would you like?</h3><p class="leise">As many as you like. Small ones you can manage are best.</p><div>${Object.entries(MOT).filter(([, a]) => !(nurWerte() && a[1])).map(([k, a]) => `<label class="h"><input type="checkbox" class="motw" value="${k}" ${w.includes(k) ? 'checked' : ''}><b>${a[0]}</b></label>`).join('')}</div><div class="bettz"><label class="f">When would you like to be asleep?<input type="time" id="motbett" value="${bettzeit()}"></label><p class="leise">${wiZeigen() ? "If your watch has detected you asleep by then, the app ticks off the goal the next morning for the evening before. Half an hour later still counts." : "Just tick it before you put your phone away, or the next morning on the day before."}</p></div><p class="leise">The app ticks off food, drinks and tablets by itself when you log them. If you skip a day, the plant simply waits. It never loses a leaf.</p><div class="knopfe"><button class="pri" data-a="motok">Save</button>${m?.an ? "<button class=\"sek\" data-a=\"motnein\">Turn off<\/button>" : ''}</div>`};
   },
   pin({code}) {
     const p = lies(PINK), f = (id, n) => feld(id, n, '', 'inputmode="numeric" maxlength="4" class="geheim"');
@@ -817,6 +818,13 @@ const motErkannt = {
   w: t => (t.w || 0) + t.e.reduce((s, e) => s + (e.c?.[0] === 'N' ? e.g : 0), 0) >= ziele().trink,
   t: (t, d) => { const b = basis(), l = b.meds.filter(m => !m.b && medAm(m, d, t)).flatMap(m => TZEIT.filter(([k]) => m.z[k]).map(([k]) => !!t.m[m.id]?.[k])); return l.length ? l.every(Boolean) : b.supps.length > 0 && b.supps.every(s => t.s[s.id]); },
 };
+// Rechtzeitig im Bett: Die Uhr kennt den Moment des Einschlafens, er steht beim Tag des Aufwachens. 30 Minuten Spielraum
+const BETT = '23:30', bettzeit = () => /^\d\d:\d\d$/.test(basis().mot?.bett ?? '') ? basis().mot.bett : BETT;
+motErkannt.n = (t, d) => {
+  const u = tagVon(plus(d, 1)).u, x = u?.ph?.find(p => p[2] > 0); if (!x || !u.phz) return false; const [h, m] = bettzeit().split(':').map(Number), soll = new Date(d + 'T00:00:00'); soll.setDate(soll.getDate() + (h < 12 ? 1 : 0)); soll.setHours(h, m, 0, 0);
+  const spaet = (u.phz + x[0]) - soll / 6e4; return spaet <= 30 && spaet > -360;
+};
+function motBett() { if (!mot()?.z.includes('n')) return; for (let i = 1; i < 4; i++) { const d = plus(heute(), -i), t = tagVon(d); if (!motHat(t, 'n') && motErkannt.n(t, d)) setzRoh(vor + 'tag-' + d, {...klon(t), ma: {...(t.ma ?? {}), n: 1}}, true); } }
 function motAuto(t, d) { const m = mot(); if (!m) return; const a = {...(t.ma ?? {})}; for (const k of m.z) if (motErkannt[k]) { if (motErkannt[k](t, d)) a[k] = 1; else delete a[k]; } if (Object.keys(a).length) t.ma = a; else delete t.ma; }
 // Alle Blätter dieses Profils, aufgeteilt auf fertige Pflanzen und die, die gerade wächst
 const blaetter = () => { let n = 0; for (const i in D) if (i.startsWith('tag-')) n += motAnzahl(D[i]); const jetzt = n ? (n - 1) % BLATT + 1 : 0; return {n, jetzt, fertig: (n - jetzt) / BLATT}; };
@@ -840,7 +848,7 @@ function motText(t, m, B) {
 function motKarte(d, t) {
   const b = basis(); if (!b.mot) return b.profil ? `<section class="motk"><div class="motb">${pflanze(14)}</div><div><h2>Small goals</h2><p>Choose what suits you. Your plant grows with every goal.</p><div class="knopfe"><button class="pri" data-a="mot">Choose</button><button class="textknopf" data-a="motnein">Not now</button></div></div></section>` : '';
   const m = mot(); if (!m?.z.length) return ''; const B = blaetter(), neu = motNeu?.n ?? 0;
-  const viel = m.z.length > 3, zl = m.z.map(k => `<label class="h"><input type="checkbox" data-a="motja" data-v="${k}" ${motHat(t, k) ? 'checked' : ''}><b>${MOT[k][0]}</b></label>`).join('');
+  const viel = m.z.length > 3, zl = m.z.map(k => `<label class="h"><input type="checkbox" data-a="motja" data-v="${k}" ${motHat(t, k) ? 'checked' : ''}><b>${MOT[k][0]}${k === 'n' ? `, ${bettzeit()}` : ''}</b></label>`).join('');
   return `<section class="motk haken"><button class="motb" data-a="mot" aria-label="Plant with ${B.jetzt} of ${BLATT} leaves. Change goals">${pflanze(B.jetzt, B.fertig, neu)}${motNeu?.alle ? `<span class="regen" aria-hidden="true">${[...Array(14)].map((_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i * 83) % 500}ms;--c:${BLUETE[i % 5]}"></i>`).join('')}</span>` : ''}</button><div><h2>Your goals</h2><p>${motText(t, m, B)}</p>${viel ? `<p>${m.z.filter(k => motHat(t, k)).length} of ${m.z.length} done</p></div><div class="motz">${zl}` : zl}</div></section>`;
 }
 const setzBasis = fn => { const b = klon(basis()); fn(b); return setze('basis', b); };
@@ -880,7 +888,7 @@ const A = {
   ekgneu(id) { ekgLaden(id, true); male(); }, uhrwerte: () => oeffne('uhrwerte'), ekg: id => oeffne('ekg', {id}), uhrgraf(k) { if (dlg.open) zu(); sicht.graf = k; sicht.tab = 'verlauf'; male(); $('#rolle').scrollTo(0, 0); },
   version() { if (NATIV || wiZeigen()) return; const t = Date.now(); tipps = [...tipps.filter(x => t - x < 3000), t]; if (tipps.length >= 5) { tipps = []; leg(LS + 'withingsan', 1); male(); toast("Withings watch is now visible in your profile."); } },
   mot: () => oeffne('mot'),
-  motok() { const z = $$('.motw:checked').map(e => e.value); if (!z.length) return toast("Please choose at least one goal."); if (!setzBasis(b => { b.mot = {an: true, z}; })) return; setzTag(() => {}, heute()); zu(); male(); },
+  motok() { const z = $$('.motw:checked').map(e => e.value); if (!z.length) return toast("Please choose at least one goal."); if (!setzBasis(b => { b.mot = {an: true, z, bett: wert('motbett') || BETT}; })) return; motBett(); setzTag(() => {}, heute()); zu(); male(); },
   motnein() { const da = !!basis().mot?.an; if (setzBasis(b => { b.mot = {...(b.mot ?? {}), an: false}; })) { if (dlg.open) zu(); male(); toast(da ? "Turned off. Your leaves stay saved." : "All right. You can find the goals in your profile at any time."); } },
   motja(k, el) { const an = el.checked; if (!an && tagVon(sicht.tag).ma?.[k]) { el.checked = true; return toast("The app recognised this from your entries."); } if (!setzTag(t => { const o = {...(t.mo ?? {})}; if (an) o[k] = 1; else delete o[k]; if (Object.keys(o).length) t.mo = o; else delete t.mo; })) el.checked = !an; },
   pin: () => oeffne('pin'), pinjetzt() { zu(); sperren(); },

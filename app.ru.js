@@ -348,7 +348,7 @@ async function wiHolen(tage = 14, laut, neu) {
     const r = await wiFrag(k, w, '/daten', {von: plus(heute(), 1 - tage), bis: heute()}, 40000, !!neu);
     if (r.fehler === 'zugang' && !neu) male(); if (!r.tage) return sag({zugang: neu ? "Withings не принимает код. Войдите в Withings ещё раз и скопируйте новый код." : "Withings отклонил доступ. Войдите заново для часов.", einrichtung: "На промежуточном сервере ещё нет CLIENT_ID и CLIENT_SECRET.", pause: "Withings временно не отвечает на запросы. Попробуйте через несколько минут."}[r.fehler] ?? "Withings не отвечает. Попробуйте чуть позже.");
     if (lies(k)) leg(k, {...lies(k), z: r.fehler?.length ? w.z : Date.now(), v: r.v ?? 1, ekg: r.ekg ?? null}); if (person().id !== pid) return true; if (Array.isArray(r.kurve) && r.kurve.length > 1 && r.kurve.every(x => Array.isArray(x) && x.every(Number.isFinite))) leg(PUK(), r.kurve.slice(-150));
-    const n = uhrWerte(r.tage ?? {}, true, NATIV && !!basis().uhr?.an); male(); if (laut) toast(r.fehler?.length ? `${n ? uhrFertig(n) + '. ' : ''}Часть данных ещё не пришла, попробуйте позже.` : n ? uhrFertig(n) : "Подключено, но у Withings нет данных за это время. Откройте приложение Withings, чтобы часы их передали."); return true;
+    const n = uhrWerte(r.tage ?? {}, true, NATIV && !!basis().uhr?.an); motBett(); male(); if (laut) toast(r.fehler?.length ? `${n ? uhrFertig(n) + '. ' : ''}Часть данных ещё не пришла, попробуйте позже.` : n ? uhrFertig(n) : "Подключено, но у Withings нет данных за это время. Откройте приложение Withings, чтобы часы их передали."); return true;
   } catch { return sag("Промежуточный сервер недоступен. Проверьте адрес и интернет."); } finally { uhrLaeuft = false; }
 }
 const wiAuto = () => { const w = withings(); if (w && !document.hidden && Date.now() - (w.z ?? 0) > 6e5 && Date.now() - (w.ab || 0) > 36e5) wiHolen(Math.min(90, Math.max(14, Math.ceil((Date.now() - (w.z ?? 0)) / 864e5) + 2))); }; // Withings bittet um höchstens einen Abruf alle 10 Minuten; nach längerer Pause wird die ganze Lücke geholt
@@ -363,6 +363,7 @@ const SYM = {mot: ['<path d="M12 20.500V11M12 13C12 8.500 9 6 4.500 6 4.500 10.5
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.23.0', '2026-12-28', "Вовремя в постель: укажите желаемое время, и утром часы сами отметят цель."],
   ['3.22.1', '2026-12-28', "Цели на день без ограничения и пять новых на выбор."],
   ['3.22.0', '2026-12-28', "Гораздо больше данных с часов: фазы сна, кривая пульса, тренировки, расстояние, этажи, активное время и дыхание."],
   ['3.21.1', '2026-12-28', "Кислород во сне: среднее за ночь, как в приложении Withings, и оценка сна."],
@@ -619,7 +620,7 @@ const FEN = {
   personweg({id}) { const p = personen().find(q => q.id === id), v = `p-${id}.`, n = Object.keys(R).filter(k => k.startsWith(v)); return p ? {t: "Удалить профиль?", h: `<p>${esc(p.name)}: будут удалены все данные: дней ${n.filter(k => k.startsWith(v + 'tag-')).length}, анализов ${n.filter(k => k.startsWith(v + 'blut-')).length}, добавки и цели. Отменить это нельзя.</p><button class="pri" data-a="personwegja" data-v="${id}">Удалить навсегда</button><button class="sek" data-a="zu">Отмена</button>`} : null; },
   mot() {
     const m = basis().mot, B = blaetter(), w = m?.an ? m.z ?? [] : nurWerte() ? ['r', 'b'] : ['f', 'w', 'b'];
-    return {t: "Цели и растение", h: `<div class="garten"><div>${pflanze(B.jetzt, B.fertig)}</div><p>${B.n ? `${B.jetzt} из ${BLATT} листьев. ${B.jetzt === BLATT ? "Оно цветёт! Следующая цель посадит новое." : "Потом оно зацветёт."}` : "Здесь уже есть семечко. Первая цель поможет ему прорасти."}</p></div>${B.fertig ? `<h3>Ваш сад</h3><div class="beet">${[...Array(Math.min(B.fertig, 24))].map((_, i) => pflanze(BLATT, B.fertig - 1 - i)).join('')}</div>` : ''}<h3>Какие цели вы хотите?</h3><p class="leise">Сколько хотите. Лучше небольшие, которые легко выполнить.</p><div>${Object.entries(MOT).filter(([, a]) => !(nurWerte() && a[1])).map(([k, a]) => `<label class="h"><input type="checkbox" class="motw" value="${k}" ${w.includes(k) ? 'checked' : ''}><b>${a[0]}</b></label>`).join('')}</div><p class="leise">Еду, напитки и таблетки приложение отмечает само, когда вы их вносите. Если пропустить день, растение просто подождёт. Оно никогда не теряет листья.</p><div class="knopfe"><button class="pri" data-a="motok">Сохранить</button>${m?.an ? "<button class=\"sek\" data-a=\"motnein\">Отключить<\/button>" : ''}</div>`};
+    return {t: "Цели и растение", h: `<div class="garten"><div>${pflanze(B.jetzt, B.fertig)}</div><p>${B.n ? `${B.jetzt} из ${BLATT} листьев. ${B.jetzt === BLATT ? "Оно цветёт! Следующая цель посадит новое." : "Потом оно зацветёт."}` : "Здесь уже есть семечко. Первая цель поможет ему прорасти."}</p></div>${B.fertig ? `<h3>Ваш сад</h3><div class="beet">${[...Array(Math.min(B.fertig, 24))].map((_, i) => pflanze(BLATT, B.fertig - 1 - i)).join('')}</div>` : ''}<h3>Какие цели вы хотите?</h3><p class="leise">Сколько хотите. Лучше небольшие, которые легко выполнить.</p><div>${Object.entries(MOT).filter(([, a]) => !(nurWerte() && a[1])).map(([k, a]) => `<label class="h"><input type="checkbox" class="motw" value="${k}" ${w.includes(k) ? 'checked' : ''}><b>${a[0]}</b></label>`).join('')}</div><div class="bettz"><label class="f">Во сколько вы хотите спать?<input type="time" id="motbett" value="${bettzeit()}"></label><p class="leise">${wiZeigen() ? "Если к этому времени часы определили, что вы спите, утром приложение отметит цель за прошлый вечер. Полчаса позже тоже засчитывается." : "Отметьте цель перед тем, как отложить телефон, или утром за предыдущий день."}</p></div><p class="leise">Еду, напитки и таблетки приложение отмечает само, когда вы их вносите. Если пропустить день, растение просто подождёт. Оно никогда не теряет листья.</p><div class="knopfe"><button class="pri" data-a="motok">Сохранить</button>${m?.an ? "<button class=\"sek\" data-a=\"motnein\">Отключить<\/button>" : ''}</div>`};
   },
   pin({code}) {
     const p = lies(PINK), f = (id, n) => feld(id, n, '', 'inputmode="numeric" maxlength="4" class="geheim"');
@@ -817,6 +818,13 @@ const motErkannt = {
   w: t => (t.w || 0) + t.e.reduce((s, e) => s + (e.c?.[0] === 'N' ? e.g : 0), 0) >= ziele().trink,
   t: (t, d) => { const b = basis(), l = b.meds.filter(m => !m.b && medAm(m, d, t)).flatMap(m => TZEIT.filter(([k]) => m.z[k]).map(([k]) => !!t.m[m.id]?.[k])); return l.length ? l.every(Boolean) : b.supps.length > 0 && b.supps.every(s => t.s[s.id]); },
 };
+// Rechtzeitig im Bett: Die Uhr kennt den Moment des Einschlafens, er steht beim Tag des Aufwachens. 30 Minuten Spielraum
+const BETT = '23:30', bettzeit = () => /^\d\d:\d\d$/.test(basis().mot?.bett ?? '') ? basis().mot.bett : BETT;
+motErkannt.n = (t, d) => {
+  const u = tagVon(plus(d, 1)).u, x = u?.ph?.find(p => p[2] > 0); if (!x || !u.phz) return false; const [h, m] = bettzeit().split(':').map(Number), soll = new Date(d + 'T00:00:00'); soll.setDate(soll.getDate() + (h < 12 ? 1 : 0)); soll.setHours(h, m, 0, 0);
+  const spaet = (u.phz + x[0]) - soll / 6e4; return spaet <= 30 && spaet > -360;
+};
+function motBett() { if (!mot()?.z.includes('n')) return; for (let i = 1; i < 4; i++) { const d = plus(heute(), -i), t = tagVon(d); if (!motHat(t, 'n') && motErkannt.n(t, d)) setzRoh(vor + 'tag-' + d, {...klon(t), ma: {...(t.ma ?? {}), n: 1}}, true); } }
 function motAuto(t, d) { const m = mot(); if (!m) return; const a = {...(t.ma ?? {})}; for (const k of m.z) if (motErkannt[k]) { if (motErkannt[k](t, d)) a[k] = 1; else delete a[k]; } if (Object.keys(a).length) t.ma = a; else delete t.ma; }
 // Alle Blätter dieses Profils, aufgeteilt auf fertige Pflanzen und die, die gerade wächst
 const blaetter = () => { let n = 0; for (const i in D) if (i.startsWith('tag-')) n += motAnzahl(D[i]); const jetzt = n ? (n - 1) % BLATT + 1 : 0; return {n, jetzt, fertig: (n - jetzt) / BLATT}; };
@@ -840,7 +848,7 @@ function motText(t, m, B) {
 function motKarte(d, t) {
   const b = basis(); if (!b.mot) return b.profil ? `<section class="motk"><div class="motb">${pflanze(14)}</div><div><h2>Маленькие цели</h2><p>Выберите то, что вам подходит. С каждой целью растёт ваше растение.</p><div class="knopfe"><button class="pri" data-a="mot">Выбрать</button><button class="textknopf" data-a="motnein">Не сейчас</button></div></div></section>` : '';
   const m = mot(); if (!m?.z.length) return ''; const B = blaetter(), neu = motNeu?.n ?? 0;
-  const viel = m.z.length > 3, zl = m.z.map(k => `<label class="h"><input type="checkbox" data-a="motja" data-v="${k}" ${motHat(t, k) ? 'checked' : ''}><b>${MOT[k][0]}</b></label>`).join('');
+  const viel = m.z.length > 3, zl = m.z.map(k => `<label class="h"><input type="checkbox" data-a="motja" data-v="${k}" ${motHat(t, k) ? 'checked' : ''}><b>${MOT[k][0]}${k === 'n' ? `, ${bettzeit()}` : ''}</b></label>`).join('');
   return `<section class="motk haken"><button class="motb" data-a="mot" aria-label="Растение: ${B.jetzt} из ${BLATT} листьев. Изменить цели">${pflanze(B.jetzt, B.fertig, neu)}${motNeu?.alle ? `<span class="regen" aria-hidden="true">${[...Array(14)].map((_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i * 83) % 500}ms;--c:${BLUETE[i % 5]}"></i>`).join('')}</span>` : ''}</button><div><h2>Ваши цели</h2><p>${motText(t, m, B)}</p>${viel ? `<p>Сделано: ${m.z.filter(k => motHat(t, k)).length} из ${m.z.length}</p></div><div class="motz">${zl}` : zl}</div></section>`;
 }
 const setzBasis = fn => { const b = klon(basis()); fn(b); return setze('basis', b); };
@@ -880,7 +888,7 @@ const A = {
   ekgneu(id) { ekgLaden(id, true); male(); }, uhrwerte: () => oeffne('uhrwerte'), ekg: id => oeffne('ekg', {id}), uhrgraf(k) { if (dlg.open) zu(); sicht.graf = k; sicht.tab = 'verlauf'; male(); $('#rolle').scrollTo(0, 0); },
   version() { if (NATIV || wiZeigen()) return; const t = Date.now(); tipps = [...tipps.filter(x => t - x < 3000), t]; if (tipps.length >= 5) { tipps = []; leg(LS + 'withingsan', 1); male(); toast("Часы Withings теперь видны в профиле."); } },
   mot: () => oeffne('mot'),
-  motok() { const z = $$('.motw:checked').map(e => e.value); if (!z.length) return toast("Выберите хотя бы одну цель."); if (!setzBasis(b => { b.mot = {an: true, z}; })) return; setzTag(() => {}, heute()); zu(); male(); },
+  motok() { const z = $$('.motw:checked').map(e => e.value); if (!z.length) return toast("Выберите хотя бы одну цель."); if (!setzBasis(b => { b.mot = {an: true, z, bett: wert('motbett') || BETT}; })) return; motBett(); setzTag(() => {}, heute()); zu(); male(); },
   motnein() { const da = !!basis().mot?.an; if (setzBasis(b => { b.mot = {...(b.mot ?? {}), an: false}; })) { if (dlg.open) zu(); male(); toast(da ? "Отключено. Ваши листья сохранены." : "Хорошо. Цели всегда можно найти в профиле."); } },
   motja(k, el) { const an = el.checked; if (!an && tagVon(sicht.tag).ma?.[k]) { el.checked = true; return toast("Приложение определило это по вашим записям."); } if (!setzTag(t => { const o = {...(t.mo ?? {})}; if (an) o[k] = 1; else delete o[k]; if (Object.keys(o).length) t.mo = o; else delete t.mo; })) el.checked = !an; },
   pin: () => oeffne('pin'), pinjetzt() { zu(); sperren(); },

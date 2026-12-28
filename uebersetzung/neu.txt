@@ -224,3 +224,7 @@ Tagesziele ohne Obergrenze~Daily goals without a limit, plus five new ones to ch
 Such dir aus, was zu dir passt.~Choose what suits you. Your plant grows with every goal.~Выберите то, что вам подходит. С каждой целью растёт ваше растение.
 So viele du magst.~As many as you like. Small ones you can manage are best.~Сколько хотите. Лучше небольшие, которые легко выполнить.
 {0} von {1} geschafft~{0} of {1} done~Сделано: {0} из {1}
+Rechtzeitig ins Bett: Stell~To bed on time: set your preferred time and the watch ticks off the goal in the morning by itself.~Вовремя в постель: укажите желаемое время, и утром часы сами отметят цель.
+Wann möchtest du schlafen?~When would you like to be asleep?~Во сколько вы хотите спать?
+Hat deine Uhr dich bis dahin~If your watch has detected you asleep by then, the app ticks off the goal the next morning for the evening before. Half an hour later still counts.~Если к этому времени часы определили, что вы спите, утром приложение отметит цель за прошлый вечер. Полчаса позже тоже засчитывается.
+Hak es einfach ab, bevor~Just tick it before you put your phone away, or the next morning on the day before.~Отметьте цель перед тем, как отложить телефон, или утром за предыдущий день.
