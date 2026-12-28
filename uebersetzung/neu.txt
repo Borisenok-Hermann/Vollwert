@@ -114,3 +114,44 @@ Der aktuelle Puls steht mit~The current heart rate is shown first in the watch c
 Schnitt {0}~average {0}~в среднем {0}
 Puls im Tagesschnitt~Daily average heart rate~Средний пульс за день
 PIN-Eingabe: Die Tasten~PIN entry: the keys now also respond if a window was still open when the app locked.~Ввод PIN: кнопки теперь работают, даже если при блокировке было открыто окно.
+Kleine Tagesziele zum Aussuchen: Mit~Small daily goals to choose from: your plant grows with every goal you reach.~Небольшие цели на день на выбор: с каждой достигнутой целью растёт ваше растение.
+=Gefrühstückt~Had breakfast~Завтрак съеден
+=Dreimal etwas gegessen~Ate three times~Поесть три раза
+=Zwischendurch etwas gegessen~Had a snack in between~Перекусить между делом
+=Obst oder Gemüse gegessen~Ate fruit or vegetables~Съесть фрукты или овощи
+=Genug getrunken~Drank enough~Выпить достаточно воды
+=Tabletten genommen~Took my tablets~Принять таблетки
+=Kurz draußen gewesen~Went outside for a bit~Немного побыть на улице
+=Eine Pause gemacht~Took a break~Сделать паузу
+=Etwas Schönes gemacht~Did something nice~Сделать что-то приятное
+Alles geschafft, und deine Pflanze~All done, and your plant is in bloom!~Всё сделано, и ваше растение цветёт!
+Alles geschafft. Schöner Tag!~All done. What a nice day!~Всё сделано. Отличный день!
+Ein neues Blatt. Weiter so!~A new leaf. Keep it up!~Новый лист. Так держать!
+{0} neue Blätter. Weiter so!~{0} new leaves. Keep it up!~Новых листьев: {0}. Так держать!
+Deine Pflanze wartet einfach~Your plant is simply waiting for you.~Ваше растение просто ждёт вас.
+Guten Morgen! Fang ruhig~Good morning! Feel free to start small.~Доброе утро! Можно начать с малого.
+Jedes Ziel lässt ein Blatt~Every goal grows a leaf.~Каждая цель даёт новый лист.
+Auch ein kleines Ziel zählt~Even a small goal still counts today.~Даже маленькая цель сегодня ещё считается.
+=Kleine Ziele~Small goals~Маленькие цели
+Such dir bis zu drei aus.~Choose up to three. Your plant grows with each one.~Выберите до трёх. С каждой растёт ваше растение.
+=Aussuchen~Choose~Выбрать
+=Nicht jetzt~Not now~Не сейчас
+Pflanze mit {0} von {1} Blättern~Plant with {0} of {1} leaves. Change goals~Растение: {0} из {1} листьев. Изменить цели
+=Deine Ziele~Your goals~Ваши цели
+=Ziele und Pflanze~Goals and plant~Цели и растение
+=1 Blatt~1 leaf~1 лист
+=Blätter~leaves~л.
+{0} von {1} Blättern.~{0} of {1} leaves. {2}~{0} из {1} листьев. {2}
+Sie blüht! Das nächste~It’s in bloom! The next goal plants a new one.~Оно цветёт! Следующая цель посадит новое.
+=Dann blüht sie.~Then it blooms.~Потом оно зацветёт.
+Hier steckt schon ein Samen.~There’s already a seed in here. Your first goal makes it sprout.~Здесь уже есть семечко. Первая цель поможет ему прорасти.
+=Dein Garten~Your garden~Ваш сад
+Welche Ziele möchtest du?~Which goals would you like?~Какие цели вы хотите?
+Bis zu drei. Lieber kleine~Up to three. Small ones you can manage are best.~До трёх. Лучше небольшие, которые легко выполнить.
+Essen, Trinken und Tabletten hakt~The app ticks off food, drinks and tablets by itself when you log them. If you skip a day, the plant simply waits. It never loses a leaf.~Еду, напитки и таблетки приложение отмечает само, когда вы их вносите. Если пропустить день, растение просто подождёт. Оно никогда не теряет листья.
+=Ausschalten~Turn off~Отключить
+Such dir mindestens ein Ziel~Please choose at least one goal.~Выберите хотя бы одну цель.
+Bitte höchstens drei Ziele~Please choose three goals at most.~Выберите не больше трёх целей.
+Ausgeschaltet. Deine Blätter~Turned off. Your leaves stay saved.~Отключено. Ваши листья сохранены.
+In Ordnung. Du findest die Ziele~All right. You can find the goals in your profile at any time.~Хорошо. Цели всегда можно найти в профиле.
+Das hat die App aus deinen~The app recognised this from your entries.~Приложение определило это по вашим записям.

@@ -252,7 +252,7 @@ S500000|Chocolate|20|4 squares
 S361000|Fruit gums|25|10 pieces
 K280100|Potato crisps|30|1 handful
 F850100|Banana chips|25|1 handful
-G995000|Nori sheets, roasted|3|1 sheet
+G995000|Nori sheets, roasted|3|1 leaf
 X9A3050|Breadsticks|15|3 sticks
 C532700|Rice cakes|15|2 pieces
 K290100|Potato crisps, reduced fat|30|1 handful
