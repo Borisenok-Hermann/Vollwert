@@ -299,3 +299,65 @@ Die PIN-Tasten geben~The PIN keys now give a small click you can feel in your fi
 Linsen und Linsensuppe, auch~Lentils and lentil soup, also found under “чечевица”.~Чечевица и чечевичный суп.
 Linsensuppe mit Hackfleisch und Sahne (~Lentil soup with minced beef and cream (чечевичный суп с фаршем).~Чечевичный суп с фаршем и сливками.
 Schwarzbrot in zwei Sorten, auch mit~Two kinds of dark rye bread, also found with чёрный хлеб.~Чёрный хлеб двух видов.
+Marcumar oder ein ähnlicher Gerinnungshemmer~Marcumar, warfarin or a similar blood thinner~Маркумар, варфарин или похожий препарат для разжижения крови
+Magensäureblocker, z. B. Pantoprazol~Stomach acid blocker, e.g. pantoprazole, omeprazole, esomeprazole~Препарат, снижающий кислотность желудка: пантопразол, омепразол, эзомепразол
+=Nimmt Magensäureblocker~Takes a stomach acid blocker~Принимает препарат, снижающий кислотность
+Du nimmst einen Magensäureblocker~You take a stomach acid blocker. Over a long time your body may absorb less vitamin B12, magnesium and iron. Ask your doctor whether these blood values should be checked. Do not stop the tablets on your own.~Вы принимаете препарат, снижающий кислотность. При длительном приёме витамин B12, магний и железо могут усваиваться хуже. Спросите врача, нужно ли проверить эти показатели крови. Не отменяйте таблетки сами.
+=Metformin~Metformin~Метформин
+=Nimmt Metformin~Takes metformin~Принимает метформин
+Du nimmst Metformin~You take metformin. Over a long time vitamin B12 can drop. Ask your doctor whether the value should be checked.~Вы принимаете метформин. При длительном приёме может снижаться витамин B12. Спросите врача, нужно ли проверить этот показатель.
+Schilddrüsentabletten, z. B. L-Thyroxin~Thyroid tablets, e.g. levothyroxine~Таблетки для щитовидной железы, например L-тироксин
+=Nimmt Schilddrüsentabletten~Takes thyroid tablets~Принимает таблетки для щитовидной железы
+Du nimmst Schilddrüsentabletten~You take thyroid tablets. Supplements with calcium, iron or magnesium can weaken their effect. Take them a few hours apart, as described in the package leaflet.~Вы принимаете таблетки для щитовидной железы. Препараты с кальцием, железом или магнием могут ослаблять их действие. Принимайте их с разницей в несколько часов, как указано в инструкции.
+=Kortison als Tabletten~Cortisone tablets~Кортизон в таблетках
+=Nimmt Kortison~Takes cortisone~Принимает кортизон
+Du nimmst Kortison. Über~You take cortisone. Over a longer time it can weaken the bones. Calcium and vitamin D are then especially important. Your doctor can tell you how much is right for you.~Вы принимаете кортизон. При длительном приёме он может ослаблять кости. Тогда особенно важны кальций и витамин D. Подходящее количество назовёт врач.
+Du nimmst Kortison. Das kann~You take cortisone. It can raise blood sugar.~Вы принимаете кортизон. Он может повышать сахар в крови.
+=Blutdruck- oder Entwässerungstabletten~Blood pressure or water tablets~Таблетки от давления или мочегонные
+=Nimmt Blutdruck- oder Entwässerungstabletten~Takes blood pressure or water tablets~Принимает таблетки от давления или мочегонные
+Du nimmst Blutdruck-~You take blood pressure or water tablets. Depending on the drug, potassium in the blood can become too low or too high. Take potassium supplements and salt substitutes containing potassium only after asking your doctor.~Вы принимаете таблетки от давления или мочегонные. В зависимости от препарата калий в крови может стать слишком низким или слишком высоким. Препараты калия и заменители соли с калием принимайте только после согласования с врачом.
+=Nierenkrankheit~Kidney disease~Болезнь почек
+=Diabetes~Diabetes~Диабет
+=Diabetes angegeben~Diabetes stated~Указан диабет
+Bei Diabetes legt~With diabetes your doctor sets your own target range. It may differ from the usual range.~При диабете врач определяет ваш личный целевой диапазон. Он может отличаться от обычного.
+Ballaststoffe lassen den~Fibre makes blood sugar rise more slowly after a meal.~Благодаря клетчатке сахар в крови после еды повышается медленнее.
+=Bluthochdruck~High blood pressure~Высокое давление
+=Bluthochdruck angegeben~High blood pressure stated~Указано высокое давление
+Bei Bluthochdruck lohnt~With high blood pressure it is especially worthwhile to stay below 6 g of salt a day.~При высоком давлении особенно важно есть меньше 6 г соли в день.
+=Schilddrüsenkrankheit~Thyroid disease~Болезнь щитовидной железы
+=Schilddrüsenkrankheit angegeben~Thyroid disease stated~Указана болезнь щитовидной железы
+Bei einer Schilddrüsenkrankheit~With a thyroid disease, a lot of iodine at once can be harmful. Take iodine tablets and seaweed only after asking your doctor.~При болезни щитовидной железы большое количество йода может навредить. Таблетки с йодом и водоросли принимайте только после согласования с врачом.
+=Osteoporose~Osteoporosis~Остеопороз
+=Osteoporose angegeben~Osteoporosis stated~Указан остеопороз
+Bei Osteoporose sind~With osteoporosis, calcium and vitamin D are especially important. Your doctor can tell you how much is right for you.~При остеопорозе особенно важны кальций и витамин D. Подходящее количество назовёт врач.
+=Gicht~Gout~Подагра
+=Gicht angegeben~Gout stated~Указана подагра
+Bei Gicht legt~With gout your doctor sets the target value. Offal, herring, mussels, beer and sugary soft drinks raise uric acid.~При подагре целевое значение определяет врач. Субпродукты, сельдь, мидии, пиво и сладкая газировка повышают мочевую кислоту.
+=Magen oder Darm operiert oder chronisch entzündet~Stomach or bowel surgery or chronic inflammation~Операция или хроническое воспаление желудка или кишечника
+Nach einer Operation an~After stomach or bowel surgery, or with chronic inflammation, less of this often reaches the body. The blood value then matters more than the amount eaten.~После операции на желудке или кишечнике или при хроническом воспалении организм часто усваивает этого меньше. Тогда показатель крови важнее съеденного количества.
+=Schluckbeschwerden~Difficulty swallowing~Трудности с глотанием
+=Schluckbeschwerden angegeben~Difficulty swallowing stated~Указаны трудности с глотанием
+=Allergien und Unverträglichkeiten~Allergies and intolerances~Аллергии и непереносимость
+=Laktose~Lactose~Лактоза
+=Laktoseintoleranz angegeben~Lactose intolerance stated~Указана непереносимость лактозы
+Ohne Milch kommt~Without milk, good sources of calcium are hard cheese, lactose-free milk, kale, broccoli and mineral water rich in calcium.~Без молока кальций хорошо дают твёрдый сыр, безлактозное молоко, кудрявая капуста, брокколи и минеральная вода с кальцием.
+=Milcheiweiß~Milk protein~Молочный белок
+=Milchallergie angegeben~Milk allergy stated~Указана аллергия на молоко
+Ohne Milchprodukte kommt~Without dairy, good sources of calcium are kale, broccoli, mineral water rich in calcium and plant drinks with added calcium.~Без молочных продуктов кальций хорошо дают кудрявая капуста, брокколи, минеральная вода с кальцием и растительные напитки с кальцием.
+Gluten (Zöliakie~Gluten (coeliac disease)~Глютен (целиакия)
+=Zöliakie angegeben~Coeliac disease stated~Указана целиакия
+=Nüsse oder Erdnüsse~Nuts or peanuts~Орехи или арахис
+=Nussallergie angegeben~Nut allergy stated~Указана аллергия на орехи
+=Fisch und Meeresfrüchte~Fish and seafood~Рыба и морепродукты
+=Allergie gegen Fisch und Meeresfrüchte angegeben~Allergy to fish and seafood stated~Указана аллергия на рыбу и морепродукты
+=Ei~Egg~Яйцо
+=Eiallergie angegeben~Egg allergy stated~Указана аллергия на яйца
+=Soja~Soya~Соя
+=Sojaallergie angegeben~Soya allergy stated~Указана аллергия на сою
+Tipp an, was auf dich~Tap what applies to you. The app then shows matching notes and leaves out unsuitable foods in its suggestions.~Отметьте, что относится к вам. Тогда приложение покажет подходящие подсказки и не будет предлагать неподходящие продукты.
+Die App kennt nicht jede~The app does not know every ingredient. With allergies, always check the package.~Приложение знает не все ингредиенты. При аллергии всегда проверяйте упаковку.
+Ausgewählt nach deinen~Chosen according to what you entered in your profile. With allergies, always check the ingredient list on the package.~Подобрано по данным вашего профиля. При аллергии всегда проверяйте состав на упаковке.
+Körperdaten: mehr~Body data: more medicines, illnesses and allergies to tick, with matching notes and suggestions.~Данные о теле: больше лекарств, болезней и аллергий для выбора, с подсказками и подходящими предложениями.
+=Medikamente~Medicines~Лекарства
+=Krankheiten~Illnesses~Болезни
+=(eigene Angaben)~(own entries)~(по собственным данным)

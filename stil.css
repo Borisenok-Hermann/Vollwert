@@ -158,3 +158,4 @@ body[data-tab=profil]{--l1:light-dark(#a35bff4d,#7a35e066);--l2:light-dark(#ff7f
 .bettz{display:none;margin-top:10px}dialog:has(.motw[value=n]:checked) .bettz{display:block}
 .abz{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:20px 12px;margin:10px 0 6px}.abz>div{display:grid;justify-items:center;align-content:start;text-align:center;gap:3px}.abz svg{width:84px}.abz b{line-height:1.25}.abz small{color:var(--mut);font-size:13px;line-height:1.35}.fort{display:block;width:84px;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:4px}.fort s{display:block;height:100%;border-radius:3px;background:var(--beet2)}
 .sik{background:linear-gradient(165deg,light-dark(#fff3d9f2,#ffcf6b2e),light-dark(#ffe7c2d9,#ffcf6b14));border-radius:28px;box-shadow:var(--kante);padding:16px 18px;margin-bottom:12px}.sik h2{margin:0}.sik p{margin:4px 0 10px}.sik .knopfe{margin:0}
+#ang label.h{padding:6px 0}
