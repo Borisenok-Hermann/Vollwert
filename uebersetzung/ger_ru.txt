@@ -51,3 +51,13 @@ Zphilaschnittlauch~Филадельфия с зелёным луком, слив
 Zphilajoghurt~Филадельфия с йогуртом, сливочный сыр
 Zphilalachs~Филадельфия с копчёным лососем и укропом, сливочный сыр
 Zphilamilka~Филадельфия Milka, шоколадная паста
+Zlinse~Чечевица варёная
+Zlinserot~Чечевица красная варёная
+Zlinsebutter~Чечевичная каша с маслом
+Zlinsesuppe~Чечевичный суп с овощами
+Zlinseeintopf~Чечевичная похлёбка с картофелем
+Zlinsebrat~Котлеты из чечевицы
+Zlinsedose~Чечевица консервированная
+Zlinsetrocken~Чечевица сухая
+Zlinserottrocken~Чечевица красная сухая
+Zlinsesuppefleisch~Чечевичный суп с мясом
