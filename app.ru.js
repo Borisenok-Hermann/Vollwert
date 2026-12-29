@@ -118,7 +118,7 @@ function suche(q, max = 40) {
   const ganz = norm(q).trim(), tr = [];
   for (const l of LM) { if (!w.every(t => l.s.includes(t)) && !(l.k && roh.length && roh.every(t => l.s.includes(t)))) continue;
     let p = l.n.length; const b = BEK[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
-    if (l.c.startsWith('Zlinse')) p -= 25; if (/^Z(S|phila|linse)/.test(l.c) && l.s.startsWith(roh[0] + ' ')) p -= l.c === 'Zphilaoriginal' ? 110 : 60;
+    if (/^Z(linse|brotschwarz)/.test(l.c)) p -= 25; if (/^Z(S|phila|linse)/.test(l.c) && l.s.startsWith(roh[0] + ' ')) p -= l.c === 'Zphilaoriginal' ? 110 : 60;
     if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^\p{L}0-9]/gu, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
 }
@@ -370,6 +370,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.25.4', '2026-12-29', "Чёрный хлеб двух видов."],
   ['3.25.3', '2026-12-29', "Чечевичный суп с фаршем и сливками."],
   ['3.25.2', '2026-12-29', "Чечевица и чечевичный суп."],
   ['3.25.1', '2026-12-29', "Кнопки PIN при нажатии дают лёгкий отклик, который чувствуется пальцем."],

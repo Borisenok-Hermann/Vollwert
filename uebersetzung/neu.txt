@@ -298,3 +298,4 @@ Erinnerung ausgeschaltet~Reminder turned off~Напоминание отключ
 Die PIN-Tasten geben~The PIN keys now give a small click you can feel in your finger.~Кнопки PIN при нажатии дают лёгкий отклик, который чувствуется пальцем.
 Linsen und Linsensuppe, auch~Lentils and lentil soup, also found under “чечевица”.~Чечевица и чечевичный суп.
 Linsensuppe mit Hackfleisch und Sahne (~Lentil soup with minced beef and cream (чечевичный суп с фаршем).~Чечевичный суп с фаршем и сливками.
+Schwarzbrot in zwei Sorten, auch mit~Two kinds of dark rye bread, also found with чёрный хлеб.~Чёрный хлеб двух видов.

@@ -308,3 +308,5 @@ Zlinsetrocken~Lentils, dry
 Zlinserottrocken~Red lentils, dry
 Zlinsesuppefleisch~Lentil soup with meat
 Zlinsesuppehack~Lentil soup with minced beef and cream
+Zbrotschwarz~Rye-wheat bread (dark bread)
+Zbrotschwarzvk~Dark wholegrain rye bread
