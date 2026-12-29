@@ -272,3 +272,26 @@ Hier sammeln sich deine Abzeichen.~Your badges will collect here. The first one 
 =Noch zu holen~Still to earn~Ещё можно получить
 Gezählt wird immer insgesamt~It always counts in total, never in a row. A badge you’ve earned is yours to keep.~Считается всегда общее количество, а не подряд. Полученный значок остаётся у вас.
 Abzeichen ansehen~View badges~Посмотреть значки
+Erinnerung an die Sicherung: Unter~Backup reminder: turn it on under History, then two taps are enough.~Напоминание о резервной копии: включите его в разделе «История», и хватит двух нажатий.
+=Jede Woche~Every week~Каждую неделю
+=Alle zwei Wochen~Every two weeks~Каждые две недели
+=Jeden Monat~Every month~Каждый месяц
+=Noch keine Sicherung~No backup yet~Копий ещё нет
+=Zuletzt gesichert: heute~Last backup: today~Последняя копия: сегодня
+=Zuletzt gesichert: gestern~Last backup: yesterday~Последняя копия: вчера
+Zuletzt gesichert: vor {0} Tagen~Last backup: {0} days ago~Последняя копия: {0} дн. назад
+Gesichert. Bis zum nächsten Mal!~Backed up. See you next time!~Сохранено. До следующего раза!
+=Gesichert~Backed up~Сохранено
+Regelmäßig erinnern~Remind me regularly~Напоминать регулярно
+Zeit für eine Sicherung~Time for a backup~Пора сделать копию
+Tippe auf „Jetzt sichern“ und~Tap “Back up now”, then “Save to Files”.~Нажмите «Сохранить сейчас», затем «Сохранить в Файлы».
+Die Datei landet bei deinen Downloads.~The file goes to your downloads.~Файл появится в загрузках.
+=Jetzt sichern~Back up now~Сохранить сейчас
+=Morgen~Tomorrow~Завтра
+=Erinnerung~Reminder~Напоминание
+An die Sicherung erinnern~Backup reminder~Напоминание о копии
+Ist es wieder so weit, steht~When it’s time, a reminder appears at the top of Today when you open the app. Then two taps are enough.~Когда придёт время, при открытии приложения вверху раздела «Сегодня» появится напоминание. Тогда хватит двух нажатий.
+=Erinnern~Remind me~Напоминать
+Heb die letzten zwei oder drei~Keep the last two or three files; you can delete older ones. In the Files app they’re best kept in iCloud Drive, so they’re still there on a new iPhone.~Храните последние два-три файла, старые можно удалить. В приложении «Файлы» лучше держать их в iCloud Drive, тогда они останутся и на новом iPhone.
+=Ich erinnere dich~I’ll remind you~Я напомню
+Erinnerung ausgeschaltet~Reminder turned off~Напоминание отключено
