@@ -370,6 +370,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.25.3', '2026-12-29', "Lentil soup with minced beef and cream (чечевичный суп с фаршем)."],
   ['3.25.2', '2026-12-29', "Lentils and lentil soup, also found under “чечевица”."],
   ['3.25.1', '2026-12-29', "The PIN keys now give a small click you can feel in your finger."],
   ['3.25.0', '2026-12-29', "Backup reminder: turn it on under History, then two taps are enough."],

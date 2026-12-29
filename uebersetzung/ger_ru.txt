@@ -61,3 +61,4 @@ Zlinsedose~Чечевица консервированная
 Zlinsetrocken~Чечевица сухая
 Zlinserottrocken~Чечевица красная сухая
 Zlinsesuppefleisch~Чечевичный суп с мясом
+Zlinsesuppehack~Чечевичный суп с фаршем и сливками

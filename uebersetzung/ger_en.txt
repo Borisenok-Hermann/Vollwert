@@ -307,3 +307,4 @@ Zlinsedose~Canned lentils, drained
 Zlinsetrocken~Lentils, dry
 Zlinserottrocken~Red lentils, dry
 Zlinsesuppefleisch~Lentil soup with meat
+Zlinsesuppehack~Lentil soup with minced beef and cream

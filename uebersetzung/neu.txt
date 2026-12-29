@@ -297,3 +297,4 @@ Heb die letzten zwei oder drei~Keep the last two or three files; you can delete 
 Erinnerung ausgeschaltet~Reminder turned off~Напоминание отключено
 Die PIN-Tasten geben~The PIN keys now give a small click you can feel in your finger.~Кнопки PIN при нажатии дают лёгкий отклик, который чувствуется пальцем.
 Linsen und Linsensuppe, auch~Lentils and lentil soup, also found under “чечевица”.~Чечевица и чечевичный суп.
+Linsensuppe mit Hackfleisch und Sahne (~Lentil soup with minced beef and cream (чечевичный суп с фаршем).~Чечевичный суп с фаршем и сливками.
