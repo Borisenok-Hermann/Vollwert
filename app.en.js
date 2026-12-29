@@ -370,6 +370,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.25.1', '2026-12-29', "The PIN keys now give a small click you can feel in your finger."],
   ['3.25.0', '2026-12-29', "Backup reminder: turn it on under History, then two taps are enough."],
   ['3.24.0', '2026-12-28', "Collect badges: 17 little medals for leaves, drinking, sleep and more."],
   ['3.23.0', '2026-12-28', "To bed on time: set your preferred time and the watch ticks off the goal in the morning by itself."],
@@ -1023,12 +1024,16 @@ let pinEin = '', pinTakt = 0, pinNot = false, pinPrueft = false;
 function sperren() {
   if (!PINGEHT || !lies(PINK) || $('#sperre')) return; pinEin = ''; pinNot = false; document.activeElement?.blur?.(); pinZeit(null); document.documentElement.classList.add('gesperrt'); if (dlg.open) { if (F?.name === 'scan') zu(); else { dlgRuht = true; dlg.close(); } }
   const el = document.createElement('div'); el.id = 'sperre'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', "Enter PIN"); document.body.append(el); pinBild();
-  el.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (b?.dataset.t) pinTaste(b.dataset.t); });
+  el.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('button, input[switch]'); if (b?.dataset.t) { if (b.matches('input')) ruettel(12); pinTaste(b.dataset.t); } });
 }
 function entsperren() { clearInterval(pinTakt); pinTakt = 0; $('#sperre')?.remove(); document.documentElement.classList.remove('gesperrt'); pinZeit(Date.now()); if (dlgRuht) { dlgRuht = false; if (F && !dlg.open) dlg.showModal(); } }
+// Safari kennt keine Vibration. Der iPhone-Klick kommt nur, wenn der Finger einen echten Schalter trifft (ab iOS 17.4, seit 26.5 nicht mehr per Skript).
+// Deshalb ist jede Taste die Beschriftung eines unsichtbaren Schalters. Android vibriert über navigator.vibrate.
+const pinKnopf = (t, aus, text = t, zusatz = '') => `<label class="taste ${zusatz}"><input type="checkbox" switch data-t="${t}" ${text === t ? '' : "aria-label=\"Delete last digit\""} ${aus ? 'disabled' : ''}><span aria-hidden="${text !== t}">${text}</span></label>`;
+const ruettel = m => { try { navigator.vibrate?.(m); } catch {} };
 function pinBild(text = '', falsch) {
   const el = $('#sperre'); if (!el) return; const w = pinWarten(); if (w && !pinTakt) pinTakt = setInterval(() => { if (!pinWarten()) { clearInterval(pinTakt); pinTakt = 0; pinBild(); } else { const m = $('#pmeld'); if (m) m.textContent = pinWarteText(); } }, 1000);
-  el.innerHTML = `<div><img src="glas-192.png" alt="" width="72" height="72"><h1>Vitamika</h1>${pinNot ? `<p id="pmeld" role="status">${w ? pinWarteText() : text || "Enter your emergency code. This turns the PIN off."}</p><input id="pnot" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Emergency code" placeholder="1234 5678"><button class="pri" data-t="ok" ${w ? 'disabled' : ''}>Unlock</button><button class="textknopf" data-t="pin">Back to PIN</button><p class="leise">Forgot the code too? Then only a backup helps: delete the app, add it again and restore the backup.</p>` : `<p id="pmeld" role="status">${w ? pinWarteText() : text || "Enter PIN"}</p><div class="punkte ${falsch ? 'falsch' : ''}" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < pinEin.length ? 'voll' : ''}"></i>`).join('')}</div><div class="tasten">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-t="${n}" ${w ? 'disabled' : ''}>${n}</button>`).join('')}<button class="klein" data-t="not">Forgot PIN</button><button data-t="0" ${w ? 'disabled' : ''}>0</button><button class="klein" data-t="weg" aria-label="Delete last digit">⌫</button></div>`}</div>`;
+  el.innerHTML = `<div><img src="glas-192.png" alt="" width="72" height="72"><h1>Vitamika</h1>${pinNot ? `<p id="pmeld" role="status">${w ? pinWarteText() : text || "Enter your emergency code. This turns the PIN off."}</p><input id="pnot" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Emergency code" placeholder="1234 5678"><button class="pri" data-t="ok" ${w ? 'disabled' : ''}>Unlock</button><button class="textknopf" data-t="pin">Back to PIN</button><p class="leise">Forgot the code too? Then only a backup helps: delete the app, add it again and restore the backup.</p>` : `<p id="pmeld" role="status">${w ? pinWarteText() : text || "Enter PIN"}</p><div class="punkte ${falsch ? 'falsch' : ''}" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < pinEin.length ? 'voll' : ''}"></i>`).join('')}</div><div class="tasten">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => pinKnopf(n, w)).join('')}<button class="klein" data-t="not">Forgot PIN</button>${pinKnopf(0, w)}${pinKnopf('weg', false, '⌫', 'klein')}</div>`}</div>`;
 }
 const pinPunkte = () => $$('#sperre .punkte i').forEach((i, n) => i.classList.toggle('voll', n < pinEin.length));
 async function pinTaste(t) {
@@ -1037,7 +1042,7 @@ async function pinTaste(t) {
   if (t === 'ok') { const v = wert('pnot').replace(/\D/g, ''); if (v.length !== 8) return pinBild("The emergency code has 8 digits."); const ok = await pinPruefe(v, 'n'); if (!ok) return pinBild("The emergency code is wrong."); leg(PINK, null); entsperren(); male(); return toast("PIN turned off. You can set a new one in your profile."); }
   if (t === 'weg') { pinEin = pinEin.slice(0, -1); return pinPunkte(); }
   if (pinWarten() || pinEin.length > 3) return; pinEin += t; pinPunkte(); if (pinEin.length < 4) return;
-  const ok = await pinPruefe(pinEin); pinEin = ''; if (ok) entsperren(); else pinBild("Wrong PIN.", true);
+  const ok = await pinPruefe(pinEin); pinEin = ''; if (ok) entsperren(); else { ruettel([50, 70, 50]); pinBild("Wrong PIN.", true); }
 }
 if (PINGEHT) {
   // Neuladen, etwa nach einem Update, fragt nicht noch einmal. Nach dem Schließen der App schon.

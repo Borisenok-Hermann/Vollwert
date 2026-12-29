@@ -370,6 +370,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.25.1', '2026-12-29', "Кнопки PIN при нажатии дают лёгкий отклик, который чувствуется пальцем."],
   ['3.25.0', '2026-12-29', "Напоминание о резервной копии: включите его в разделе «История», и хватит двух нажатий."],
   ['3.24.0', '2026-12-28', "Собирайте значки: 17 маленьких медалей за листья, воду, сон и другое."],
   ['3.23.0', '2026-12-28', "Вовремя в постель: укажите желаемое время, и утром часы сами отметят цель."],
@@ -1023,12 +1024,16 @@ let pinEin = '', pinTakt = 0, pinNot = false, pinPrueft = false;
 function sperren() {
   if (!PINGEHT || !lies(PINK) || $('#sperre')) return; pinEin = ''; pinNot = false; document.activeElement?.blur?.(); pinZeit(null); document.documentElement.classList.add('gesperrt'); if (dlg.open) { if (F?.name === 'scan') zu(); else { dlgRuht = true; dlg.close(); } }
   const el = document.createElement('div'); el.id = 'sperre'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', "Введите PIN"); document.body.append(el); pinBild();
-  el.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (b?.dataset.t) pinTaste(b.dataset.t); });
+  el.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('button, input[switch]'); if (b?.dataset.t) { if (b.matches('input')) ruettel(12); pinTaste(b.dataset.t); } });
 }
 function entsperren() { clearInterval(pinTakt); pinTakt = 0; $('#sperre')?.remove(); document.documentElement.classList.remove('gesperrt'); pinZeit(Date.now()); if (dlgRuht) { dlgRuht = false; if (F && !dlg.open) dlg.showModal(); } }
+// Safari kennt keine Vibration. Der iPhone-Klick kommt nur, wenn der Finger einen echten Schalter trifft (ab iOS 17.4, seit 26.5 nicht mehr per Skript).
+// Deshalb ist jede Taste die Beschriftung eines unsichtbaren Schalters. Android vibriert über navigator.vibrate.
+const pinKnopf = (t, aus, text = t, zusatz = '') => `<label class="taste ${zusatz}"><input type="checkbox" switch data-t="${t}" ${text === t ? '' : "aria-label=\"Удалить последнюю цифру\""} ${aus ? 'disabled' : ''}><span aria-hidden="${text !== t}">${text}</span></label>`;
+const ruettel = m => { try { navigator.vibrate?.(m); } catch {} };
 function pinBild(text = '', falsch) {
   const el = $('#sperre'); if (!el) return; const w = pinWarten(); if (w && !pinTakt) pinTakt = setInterval(() => { if (!pinWarten()) { clearInterval(pinTakt); pinTakt = 0; pinBild(); } else { const m = $('#pmeld'); if (m) m.textContent = pinWarteText(); } }, 1000);
-  el.innerHTML = `<div><img src="glas-192.png" alt="" width="72" height="72"><h1>Vitamika</h1>${pinNot ? `<p id="pmeld" role="status">${w ? pinWarteText() : text || "Введите аварийный код. После этого PIN будет отключён."}</p><input id="pnot" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Аварийный код" placeholder="1234 5678"><button class="pri" data-t="ok" ${w ? 'disabled' : ''}>Разблокировать</button><button class="textknopf" data-t="pin">Назад к PIN</button><p class="leise">Забыли и код? Тогда поможет только резервная копия: удалите приложение, добавьте его снова и загрузите копию.</p>` : `<p id="pmeld" role="status">${w ? pinWarteText() : text || "Введите PIN"}</p><div class="punkte ${falsch ? 'falsch' : ''}" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < pinEin.length ? 'voll' : ''}"></i>`).join('')}</div><div class="tasten">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-t="${n}" ${w ? 'disabled' : ''}>${n}</button>`).join('')}<button class="klein" data-t="not">Забыли PIN</button><button data-t="0" ${w ? 'disabled' : ''}>0</button><button class="klein" data-t="weg" aria-label="Удалить последнюю цифру">⌫</button></div>`}</div>`;
+  el.innerHTML = `<div><img src="glas-192.png" alt="" width="72" height="72"><h1>Vitamika</h1>${pinNot ? `<p id="pmeld" role="status">${w ? pinWarteText() : text || "Введите аварийный код. После этого PIN будет отключён."}</p><input id="pnot" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Аварийный код" placeholder="1234 5678"><button class="pri" data-t="ok" ${w ? 'disabled' : ''}>Разблокировать</button><button class="textknopf" data-t="pin">Назад к PIN</button><p class="leise">Забыли и код? Тогда поможет только резервная копия: удалите приложение, добавьте его снова и загрузите копию.</p>` : `<p id="pmeld" role="status">${w ? pinWarteText() : text || "Введите PIN"}</p><div class="punkte ${falsch ? 'falsch' : ''}" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < pinEin.length ? 'voll' : ''}"></i>`).join('')}</div><div class="tasten">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => pinKnopf(n, w)).join('')}<button class="klein" data-t="not">Забыли PIN</button>${pinKnopf(0, w)}${pinKnopf('weg', false, '⌫', 'klein')}</div>`}</div>`;
 }
 const pinPunkte = () => $$('#sperre .punkte i').forEach((i, n) => i.classList.toggle('voll', n < pinEin.length));
 async function pinTaste(t) {
@@ -1037,7 +1042,7 @@ async function pinTaste(t) {
   if (t === 'ok') { const v = wert('pnot').replace(/\D/g, ''); if (v.length !== 8) return pinBild("В аварийном коде 8 цифр."); const ok = await pinPruefe(v, 'n'); if (!ok) return pinBild("Аварийный код неверный."); leg(PINK, null); entsperren(); male(); return toast("PIN отключён. Новый можно задать в профиле."); }
   if (t === 'weg') { pinEin = pinEin.slice(0, -1); return pinPunkte(); }
   if (pinWarten() || pinEin.length > 3) return; pinEin += t; pinPunkte(); if (pinEin.length < 4) return;
-  const ok = await pinPruefe(pinEin); pinEin = ''; if (ok) entsperren(); else pinBild("Неверный PIN.", true);
+  const ok = await pinPruefe(pinEin); pinEin = ''; if (ok) entsperren(); else { ruettel([50, 70, 50]); pinBild("Неверный PIN.", true); }
 }
 if (PINGEHT) {
   // Neuladen, etwa nach einem Update, fragt nicht noch einmal. Nach dem Schließen der App schon.
