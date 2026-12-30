@@ -361,3 +361,4 @@ Körperdaten: mehr~Body data: more medicines, illnesses and allergies to tick, w
 =Medikamente~Medicines~Лекарства
 =Krankheiten~Illnesses~Болезни
 =(eigene Angaben)~(own entries)~(по собственным данным)
+Mini-Schoko-Spekulatius-Nüsse von~Mini chocolate speculoos nuts from i.p.a. sweets.~Мини-пряники спекулос в шоколаде от i.p.a. sweets.
