@@ -311,3 +311,5 @@ Zlinsesuppehack~Lentil soup with minced beef and cream
 Zbrotschwarz~Rye-wheat bread (dark bread)
 Zbrotschwarzvk~Dark wholegrain rye bread
 ZSspeknuss~Mini chocolate speculoos nuts (i.p.a. sweets)
+Zhefisch~Hwe, Korean fish salad
+Zhefleisch~Hwe, Korean beef salad

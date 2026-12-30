@@ -65,3 +65,5 @@ Zlinsesuppehack~Чечевичный суп с фаршем и сливками
 Zbrotschwarz~Чёрный хлеб (ржано-пшеничный)
 Zbrotschwarzvk~Чёрный хлеб цельнозерновой
 ZSspeknuss~Мини-пряники спекулос в шоколаде (i.p.a. sweets)
+Zhefisch~Салат хе из рыбы
+Zhefleisch~Салат хе из мяса
