@@ -149,7 +149,7 @@ Vom Foto gelesen. Vergleiche~Read from the photo. Compare each number with the �
 Vergleiche die Werte kurz~Briefly compare the values with the package. They come from volunteers.~Быстро сверьте данные с упаковкой. Их вносят добровольцы.
 Dieses Produkt ist noch~This product is not known yet. Scan the nutrition table or enter the values; they will be there for the next scan.~Этот продукт пока неизвестен. Отсканируйте таблицу или впишите значения, при следующем сканировании они уже будут.
 Übliche Portion in g~Usual serving in g~Обычная порция в g
-Werte je 100 g von~Copy the values per 100 g from the package. Empty fields count as unknown.~Перепишите значения на 100 g с упаковки. Пустые поля считаются неизвестными.
+Werte je 100 g von~Copy the values per 100 g from the package. The app estimates empty vitamins from a similar food, you will see that in the next step.~Перепишите значения на 100 g с упаковки. Пустые витамины приложение оценит по похожему продукту, это видно на следующем шаге.
 Du findest es danach~You will then find it at the very top when adding food.~Потом он будет в самом верху при добавлении еды.
 Der Bericht enthält~The report contains health data. Send it only to people you trust.~В отчёте есть данные о здоровье. Отправляйте его только тем, кому доверяете.
 {0}Weiterleiten~{0}Share~{0}Отправить

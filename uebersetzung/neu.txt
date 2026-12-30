@@ -363,3 +363,19 @@ Körperdaten: mehr~Body data: more medicines, illnesses and allergies to tick, w
 =(eigene Angaben)~(own entries)~(по собственным данным)
 Mini-Schoko-Spekulatius-Nüsse von~Mini chocolate speculoos nuts from i.p.a. sweets.~Мини-пряники спекулос в шоколаде от i.p.a. sweets.
 Salat He aus Fisch~Hwe salad with fish and with beef (хе).~Салат хе из рыбы и из мяса.
+=geschätzt~estimated~оценка
+=geschätzt nach einem ähnlichen Lebensmittel~estimated from a similar food~оценка по похожему продукту
+=Vitamine geschätzt~Vitamins estimated~Витамины оценены
+nach „{0}“. Die Werte von der Packung~based on “{0}”. The values from the package stay unchanged.~по продукту «{0}». Данные с упаковки не меняются.
+=Vitamine fehlen.~Vitamins are missing.~Витамины не указаны.
+Sie stehen meist nicht auf~They are usually not on the package. The app can estimate them from a similar food.~Обычно их нет на упаковке. Приложение может оценить их по похожему продукту.
+=Ähnliches Lebensmittel suchen~Search for a similar food~Найти похожий продукт
+z. B. Nussmischung~e.g. mixed nuts~например, смесь орехов
+=Vorlage ändern~Change template~Выбрать другой
+=Vitamine schätzen~Estimate vitamins~Оценить витамины
+=Nicht schätzen~Do not estimate~Не оценивать
+=Gewählt~Selected~Выбрано
+Gib ein, was dem Produkt~Type what is most similar to the product.~Введите, на что продукт похож больше всего.
+=Nichts gefunden.~Nothing found.~Ничего не найдено.
+Gescannte Packungen: Fehlende~Scanned packages: missing vitamins and minerals are estimated from a similar food. Also new: mixed nuts.~Отсканированные упаковки: недостающие витамины и минералы оцениваются по похожему продукту. Также новое: смесь орехов.
+Bei gescannten Packungen sind Vitamine~For scanned packages some vitamins and minerals are estimated.~Для отсканированных упаковок витамины и минералы частично оценены.

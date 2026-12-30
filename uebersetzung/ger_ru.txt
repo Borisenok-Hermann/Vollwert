@@ -67,3 +67,4 @@ Zbrotschwarzvk~Чёрный хлеб цельнозерновой
 ZSspeknuss~Мини-пряники спекулос в шоколаде (i.p.a. sweets)
 Zhefisch~Салат хе из рыбы
 Zhefleisch~Салат хе из мяса
+Znussmix~Смесь орехов, без соли
