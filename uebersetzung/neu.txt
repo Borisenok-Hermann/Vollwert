@@ -379,3 +379,12 @@ Gib ein, was dem Produkt~Type what is most similar to the product.~Введит�
 =Nichts gefunden.~Nothing found.~Ничего не найдено.
 Gescannte Packungen: Fehlende~Scanned packages: missing vitamins and minerals are estimated from a similar food. Also new: mixed nuts.~Отсканированные упаковки: недостающие витамины и минералы оцениваются по похожему продукту. Также новое: смесь орехов.
 Bei gescannten Packungen sind Vitamine~For scanned packages some vitamins and minerals are estimated.~Для отсканированных упаковок витамины и минералы частично оценены.
+=Ziel erreicht~Goal reached~Цель достигнута
+=Eigenes Kalorienziel am Tag~Your own daily calorie goal~Своя цель по калориям на день
+leer: {0} kcal~empty: {0} kcal, calculated~пусто: {0} kcal, по расчёту
+leer: wird~empty: calculated~пусто: рассчитывается
+Zum Beispiel, wenn deine Praxis~For example, if your doctor gave you a number.~Например, если врач назвал вам число.
+Bitte das Kalorienziel~Please check the calorie goal.~Проверьте цель по калориям.
+Das ist weniger, als dein Körper~That is less than your body needs at rest. Please choose a higher number or leave the field empty.~Это меньше, чем нужно организму в покое. Выберите число больше или оставьте поле пустым.
+=Kalorien, eigenes Ziel~Calories, own goal~Калории, своя цель
+Eigenes Kalorienziel in den~Your own calorie goal in body data. When gaining weight it now says “Goal reached”.~Своя цель по калориям в данных о теле. При наборе веса теперь показывается «Цель достигнута».
