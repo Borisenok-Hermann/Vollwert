@@ -393,3 +393,6 @@ Eigenes Kalorienziel in den~Your own calorie goal in body data. When gaining wei
 Ein Strich heißt~A dash means there is no data.~Прочерк означает, что данных нет.
 Lebensmittel: „Alle~Foods: “All nutrients” now shows every vitamin and mineral, even small amounts.~Продукты: «Все питательные вещества» теперь показывает каждый витамин и минерал, даже в малых количествах.
 {0}{1} % vom Tag~{0}{1}% of the day~{0}{1} % от дня
+=Eine Portion weniger~One portion less~На одну порцию меньше
+=Eine Portion mehr~One portion more~На одну порцию больше
+Portionen zählen mit~Count portions with minus and plus, for example 3 chocolates. The title of tall windows stays below the clock.~Порции считаются кнопками минус и плюс, например 3 конфеты. Заголовок высоких окон больше не заходит под часы.
