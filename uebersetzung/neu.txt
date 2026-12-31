@@ -388,3 +388,8 @@ Bitte das Kalorienziel~Please check the calorie goal.~Проверьте цел�
 Das ist weniger, als dein Körper~That is less than your body needs at rest. Please choose a higher number or leave the field empty.~Это меньше, чем нужно организму в покое. Выберите число больше или оставьте поле пустым.
 =Kalorien, eigenes Ziel~Calories, own goal~Калории, своя цель
 Eigenes Kalorienziel in den~Your own calorie goal in body data. When gaining weight it now says “Goal reached”.~Своя цель по калориям в данных о теле. При наборе веса теперь показывается «Цель достигнута».
+=Alle Nährwerte~All nutrients~Все питательные вещества
+=geschätzt,~estimated,~оценка,
+Ein Strich heißt~A dash means there is no data.~Прочерк означает, что данных нет.
+Lebensmittel: „Alle~Foods: “All nutrients” now shows every vitamin and mineral, even small amounts.~Продукты: «Все питательные вещества» теперь показывает каждый витамин и минерал, даже в малых количествах.
+{0}{1} % vom Tag~{0}{1}% of the day~{0}{1} % от дня
