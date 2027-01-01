@@ -88,15 +88,32 @@ async function verbinde() {
 let FELD = [], LM = [], NACH = {};
 const BEK = Object.fromEntries(BEKANNT.map(b => [b.c, b]));
 const ROHC = Object.fromEntries(ROH.map(r => [r.c, {...r, n: SPR === 'ru' ? r.ru : SPR === 'en' ? r.en : r.de}]));
+// Doppelte Einträge: Die Suche zeigt nur den rechten. Der linke bleibt geladen, damit alte Einträge im Tagebuch stimmen
+const DOPPELT = Object.fromEntries('N630200:Zteem N630300:Zteemz N630600:Zteez X518543:Zratatouille Y173113:V531182 D702000:Zbaklava X5A8000:G710132 Y135432:U131172 X5A1040:Zlinsebrat Y8A5020:Zpannacotta X462513:Zlinsesuppe X203460:Zgriechsalat B271000:Zbrotschwarz B122000:Zbrotschwarzvk H725100:Zlinsetrocken H730000:Zlinserottrocken H730132:Zlinse H730032:Zlinserot'.split(' ').map(x => x.split(':')));
+const statt = c => NACH[DOPPELT[c]] ? DOPPELT[c] : c;
+// Einheitliche Schreibweise für Namen aus der Datenbank
+const schreib = n => n.replace(/^Schwarztee \(Getränk\)/, 'Schwarzer' + ' Tee').replace(/^Grüntee \(Getränk\)/, 'Grüner' + ' Tee').replace('Roibusch-/Rooibos-/Rotbusch-Tee', 'Rooibostee').replace(' (Getränk)', '').replace(/Broccoli/g, 'Brokkoli').replace(/broccoli/g, 'brokkoli').replace('Pannacotta', 'Panna cotta');
+// Tiefgefroren neben frisch und gemischtes Hack in zwei Reihenfolgen: gleich zubereitet und fast gleiche Werte, dann reicht ein Eintrag
+function findeDoppelte() {
+  const nach = {}, ik = FELD.indexOf('kcal') + 2; for (const l of LM) nach[l.n] = l;
+  for (const l of LM) {
+    if (BEK[l.c] || ROHC[l.c] || l.k) continue;
+    const frei = l.n.replace(/^Schwein\/Rind, Hack/, 'Rind/Schwein, Hack'), na = [frei, frei.replace(/,? tiefgefroren$/, ' roh'), frei.replace(/,? tiefgefroren$/, ', roh'), frei.replace(/,? tiefgefroren, /, ', '), frei.replace(/,? tiefgefroren, /, ' ')];
+    const n = na.map(x => nach[x]).find(x => x && x !== l && Math.abs(x.r[ik] - l.r[ik]) <= Math.max(10, x.r[ik] * .15)); if (n) DOPPELT[l.c] ??= n.c;
+  }
+  for (const a in DOPPELT) while (DOPPELT[DOPPELT[a]]) DOPPELT[a] = DOPPELT[DOPPELT[a]];
+  for (const [a, b] of Object.entries(DOPPELT)) if (!/tiefgefroren/.test(NACH[a]?.n) && NACH[a] && NACH[b]) { NACH[b].s += ' ' + NACH[a].s; NACH[b].auch = NACH[a].s; }
+}
 async function ladeLebensmittel() {
   const r = await fetch('lebensmittel.csv'); if (!r.ok) throw 0;
   let t = '';
   if (r.body?.getReader) { const l = r.body.getReader(), dec = new TextDecoder(); let n = 0; for (;;) { const {done, value} = await l.read(); if (done) break; n += value.length; t += dec.decode(value, {stream: true}); const e = $('#lade'); if (e) e.textContent = Math.round(n / 1024); } } else t = await r.text();
   const zeilen = t.trim().split('\n'); FELD = zeilen[0].split(';').slice(2);
   const teile = s => { if (!s.includes('"')) return s.split(';'); const o = []; let f = '', q = false; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '"') { if (q && s[i + 1] === '"') { f += c; i++; } else q = !q; } else if (c === ';' && !q) { o.push(f); f = ''; } else f += c; } o.push(f); return o; };
-  LM = zeilen.slice(1).map(s => { const a = teile(s), o = {c: a[0], n: a[1], r: a, s: norm(a[1] + ' ' + (BEK[a[0]]?.n ?? ''))}; NACH[o.c] = o; return o; });
+  LM = zeilen.slice(1).map(s => { const a = teile(s), n = schreib(a[1]), o = {c: a[0], n, r: a, s: norm(n + ' ' + (BEK[a[0]]?.n ?? '') + (n === a[1] ? '' : ' ' + a[1]))}; NACH[o.c] = o; return o; });
   // Gerichte: aus Rezepten berechnet. Fehlt die Datei, läuft die App ohne sie weiter.
   try { const g = await fetch('gerichte.csv'); if (g.ok) (await g.text()).trim().split('\n').slice(1).forEach(s => { const a = teile(s), o = {c: a[0], n: a[1], r: ['', '', ...a.slice(8)], s: norm([a[1], a[2], a[3]].join(' ')), t: norm(a[1] + ', ' + a[2]), o: a[2], k: a[4], p: [+a[5], a[6]], z: a[7]}; LM.push(o); NACH[o.c] = o; }); } catch {}
+  findeDoppelte();
   // Andere Sprache: Namen austauschen, der deutsche Name bleibt für Suche und Portionen erhalten
   for (const r of ROH) if (NACH[r.c]) NACH[r.c].s += ' ' + norm(`${r.de} ${r.en} ${r.ru}`); for (const t of RUS.split(';')) { const [c, n] = t.split(':'); if (NACH[c]) NACH[c].s += ' ' + norm(n); }
   if (SPR !== 'de') try { const g = await fetch(`namen-${SPR}.csv`); if (g.ok) (await g.text()).trim().split('\n').forEach(s => { const [c, n, p, zu, k, org] = s.split(';'), o = NACH[c]; if (!o) return; o.d = o.n; o.n = n; o.s = norm(n) + ' ' + o.s; if (o.t) o.t = norm(n) + ', ' + o.t; if (p) { o.p[1] = p; o.z = zu; o.k = k; o.o = org; } }); } catch {}
@@ -119,9 +136,10 @@ function portion(c) {
 function suche(q, max = 40) {
   const roh = norm(q).split(/[\s,-]+/).filter(Boolean), w = norm(q).split(/[\s,]+/).filter(Boolean).flatMap(t => (AUCH[t] ?? t).split(' ')); if (!w.length) return [];
   const ganz = norm(q).trim(), tr = [];
-  for (const l of LM) { if (!w.every(t => l.s.includes(t)) && !(l.k && roh.length && roh.every(t => l.s.includes(t)))) continue;
+  const tk = /tiefgef|tiefk|frozen|заморож/.test(ganz);
+  for (const l of LM) { if (DOPPELT[l.c] && NACH[DOPPELT[l.c]] && !(tk && /tiefgefroren/.test(l.d ?? l.n))) continue; if (!w.every(t => l.s.includes(t)) && !(l.k && roh.length && roh.every(t => l.s.includes(t)))) continue;
     let p = l.n.length; const b = BEK[l.c] ?? ROHC[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz) || b.ru && norm(b.ru).startsWith(ganz)) p -= 60; if (b.ru) p -= 5; }
-    if (/^Z(linse|brotschwarz)/.test(l.c)) p -= 25; if (/^Z(S|phila|linse)/.test(l.c) && l.s.startsWith(roh[0] + ' ')) p -= l.c === 'Zphilaoriginal' ? 110 : 60;
+    if (norm(anzeigename(l.c)) === ganz) p -= 90; if (l.auch?.startsWith(ganz)) p -= 60; if (/^Z(linse|brotschwarz)/.test(l.c)) p -= 25; if (/^Z(S|phila|linse)/.test(l.c) && l.s.startsWith(roh[0] + ' ')) p -= l.c === 'Zphilaoriginal' ? 110 : 60;
     if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^\p{L}0-9]/gu, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
 }
@@ -185,7 +203,7 @@ function vorlagen(name, v, kat = '') {
   // gleicher Abstand: lieber der Name, der zum Produkt passt, und der einfachere
   const gut = (l, d) => { const n = norm(`${l.d ?? l.n} ${l.o ?? ''}`); return d - (wo.some(w => n.includes(w)) ? .08 : 0) - (BEK[l.c] ? .03 : 0) + n.length / 2500; };
   for (const t of [t0.split(', ')[0], t0, norm(kat)]) if (t) for (const [r, c] of VORL) if (r.test(t)) {
-    const l = LM.filter(x => c.test(x.c) && !/^ZS/.test(x.c) && !/angereichert/.test(x.d ?? x.n)).map(x => [abstand(v, werte(x.c)), x]).filter(a => a[0] < .5).map(a => [gut(a[1], a[0]), a[0], a[1].c]).sort((a, b) => a[0] - b[0]);
+    const l = LM.filter(x => c.test(x.c) && !DOPPELT[x.c] && !/^ZS/.test(x.c) && !/angereichert/.test(x.d ?? x.n)).map(x => [abstand(v, werte(x.c)), x]).filter(a => a[0] < .5).map(a => [gut(a[1], a[0]), a[0], a[1].c]).sort((a, b) => a[0] - b[0]);
     const e = l.find(a => a[1] < .25); if (e) erst ??= e[2]; alle.push(...l.slice(0, 4).map(a => a[2]));
   }
   return {c: erst, l: [...new Set([...(erst ? [erst] : []), ...alle])].slice(0, 6)};
@@ -455,6 +473,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.28.4', '2027-01-01', "Убраны повторы в поиске продуктов, названия приведены к единому виду."],
   ['3.28.3', '2027-01-01', "Куриный суп с гречкой."],
   ['3.28.2', '2027-01-01', "Гренки 777 с чесноком теперь двух видов: пакет и контейнер."],
   ['3.28.1', '2027-01-01', "Чёрный чай с молоком, с сахаром или с тем и другим. Он засчитывается и как питьё."],
@@ -794,8 +813,8 @@ function treffer() {
   const LK = [...new Set(LM.filter(l => l.k).map(l => l.k))], SN = "Сладости и закуски", RG = [["Фрукты и ягоды", 'o'], ["Овощи сырые", 'g'], ["Салат и зелень", 's']], rg = RG.find(a => a[0] === NEU.k), gruppe = f => LM.filter(l => f.test(l.c)).map(l => l.c), nasch = () => [["Россия и Восточная Европа", [...gruppe(/^ZSR/), 'Zbaursak', 'Zkurt', 'Ztschaktschak', 'Zprjaniki']], ["Турция и Восток", [...gruppe(/^ZST/), 'Zbaklava', 'Zhalva']], ["Другие страны", [...gruppe(/^ZSI/), 'F850100', 'G995000', 'X9A3050', 'C532700']], ["Популярное в Германии", [...gruppe(/^ZS[a-z]/), ...NASCH]]].map(([n, l]) => `<h3>${n}</h3>${l.filter(c => NACH[c]).sort((a, b) => anzeigename(a).localeCompare(anzeigename(b), 'de')).map(zl).join('')}`).join('<br>');
   if (q.length <= 1 && NEU.k) { el.innerHTML = `<div class="knopfe" style="margin:0 0 8px"><button class="sek" data-a="kueche" data-v="">‹ Назад</button></div>${rg ? `<h3>${rg[0]}</h3>` + ROH.filter(r => r.t === rg[1] && NACH[r.c]).map(r => r.c).sort((a, b) => anzeigename(a).localeCompare(anzeigename(b), SPR)).map(zl).join('') : NEU.k === SN ? nasch() : `<h3>${esc(NEU.k)}</h3>` + LM.filter(l => l.k === NEU.k).map(l => zl(l.c)).join('')}`; return; }
   if (q.length > 1) { const t = suche(q); el.innerHTML = ge + eg + t.map(zl).join('') || `<p>Ничего не найдено. Попробуйте короче, по-немецки или добавьте продукт сами.</p>`; if (!t.length || t.length < 40) el.insertAdjacentHTML('beforeend', "<div class=\"knopfe\"><button class=\"sek\" data-a=\"eigen\">Добавить свой продукт<\/button><\/div>"); return; }
-  const fav = b.fav.filter(c => NACH[c]), zul = b.zuletzt.filter(c => NACH[c] && !fav.includes(c)).slice(0, 12), h = {f: ['C133000', 'B271000', 'M141300', 'E111132', 'F503100', 'N410100'], m: ['K120134', 'X820162', 'G312132', 'V416172', 'X572153', 'T410082'], a: ['B101000', 'M402600', 'G561100', 'X214240', 'M711300', 'H960000'], s: ['F110100', 'H120100', 'H210100', 'S500000', 'N120000', 'F514100']}[NEU.m].filter(c => NACH[c]);
-  el.innerHTML = `${ge || eg ? `<h3>Блюда и своё</h3>${ge}${eg}<br>` : ''}${fav.length ? `<h3>Избранное</h3>${fav.map(zl).join('')}<br>` : ''}${zul.length ? `<h3>Недавнее</h3>${zul.map(zl).join('')}<br>` : ''}${fav.length + zul.length < 6 ? `<h3>Часто едят</h3>${h.map(zl).join('')}<br>` : ''}<h3>Овощи и фрукты</h3><div class="knopfe">${RG.map(a => `<button class="sek" data-a="kueche" data-v="${a[0]}">${a[0]}</button>`).join('')}</div><h3>Сладости и снеки</h3><div class="knopfe"><button class="sek" data-a="kueche" data-v="${SN}">${SN}</button></div>${LK.length ? `<h3>Блюда по регионам</h3><div class="knopfe">${LK.map(k => `<button class="sek" data-a="kueche" data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}`;
+  const fav = b.fav.filter(c => NACH[c]), zul = [...new Set(b.zuletzt.map(statt))].filter(c => NACH[c] && !fav.includes(c)).slice(0, 12), h = {f: ['C133000', 'B271000', 'M141300', 'E111132', 'F503100', 'N410100'], m: ['K120134', 'X820162', 'G312132', 'V416172', 'X572153', 'T410082'], a: ['B101000', 'M402600', 'G561100', 'X214240', 'M711300', 'H960000'], s: ['F110100', 'H120100', 'H210100', 'S500000', 'N120000', 'F514100']}[NEU.m].filter(c => NACH[c]);
+  el.innerHTML = `${ge || eg ? `<h3>Блюда и своё</h3>${ge}${eg}<br>` : ''}${fav.length ? `<h3>Избранное</h3>${fav.map(zl).join('')}<br>` : ''}${zul.length ? `<h3>Недавнее</h3>${zul.map(zl).join('')}<br>` : ''}${fav.length + zul.length < 6 ? `<h3>Часто едят</h3>${h.map(c => zl(statt(c))).join('')}<br>` : ''}<h3>Овощи и фрукты</h3><div class="knopfe">${RG.map(a => `<button class="sek" data-a="kueche" data-v="${a[0]}">${a[0]}</button>`).join('')}</div><h3>Сладости и снеки</h3><div class="knopfe"><button class="sek" data-a="kueche" data-v="${SN}">${SN}</button></div>${LK.length ? `<h3>Блюда по регионам</h3><div class="knopfe">${LK.map(k => `<button class="sek" data-a="kueche" data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}`;
 }
 function bericht() {
   const p = P(), a = schnitt(14), b = basis(), zi = ziele(), o = [`Vitamika, отчёт от ${datum(heute()).toLocaleDateString("ru-RU")}`, "Данные внесены самостоятельно, это не диагноз.", ...(personen().length > 1 ? ["Профиль: " + person().name] : []), '']; if (b.profil) o.push(nurWerte() ? `${p.sex === 'w' ? "Женщина" : "Мужчина"}, возраст ${p.alter}, ${z(p.gr, 0)} cm, ${z(p.kg, 1)} kg` : `${p.sex === 'w' ? "Женщина" : "Мужчина"}, возраст ${p.alter}, ${z(p.gr, 0)} cm, ${z(p.kg, 1)} kg, ИМТ ${z(zi.bmi, 1)}`);
