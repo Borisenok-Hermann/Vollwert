@@ -415,3 +415,5 @@ Frühstück, Mittagessen, Abendessen und~Breakfast, lunch, dinner and snacks can
 Lindt Alpenvollmilch-Schokolade, Mini (~Lindt Alpine milk chocolate, mini (7.5 g).~Lindt, молочный шоколад, мини (7,5 г).
 Fruchtmark Apfel-Erdbeere und~Apple-strawberry fruit puree and Kolberger herring bites, with oil and drained.~Фруктовое пюре яблоко-клубника и сельдь Kolberger, с маслом и без.
 =1 Beutel~1 pouch~1 пакетик
+Gebackene Kartoffeln, mit Öl und in der Schale~Baked potatoes, with oil and in their skins without fat.~Печёный картофель: с маслом и в мундире без жира.
+=2 mittelgroße~2 medium~2 средние

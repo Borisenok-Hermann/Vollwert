@@ -323,3 +323,5 @@ ZSlindtalpen~Lindt Alpine milk chocolate, mini
 Zfruchtmarkerd~Apple-strawberry fruit puree (Gut & Günstig)
 Zkolberger~Kolberger herring bites in oil (Kapitan Navi)
 Zkolbergerab~Kolberger herring bites, oil drained (Kapitan Navi)
+Zofenkart~Baked potatoes with oil
+Zofenkartohne~Baked potatoes in their skins, no fat

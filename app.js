@@ -475,6 +475,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.29.3', '2027-01-01', 'Gebackene Kartoffeln, mit Öl und in der Schale ohne Fett.'],
   ['3.29.2', '2027-01-01', 'Fruchtmark Apfel-Erdbeere und Kolberger Matjeshappen, mit Öl und abgetropft.'],
   ['3.29.1', '2027-01-01', 'Lindt Alpenvollmilch-Schokolade, Mini (7,5 g).'],
   ['3.29.0', '2027-01-01', 'Frühstück, Mittagessen, Abendessen und Snacks lassen sich einklappen.'],
