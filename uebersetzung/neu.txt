@@ -403,3 +403,4 @@ Portionen zählen mit~Count portions with minus and plus, for example 3 chocolat
 Das Suchfeld bleibt~The search field stays visible above the keyboard. Raw fruit, vegetables and salad have their own lists, and Russian names are always found. Сухарики 777 with the values from the package.~Поле поиска остаётся видно над клавиатурой. У сырых овощей, фруктов и салата свои списки, русские названия находятся всегда. Сухарики 777 с данными с упаковки.
 =1 Zehe~1 clove~1 зубчик
 =1 Stange~1 stalk~1 стебель
+Schwarzer Tee mit Milch, mit~Black tea with milk, with sugar or with both. It also counts as a drink.~Чёрный чай с молоком, с сахаром или с тем и другим. Он засчитывается и как питьё.

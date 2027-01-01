@@ -314,3 +314,6 @@ ZSspeknuss~Mini chocolate speculoos nuts (i.p.a. sweets)
 Zhefisch~Hwe, Korean fish salad
 Zhefleisch~Hwe, Korean beef salad
 Znussmix~Mixed nuts, unsalted
+Zteemz~Black tea with milk and sugar
+Zteem~Black tea with milk
+Zteez~Black tea with sugar

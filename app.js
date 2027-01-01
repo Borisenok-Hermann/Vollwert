@@ -102,6 +102,7 @@ async function ladeLebensmittel() {
   if (SPR !== 'de') try { const g = await fetch(`namen-${SPR}.csv`); if (g.ok) (await g.text()).trim().split('\n').forEach(s => { const [c, n, p, zu, k, org] = s.split(';'), o = NACH[c]; if (!o) return; o.d = o.n; o.n = n; o.s = norm(n) + ' ' + o.s; if (o.t) o.t = norm(n) + ', ' + o.t; if (p) { o.p[1] = p; o.z = zu; o.k = k; o.o = org; } }); } catch {}
 }
 const werte = c => { const l = NACH[c]; if (!l) return null; if (!l.w) { l.w = {}; FELD.forEach((k, i) => { const v = l.r[i + 2]; l.w[k] = v === '' || v == null ? null : +v; }); l.r = null; } return l.w; };
+const GETRAENK = /^(N|Ztee|Zmors$|Zkompot$|Zairankz$)/; // zählt beim Trinken mit
 const anzeigename = c => ROHC[c] ? ROHC[c].t === 'g' ? `${ROHC[c].n}, ${{de: 'roh', en: 'raw', ru: 'в сыром виде'}[SPR]}` : ROHC[c].n : BEK[c]?.n ?? NACH[c]?.n ?? 'Unbekannt';
 function portion(c) {
   const b = BEK[c] ?? ROHC[c]; if (b) return [b.g, b.p]; if (NACH[c]?.p) return NACH[c].p;
@@ -202,7 +203,7 @@ function summe(d) {
   const t = tagVon(d), s = {}, luecke = {}; let sup = {};
   for (const e of t.e) { const w = eWerte(e); if (!w) continue; for (const k of FELD) { if (w[k] == null) luecke[k] = (luecke[k] || 0) + 1; else s[k] = (s[k] || 0) + w[k] * e.g / 100; } }
   for (const p of basis().supps) if (t.s[p.id]) for (const k in p.w) { const v = p.w[k]; sup[k] = (sup[k] || 0) + v; s[k] = (s[k] || 0) + v; if (k === 'fs') s.b9 = (s.b9 || 0) + v * 1.7; if (k === 'va') s.ret = (s.ret || 0) + v; }
-  let trink = t.w || 0; for (const e of t.e) if (e.c?.[0] === 'N') trink += e.g;
+  let trink = t.w || 0; for (const e of t.e) if (GETRAENK.test(e.c)) trink += e.g;
   return {s, sup, luecke, trink, n: t.e.length};
 }
 function schnitt(tage = 7, bis = heute()) {
@@ -454,6 +455,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.28.1', '2027-01-01', 'Schwarzer Tee mit Milch, mit Zucker oder mit beidem. Er zählt auch beim Trinken mit.'],
   ['3.28.0', '2027-01-01', 'Das Suchfeld bleibt über der Tastatur sichtbar. Obst, Gemüse und Salat roh haben eigene Listen, und russische Namen werden immer gefunden. Сухарики 777 mit den Werten der Packung.'],
   ['3.27.3', '2026-12-31', 'Portionen zählen mit Minus und Plus, zum Beispiel 3 Pralinen. Der Titel in hohen Fenstern bleibt unter der Uhrzeit.'],
   ['3.27.2', '2026-12-31', 'Lebensmittel: „Alle Nährwerte“ zeigt jetzt jedes Vitamin und jeden Mineralstoff, auch kleine Mengen.'],
@@ -938,7 +940,7 @@ const motHat = (t, k) => !!(t.mo?.[k] || t.ma?.[k]), motAnzahl = t => new Set([.
 const motFertig = t => { const m = mot(); return !!m?.z.length && m.z.every(k => motHat(t, k)); };
 const motErkannt = {
   f: t => t.e.some(e => e.m === 'f'), d: t => new Set(t.e.filter(e => e.c?.[0] !== 'N').map(e => e.m)).size >= 3, s: t => t.e.some(e => e.m === 's' && e.c?.[0] !== 'N'), o: t => t.e.some(e => /^[FG]/.test(e.c ?? '')),
-  w: t => (t.w || 0) + t.e.reduce((s, e) => s + (e.c?.[0] === 'N' ? e.g : 0), 0) >= ziele().trink,
+  w: t => (t.w || 0) + t.e.reduce((s, e) => s + (GETRAENK.test(e.c) ? e.g : 0), 0) >= ziele().trink,
   t: (t, d) => { const b = basis(), l = b.meds.filter(m => !m.b && medAm(m, d, t)).flatMap(m => TZEIT.filter(([k]) => m.z[k]).map(([k]) => !!t.m[m.id]?.[k])); return l.length ? l.every(Boolean) : b.supps.length > 0 && b.supps.every(s => t.s[s.id]); },
 };
 // Rechtzeitig im Bett: Die Uhr kennt den Moment des Einschlafens, er steht beim Tag des Aufwachens. 30 Minuten Spielraum
@@ -984,7 +986,7 @@ function abzStand() {
   const A = {blatt: 0, meist: 0, tage: 0, trink: 0, drei: 0, tab: 0, ekg: 0, schlaf: 0, sport: 0, befund: befunde().length, uhr: false}, F = new Set(), N = new Set(), soll = ziele().trink, b = basis(), plan = b.meds.some(m => !m.b) || b.supps.length > 0;
   for (const i in D) if (i.startsWith('tag-')) {
     const t = tagVon(i.slice(4)), n = motAnzahl(t), u = t.u ?? {}; A.blatt += n; A.meist = Math.max(A.meist, n); if (t.e.length || n || t.w || t.kg || t.rrs) A.tage++;
-    if ((t.w || 0) + t.e.reduce((s, e) => s + (e.c?.[0] === 'N' ? e.g : 0), 0) >= soll) A.trink++; if (motErkannt.d(t)) A.drei++; if (plan && motErkannt.t(t, i.slice(4)) || motHat(t, 't')) A.tab++;
+    if ((t.w || 0) + t.e.reduce((s, e) => s + (GETRAENK.test(e.c) ? e.g : 0), 0) >= soll) A.trink++; if (motErkannt.d(t)) A.drei++; if (plan && motErkannt.t(t, i.slice(4)) || motHat(t, 't')) A.tab++;
     for (const e of t.e) { if (e.c) N.add(e.c); if (/^[FG]/.test(e.c ?? '')) F.add(e.c.slice(0, 4)); } if (t.u) A.uhr = true; A.ekg += (u.ekg ?? []).length; if (u.schlaf >= 7) A.schlaf++; A.sport += (u.tr ?? []).length;
   }
   A.obst = F.size; A.sorten = N.size; A.plan = plan; return A;
