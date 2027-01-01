@@ -89,7 +89,7 @@ let FELD = [], LM = [], NACH = {};
 const BEK = Object.fromEntries(BEKANNT.map(b => [b.c, b]));
 const ROHC = Object.fromEntries(ROH.map(r => [r.c, {...r, n: SPR === 'ru' ? r.ru : SPR === 'en' ? r.en : r.de}]));
 // Doppelte Einträge: Die Suche zeigt nur den rechten. Der linke bleibt geladen, damit alte Einträge im Tagebuch stimmen
-const DOPPELT = Object.fromEntries('N630200:Zteem N630300:Zteemz N630600:Zteez X518543:Zratatouille Y173113:V531182 D702000:Zbaklava X5A8000:G710132 Y135432:U131172 X5A1040:Zlinsebrat Y8A5020:Zpannacotta X462513:Zlinsesuppe X203460:Zgriechsalat B271000:Zbrotschwarz B122000:Zbrotschwarzvk H725100:Zlinsetrocken H730000:Zlinserottrocken H730132:Zlinse H730032:Zlinserot'.split(' ').map(x => x.split(':')));
+const DOPPELT = Object.fromEntries('N630200:Zteem N630300:Zteemz N630600:Zteez X518543:Zratatouille Y173113:V531182 D702000:Zbaklava X5A8000:G710132 Y135432:U131172 X5A1040:Zlinsebrat Y8A5020:Zpannacotta X462513:Zlinsesuppe X203460:Zgriechsalat B271000:Zbrotschwarz B122000:Zbrotschwarzvk B121000:Zbrotschwarzvk H725100:Zlinsetrocken H730000:Zlinserottrocken H730132:Zlinse H730032:Zlinserot'.split(' ').map(x => x.split(':')));
 const statt = c => NACH[DOPPELT[c]] ? DOPPELT[c] : c;
 // Einheitliche Schreibweise für Namen aus der Datenbank
 const schreib = n => n.replace(/^Schwarztee \(Getränk\)/, 'Schwarzer' + ' Tee').replace(/^Grüntee \(Getränk\)/, 'Grüner' + ' Tee').replace('Roibusch-/Rooibos-/Rotbusch-Tee', 'Rooibostee').replace(' (Getränk)', '').replace(/Broccoli/g, 'Brokkoli').replace(/broccoli/g, 'brokkoli').replace('Pannacotta', 'Panna cotta');
@@ -138,7 +138,7 @@ function suche(q, max = 40) {
   const ganz = norm(q).trim(), tr = [];
   const tk = /tiefgef|tiefk|frozen|заморож/.test(ganz);
   for (const l of LM) { if (DOPPELT[l.c] && NACH[DOPPELT[l.c]] && !(tk && /tiefgefroren/.test(l.d ?? l.n))) continue; if (!w.every(t => l.s.includes(t)) && !(l.k && roh.length && roh.every(t => l.s.includes(t)))) continue;
-    let p = l.n.length; const b = BEK[l.c] ?? ROHC[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz) || b.ru && norm(b.ru).startsWith(ganz)) p -= 60; if (b.ru) p -= 5; }
+    let p = l.n.length; const b = BEK[l.c] ?? ROHC[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz) || b.ru && norm(b.ru).startsWith(ganz)) p -= 60; if (b.ru) p -= 5; if (norm(b.n).split(/[\s,]+/)[0] === ganz) p -= 50; if (ganz === 'milch' && l.c === 'M111300') p -= 90; }
     if (norm(anzeigename(l.c)) === ganz) p -= 90; if (l.auch?.startsWith(ganz)) p -= 60; if (/^Z(linse|brotschwarz)/.test(l.c)) p -= 25; if (/^Z(S|phila|linse)/.test(l.c) && l.s.startsWith(roh[0] + ' ')) p -= l.c === 'Zphilaoriginal' ? 110 : 60;
     if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^\p{L}0-9]/gu, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
