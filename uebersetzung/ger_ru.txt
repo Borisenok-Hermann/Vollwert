@@ -74,3 +74,6 @@ Zteem~Чай чёрный с молоком
 Zteez~Чай чёрный с сахаром
 Zhuhnbuchw~Куриный суп с гречкой
 ZSlindtalpen~Lindt, молочный шоколад, мини
+Zfruchtmarkerd~Фруктовое пюре яблоко-клубника (Gut & Günstig)
+Zkolberger~Кольбергер, сельдь в масле с луком (Kapitan Navi)
+Zkolbergerab~Кольбергер, сельдь с луком, масло слито (Kapitan Navi)

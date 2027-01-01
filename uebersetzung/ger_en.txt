@@ -320,3 +320,6 @@ Zteem~Black tea with milk
 Zteez~Black tea with sugar
 Zhuhnbuchw~Chicken soup with buckwheat
 ZSlindtalpen~Lindt Alpine milk chocolate, mini
+Zfruchtmarkerd~Apple-strawberry fruit puree (Gut & Günstig)
+Zkolberger~Kolberger herring bites in oil (Kapitan Navi)
+Zkolbergerab~Kolberger herring bites, oil drained (Kapitan Navi)

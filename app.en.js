@@ -475,6 +475,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.29.2', '2027-01-01', "Apple-strawberry fruit puree and Kolberger herring bites, with oil and drained."],
   ['3.29.1', '2027-01-01', "Lindt Alpine milk chocolate, mini (7.5 g)."],
   ['3.29.0', '2027-01-01', "Breakfast, lunch, dinner and snacks can be collapsed."],
   ['3.28.4', '2027-01-01', "Removed duplicate foods from the search and unified the spelling."],
@@ -878,7 +879,7 @@ function fotoListe() {
   if ($('#kinfo')) $('#kinfo').textContent = !fotos.length ? "Only the table in the picture, hold steady, then shoot." : fotos.length < 4 ? `${fotos.length === 1 ? "One photo" : fotos.length + " photos"} taken. Is the writing sharp? Then tap Read or take the next page.` : "Four photos are the maximum."; if ($('#kaus')) $('#kaus').disabled = fotos.length >= 4 || !spur;
 }
 const OFF = {kcal: ['energy-kcal', 1], fett: ['fat', 1], sfa: ['saturated-fat', 1], kh: ['carbohydrates', 1], zucker: ['sugars', 1], bal: ['fiber', 1], ew: ['proteins', 1], salz: ['salt', 1], ca: ['calcium', 1e3], fe: ['iron', 1e3], mg: ['magnesium', 1e3], vd: ['vitamin-d', 1e6], vc: ['vitamin-c', 1e3], b12: ['vitamin-b12', 1e6], jod: ['iodine', 1e6]};
-const EIGENCODE = {4620008891613: 'ZSR777s'}; // Packungen, die schon fertig in der Liste stehen
+const EIGENCODE = {4620008891613: 'ZSR777s', 5900238749809: 'Zkolberger'}; // Packungen, die schon fertig in der Liste stehen
 async function produkt(code) {
   if (EIGENCODE[code] && NACH[EIGENCODE[code]]) return oeffne('menge', {c: EIGENCODE[code]});
   const da = basis().eigene.find(e => e.code === code); if (da) return oeffne('menge', {eig: da.id});

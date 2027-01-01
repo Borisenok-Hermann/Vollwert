@@ -7457,6 +7457,9 @@ Zlinserottrocken;Red lentils, dry;1 serving;;;Чечевица красная с
 Zbrotschwarz;Rye-wheat bread (dark bread);1 slice;;;Чёрный хлеб
 Zbrotschwarzvk;Dark wholegrain rye bread;1 slice;;;Чёрный хлеб цельнозерновой
 Znussmix;Mixed nuts, unsalted;1 handful;;;Смесь орехов
+Zfruchtmarkerd;Apple-strawberry fruit puree (Gut & Günstig);1 pouch;;;Фруктовое пюре яблоко-клубника
+Zkolberger;Kolberger herring bites in oil (Kapitan Navi);1 serving;;;Сельдь в масле с луком
+Zkolbergerab;Kolberger herring bites, oil drained (Kapitan Navi);1 serving;;;Сельдь с луком, без масла
 Zphilaoriginal;Philadelphia Original, cream cheese;1 serving;;;
 Zphilabalance;Philadelphia Balance (light), cream cheese;1 serving;;;
 Zphilaleicht;Philadelphia extra light, cream cheese;1 serving;;;
@@ -7487,8 +7490,8 @@ ZSsnickers;Snickers;1 bar;;;
 ZSmars;Mars;1 bar;;;
 ZStwix;Twix;2 bars;;;
 ZSbounty;Bounty;2 bars;;;
-ZSmaltesers;Maltesers;1 bag;;;
-ZSmmerdnuss;M&M’s Peanut;1 bag;;;
+ZSmaltesers;Maltesers;1 pouch;;;
+ZSmmerdnuss;M&M’s Peanut;1 pouch;;;
 ZSknoppers;Knoppers;1 piece;;;
 ZSknoppersnuss;Knoppers nut bar;1 bar;;;
 ZSmilka;Milka Alpine Milk;1 row;;;
@@ -7509,7 +7512,7 @@ ZSricola;Ricola herb candy;1 sweet;;;
 ZSchupa;Chupa Chups lollipop;1 lollipop;;;
 ZSmentos;Mentos Mint;1 piece;;;
 ZStictac;Tic Tac Mint;10 pieces;;;
-ZSskittles;Skittles;1 bag;;;
+ZSskittles;Skittles;1 pouch;;;
 ZSchipsungarisch;Chipsfrisch paprika crisps;1 handful;;;
 ZSchipsgesalzen;Chipsfrisch salted crisps;1 handful;;;
 ZSpringles;Pringles Original;15 pieces;;;
