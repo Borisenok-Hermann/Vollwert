@@ -455,6 +455,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.28.2', '2027-01-01', "Гренки 777 с чесноком теперь двух видов: пакет и контейнер."],
   ['3.28.1', '2027-01-01', "Чёрный чай с молоком, с сахаром или с тем и другим. Он засчитывается и как питьё."],
   ['3.28.0', '2027-01-01', "Поле поиска остаётся видно над клавиатурой. У сырых овощей, фруктов и салата свои списки, русские названия находятся всегда. Сухарики 777 с данными с упаковки."],
   ['3.27.3', '2026-12-31', "Порции считаются кнопками минус и плюс, например 3 конфеты. Заголовок высоких окон больше не заходит под часы."],
@@ -853,7 +854,7 @@ function fotoListe() {
   if ($('#kinfo')) $('#kinfo').textContent = !fotos.length ? "В кадре только таблица, держите ровно и снимайте." : fotos.length < 4 ? `${fotos.length === 1 ? "Фото: 1" : fotos.length + " фото"}, снято. Текст чёткий? Тогда нажмите «Распознать» или снимите следующую страницу.` : "Не больше четырёх фото."; if ($('#kaus')) $('#kaus').disabled = fotos.length >= 4 || !spur;
 }
 const OFF = {kcal: ['energy-kcal', 1], fett: ['fat', 1], sfa: ['saturated-fat', 1], kh: ['carbohydrates', 1], zucker: ['sugars', 1], bal: ['fiber', 1], ew: ['proteins', 1], salz: ['salt', 1], ca: ['calcium', 1e3], fe: ['iron', 1e3], mg: ['magnesium', 1e3], vd: ['vitamin-d', 1e6], vc: ['vitamin-c', 1e3], b12: ['vitamin-b12', 1e6], jod: ['iodine', 1e6]};
-const EIGENCODE = {4620008891613: 'ZSR777'}; // Packungen, die schon fertig in der Liste stehen
+const EIGENCODE = {4620008891613: 'ZSR777s'}; // Packungen, die schon fertig in der Liste stehen
 async function produkt(code) {
   if (EIGENCODE[code] && NACH[EIGENCODE[code]]) return oeffne('menge', {c: EIGENCODE[code]});
   const da = basis().eigene.find(e => e.code === code); if (da) return oeffne('menge', {eig: da.id});

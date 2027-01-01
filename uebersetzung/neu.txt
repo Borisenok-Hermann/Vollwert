@@ -404,3 +404,4 @@ Das Suchfeld bleibt~The search field stays visible above the keyboard. Raw fruit
 =1 Zehe~1 clove~1 зубчик
 =1 Stange~1 stalk~1 стебель
 Schwarzer Tee mit Milch, mit~Black tea with milk, with sugar or with both. It also counts as a drink.~Чёрный чай с молоком, с сахаром или с тем и другим. Он засчитывается и как питьё.
+Гренки 777 mit~Гренки 777 with garlic are now two products: bag and tray.~Гренки 777 с чесноком теперь двух видов: пакет и контейнер.

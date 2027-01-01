@@ -455,6 +455,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.28.2', '2027-01-01', 'Гренки 777 mit Knoblauch jetzt als zwei Sorten: Tüte und Schale.'],
   ['3.28.1', '2027-01-01', 'Schwarzer Tee mit Milch, mit Zucker oder mit beidem. Er zählt auch beim Trinken mit.'],
   ['3.28.0', '2027-01-01', 'Das Suchfeld bleibt über der Tastatur sichtbar. Obst, Gemüse und Salat roh haben eigene Listen, und russische Namen werden immer gefunden. Сухарики 777 mit den Werten der Packung.'],
   ['3.27.3', '2026-12-31', 'Portionen zählen mit Minus und Plus, zum Beispiel 3 Pralinen. Der Titel in hohen Fenstern bleibt unter der Uhrzeit.'],
@@ -853,7 +854,7 @@ function fotoListe() {
   if ($('#kinfo')) $('#kinfo').textContent = !fotos.length ? 'Nur die Tabelle ins Bild nehmen, ruhig halten, dann auslösen.' : fotos.length < 4 ? `${fotos.length === 1 ? 'Ein Foto' : fotos.length + ' Fotos'} aufgenommen. Ist die Schrift scharf? Dann auf Erkennen tippen oder die nächste Seite aufnehmen.` : 'Vier Fotos sind das Maximum.'; if ($('#kaus')) $('#kaus').disabled = fotos.length >= 4 || !spur;
 }
 const OFF = {kcal: ['energy-kcal', 1], fett: ['fat', 1], sfa: ['saturated-fat', 1], kh: ['carbohydrates', 1], zucker: ['sugars', 1], bal: ['fiber', 1], ew: ['proteins', 1], salz: ['salt', 1], ca: ['calcium', 1e3], fe: ['iron', 1e3], mg: ['magnesium', 1e3], vd: ['vitamin-d', 1e6], vc: ['vitamin-c', 1e3], b12: ['vitamin-b12', 1e6], jod: ['iodine', 1e6]};
-const EIGENCODE = {4620008891613: 'ZSR777'}; // Packungen, die schon fertig in der Liste stehen
+const EIGENCODE = {4620008891613: 'ZSR777s'}; // Packungen, die schon fertig in der Liste stehen
 async function produkt(code) {
   if (EIGENCODE[code] && NACH[EIGENCODE[code]]) return oeffne('menge', {c: EIGENCODE[code]});
   const da = basis().eigene.find(e => e.code === code); if (da) return oeffne('menge', {eig: da.id});
