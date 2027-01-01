@@ -87,6 +87,7 @@ async function verbinde() {
 /* ---------- Lebensmittel ---------- */
 let FELD = [], LM = [], NACH = {};
 const BEK = Object.fromEntries(BEKANNT.map(b => [b.c, b]));
+const ROHC = Object.fromEntries(ROH.map(r => [r.c, {...r, n: SPR === 'ru' ? r.ru : SPR === 'en' ? r.en : r.de}]));
 async function ladeLebensmittel() {
   const r = await fetch('lebensmittel.csv'); if (!r.ok) throw 0;
   let t = '';
@@ -97,12 +98,13 @@ async function ladeLebensmittel() {
   // Gerichte: aus Rezepten berechnet. Fehlt die Datei, läuft die App ohne sie weiter.
   try { const g = await fetch('gerichte.csv'); if (g.ok) (await g.text()).trim().split('\n').slice(1).forEach(s => { const a = teile(s), o = {c: a[0], n: a[1], r: ['', '', ...a.slice(8)], s: norm([a[1], a[2], a[3]].join(' ')), t: norm(a[1] + ', ' + a[2]), o: a[2], k: a[4], p: [+a[5], a[6]], z: a[7]}; LM.push(o); NACH[o.c] = o; }); } catch {}
   // Andere Sprache: Namen austauschen, der deutsche Name bleibt für Suche und Portionen erhalten
+  for (const r of ROH) if (NACH[r.c]) NACH[r.c].s += ' ' + norm(`${r.de} ${r.en} ${r.ru}`); for (const t of RUS.split(';')) { const [c, n] = t.split(':'); if (NACH[c]) NACH[c].s += ' ' + norm(n); }
   if (SPR !== 'de') try { const g = await fetch(`namen-${SPR}.csv`); if (g.ok) (await g.text()).trim().split('\n').forEach(s => { const [c, n, p, zu, k, org] = s.split(';'), o = NACH[c]; if (!o) return; o.d = o.n; o.n = n; o.s = norm(n) + ' ' + o.s; if (o.t) o.t = norm(n) + ', ' + o.t; if (p) { o.p[1] = p; o.z = zu; o.k = k; o.o = org; } }); } catch {}
 }
 const werte = c => { const l = NACH[c]; if (!l) return null; if (!l.w) { l.w = {}; FELD.forEach((k, i) => { const v = l.r[i + 2]; l.w[k] = v === '' || v == null ? null : +v; }); l.r = null; } return l.w; };
-const anzeigename = c => BEK[c]?.n ?? NACH[c]?.n ?? "Неизвестно";
+const anzeigename = c => ROHC[c] ? ROHC[c].t === 'g' ? `${ROHC[c].n}, ${{de: 'roh', en: 'raw', ru: 'в сыром виде'}[SPR]}` : ROHC[c].n : BEK[c]?.n ?? NACH[c]?.n ?? "Неизвестно";
 function portion(c) {
-  const b = BEK[c]; if (b) return [b.g, b.p]; if (NACH[c]?.p) return NACH[c].p;
+  const b = BEK[c] ?? ROHC[c]; if (b) return [b.g, b.p]; if (NACH[c]?.p) return NACH[c].p;
   const n = NACH[c]?.d ?? NACH[c]?.n ?? '', g = c[0];
   if (/^P5/.test(c)) return [20, "1 стакан"]; if (/^P2/.test(c)) return [200, "1 стакан"]; if (g === 'P') return [330, "1 бутылка"];
   if (g === 'N' || /drink|saft$/i.test(n) || /^M1[15]/.test(c)) return [200, "1 стакан"];
@@ -117,7 +119,7 @@ function suche(q, max = 40) {
   const roh = norm(q).split(/[\s,-]+/).filter(Boolean), w = norm(q).split(/[\s,]+/).filter(Boolean).flatMap(t => (AUCH[t] ?? t).split(' ')); if (!w.length) return [];
   const ganz = norm(q).trim(), tr = [];
   for (const l of LM) { if (!w.every(t => l.s.includes(t)) && !(l.k && roh.length && roh.every(t => l.s.includes(t)))) continue;
-    let p = l.n.length; const b = BEK[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz)) p -= 60; }
+    let p = l.n.length; const b = BEK[l.c] ?? ROHC[l.c]; if (l.k) p += (', ' + l.t).includes(', ' + roh[0]) ? -75 : (' ' + l.t).includes(' ' + roh[0]) ? 0 : 25; if (b) { p -= 60; if (norm(b.n).startsWith(ganz) || b.ru && norm(b.ru).startsWith(ganz)) p -= 60; if (b.ru) p -= 5; }
     if (/^Z(linse|brotschwarz)/.test(l.c)) p -= 25; if (/^Z(S|phila|linse)/.test(l.c) && l.s.startsWith(roh[0] + ' ')) p -= l.c === 'Zphilaoriginal' ? 110 : 60;
     if (l.s.startsWith(w[0])) p -= 25; if (new RegExp('(^|[\\s,/(-])' + w[0].replace(/[^\p{L}0-9]/gu, '.') + '($|[\\s,/)-])').test(l.s)) p -= 30; if (w[0] === 'kase' && l.c[0] === 'M') p -= 70; tr.push([p, l.c]); }
   return tr.sort((a, b) => a[0] - b[0]).slice(0, max).map(t => t[1]);
@@ -452,6 +454,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.28.0', '2027-01-01', "Поле поиска остаётся видно над клавиатурой. У сырых овощей, фруктов и салата свои списки, русские названия находятся всегда. Сухарики 777 с данными с упаковки."],
   ['3.27.3', '2026-12-31', "Порции считаются кнопками минус и плюс, например 3 конфеты. Заголовок высоких окон больше не заходит под часы."],
   ['3.27.2', '2026-12-31', "Продукты: «Все питательные вещества» теперь показывает каждый витамин и минерал, даже в малых количествах."],
   ['3.27.1', '2026-12-31', "Своя цель по калориям в данных о теле. При наборе веса теперь показывается «Цель достигнута»."],
@@ -612,7 +615,9 @@ addEventListener('focusout', () => setTimeout(() => { if (!/^(INPUT|TEXTAREA|SEL
 let F = null; const dlg = $('#dlg');
 // Ein offenes Fenster macht alles außerhalb unbedienbar, auch die PIN-Sperre. Deshalb ruht es, solange gesperrt ist, und geht danach samt Eingaben wieder auf.
 let dlgRuht = false; const gesperrt = () => document.documentElement.classList.contains('gesperrt');
-function oeffne(name, arg = {}) { kameraAus(); kistopp?.abort(); F = {name, arg}; const r = FEN[name](arg); if (!r) return; document.body.append(TO); TO.hidden = true; dlg.innerHTML = `<header><h2 id="dt">${r.t}${personen().length > 1 && ['neu', 'menge', 'gesund', 'gesundtext', 'befund', 'supp', 'med', 'koerper', 'profil', 'ki', 'kimahl', 'bericht', 'marker', 'gericht'].includes(name) ? `<small class="leise" style="display:block;font:400 14px var(--text)">Профиль: ${esc(person().name)}</small>` : ''}</h2><button data-a="zu" aria-label="Закрыть" style="font-size:24px">×</button></header><div class="in">${r.h}</div>`; if (gesperrt()) dlgRuht = true; else if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; r.nach?.(); merke(); }
+// Die iPhone-Tastatur verdeckt die Seite, statt sie zu verkleinern. --sh und --so sind Höhe und Lage des sichtbaren Teils
+{ const vv = window.visualViewport, f = () => { const s = document.documentElement.style; s.setProperty('--sh', Math.round(vv.height) + 'px'); s.setProperty('--so', Math.round(Math.max(0, vv.offsetTop)) + 'px'); }; if (vv) { f(); vv.addEventListener('resize', f); vv.addEventListener('scroll', f); } }
+function oeffne(name, arg = {}) { kameraAus(); kistopp?.abort(); F = {name, arg}; const r = FEN[name](arg); if (!r) return; document.body.append(TO); TO.hidden = true; dlg.className = name === 'neu' ? 'gross' : ''; dlg.innerHTML = `<header><h2 id="dt">${r.t}${personen().length > 1 && ['neu', 'menge', 'gesund', 'gesundtext', 'befund', 'supp', 'med', 'koerper', 'profil', 'ki', 'kimahl', 'bericht', 'marker', 'gericht'].includes(name) ? `<small class="leise" style="display:block;font:400 14px var(--text)">Профиль: ${esc(person().name)}</small>` : ''}</h2><button data-a="zu" aria-label="Закрыть" style="font-size:24px">×</button></header><div class="in">${r.h}</div>`; if (gesperrt()) dlgRuht = true; else if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; r.nach?.(); merke(); }
 const zu = () => { kameraAus(); kistopp?.abort(); F = null; dlgRuht = false; document.body.append(TO); if (dlg.open) dlg.close(); dlg.innerHTML = ''; merke(); };
 dlg.addEventListener('close', () => { if (F && !dlgRuht && !dlg.open) { kameraAus(); F = null; document.body.append(TO); } }); dlg.addEventListener('click', e => { if (e.target === dlg) zu(); });
 const feld = (id, n, v = '', x = 'inputmode="decimal"') => `<label class="f" for="${id}">${n}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`;
@@ -684,7 +689,7 @@ const FEN = {
   },
   neu({m = 'f'}) {
     NEU.m = m; NEU.k = '';
-    return {t: MAHL.find(a => a[0] === m)[1], h: `<input id="such" type="search" placeholder="Поиск, например яблоко или плов" aria-label="Поиск продуктов" autocomplete="off">${WEB ? "<div class=\"knopfe\" style=\"margin:0\"><button class=\"sek\" data-a=\"scan\">Сканировать штрихкод<\/button><\/div>" : ''}${kannKI ? `<div class="knopfe" style="margin:0"><button class="sek" data-a="ki" data-v="mahl">${kannBild ? "Описать или сфотографировать" : "Описать еду"}</button></div>` : ''}<div id="treffer"></div>`, nach() { $('#such').oninput = treffer; treffer(); }};
+    return {t: MAHL.find(a => a[0] === m)[1], h: `<input id="such" type="search" placeholder="Поиск, например яблоко или плов" aria-label="Поиск продуктов" autocomplete="off">${WEB ? "<div class=\"knopfe\" style=\"margin:0\"><button class=\"sek\" data-a=\"scan\">Сканировать штрихкод<\/button><\/div>" : ''}${kannKI ? `<div class="knopfe" style="margin:0"><button class="sek" data-a="ki" data-v="mahl">${kannBild ? "Описать или сфотографировать" : "Описать еду"}</button></div>` : ''}<div id="treffer"></div>`, nach() { const h = () => dlg.style.setProperty('--kopf', $('header', dlg)?.offsetHeight + 'px'); requestAnimationFrame(h); h(); $('#such').oninput = () => { treffer(); dlg.scrollTop = 0; }; treffer(); }};
   },
   menge({c, id, eig}) {
     const e = id && tagVon(sicht.tag).e.find(x => x.id === id), eg = eig && basis().eigene.find(x => x.id === eig); if (id && !e) return null;
@@ -782,11 +787,11 @@ function treffer() {
   const q = wert('such'), b = basis(), el = $('#treffer'); if (!el) return;
   const zl = c => `<button class="zeile" data-a="menge" data-v="${c}"><span>${esc(anzeigename(c))}<small>${NACH[c]?.o ? esc(NACH[c].o.split(', ')[0]) + ' · ' : ''}${portion(c)[1]}, ${kommav(portion(c)[0])} g</small></span><b>${z(werte(c).kcal * portion(c)[0] / 100, 0)} kcal</b></button>`;
   const eg = b.eigene.filter(e => norm(e.n).includes(norm(q))).map(e => `<button class="zeile" data-a="mengeeig" data-v="${e.id}"><span>${esc(e.n)}<small>свой продукт</small></span><b>${z(e.v.kcal, 0)} kcal/100 g</b></button>`).join(''), ge = b.gerichte.filter(e => norm(e.name).includes(norm(q))).map(g => `<button class="zeile" data-a="gerichtdazu" data-v="${g.id}"><span>${esc(g.name)}<small>Блюдо, ингредиентов: ${g.e.length}</small></span><b>${z(g.e.reduce((s, e) => s + kcalE(e), 0), 0)} kcal</b></button>`).join('');
-  const LK = [...new Set(LM.filter(l => l.k).map(l => l.k))], SN = "Сладости и закуски", gruppe = f => LM.filter(l => f.test(l.c)).map(l => l.c), nasch = () => [["Россия и Восточная Европа", [...gruppe(/^ZSR/), 'Zbaursak', 'Zkurt', 'Ztschaktschak', 'Zprjaniki']], ["Турция и Восток", [...gruppe(/^ZST/), 'Zbaklava', 'Zhalva']], ["Другие страны", [...gruppe(/^ZSI/), 'F850100', 'G995000', 'X9A3050', 'C532700']], ["Популярное в Германии", [...gruppe(/^ZS[a-z]/), ...NASCH]]].map(([n, l]) => `<h3>${n}</h3>${l.filter(c => NACH[c]).sort((a, b) => anzeigename(a).localeCompare(anzeigename(b), 'de')).map(zl).join('')}`).join('<br>');
-  if (q.length <= 1 && NEU.k) { el.innerHTML = `<div class="knopfe" style="margin:0 0 8px"><button class="sek" data-a="kueche" data-v="">‹ Назад</button></div>${NEU.k === SN ? nasch() : `<h3>${esc(NEU.k)}</h3>` + LM.filter(l => l.k === NEU.k).map(l => zl(l.c)).join('')}`; return; }
+  const LK = [...new Set(LM.filter(l => l.k).map(l => l.k))], SN = "Сладости и закуски", RG = [["Фрукты и ягоды", 'o'], ["Овощи сырые", 'g'], ["Салат и зелень", 's']], rg = RG.find(a => a[0] === NEU.k), gruppe = f => LM.filter(l => f.test(l.c)).map(l => l.c), nasch = () => [["Россия и Восточная Европа", [...gruppe(/^ZSR/), 'Zbaursak', 'Zkurt', 'Ztschaktschak', 'Zprjaniki']], ["Турция и Восток", [...gruppe(/^ZST/), 'Zbaklava', 'Zhalva']], ["Другие страны", [...gruppe(/^ZSI/), 'F850100', 'G995000', 'X9A3050', 'C532700']], ["Популярное в Германии", [...gruppe(/^ZS[a-z]/), ...NASCH]]].map(([n, l]) => `<h3>${n}</h3>${l.filter(c => NACH[c]).sort((a, b) => anzeigename(a).localeCompare(anzeigename(b), 'de')).map(zl).join('')}`).join('<br>');
+  if (q.length <= 1 && NEU.k) { el.innerHTML = `<div class="knopfe" style="margin:0 0 8px"><button class="sek" data-a="kueche" data-v="">‹ Назад</button></div>${rg ? `<h3>${rg[0]}</h3>` + ROH.filter(r => r.t === rg[1] && NACH[r.c]).map(r => r.c).sort((a, b) => anzeigename(a).localeCompare(anzeigename(b), SPR)).map(zl).join('') : NEU.k === SN ? nasch() : `<h3>${esc(NEU.k)}</h3>` + LM.filter(l => l.k === NEU.k).map(l => zl(l.c)).join('')}`; return; }
   if (q.length > 1) { const t = suche(q); el.innerHTML = ge + eg + t.map(zl).join('') || `<p>Ничего не найдено. Попробуйте короче, по-немецки или добавьте продукт сами.</p>`; if (!t.length || t.length < 40) el.insertAdjacentHTML('beforeend', "<div class=\"knopfe\"><button class=\"sek\" data-a=\"eigen\">Добавить свой продукт<\/button><\/div>"); return; }
   const fav = b.fav.filter(c => NACH[c]), zul = b.zuletzt.filter(c => NACH[c] && !fav.includes(c)).slice(0, 12), h = {f: ['C133000', 'B271000', 'M141300', 'E111132', 'F503100', 'N410100'], m: ['K120134', 'X820162', 'G312132', 'V416172', 'X572153', 'T410082'], a: ['B101000', 'M402600', 'G561100', 'X214240', 'M711300', 'H960000'], s: ['F110100', 'H120100', 'H210100', 'S500000', 'N120000', 'F514100']}[NEU.m].filter(c => NACH[c]);
-  el.innerHTML = `${ge || eg ? `<h3>Блюда и своё</h3>${ge}${eg}<br>` : ''}${fav.length ? `<h3>Избранное</h3>${fav.map(zl).join('')}<br>` : ''}${zul.length ? `<h3>Недавнее</h3>${zul.map(zl).join('')}<br>` : ''}${fav.length + zul.length < 6 ? `<h3>Часто едят</h3>${h.map(zl).join('')}<br>` : ''}<h3>Сладости и снеки</h3><div class="knopfe"><button class="sek" data-a="kueche" data-v="${SN}">${SN}</button></div>${LK.length ? `<h3>Блюда по регионам</h3><div class="knopfe">${LK.map(k => `<button class="sek" data-a="kueche" data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}`;
+  el.innerHTML = `${ge || eg ? `<h3>Блюда и своё</h3>${ge}${eg}<br>` : ''}${fav.length ? `<h3>Избранное</h3>${fav.map(zl).join('')}<br>` : ''}${zul.length ? `<h3>Недавнее</h3>${zul.map(zl).join('')}<br>` : ''}${fav.length + zul.length < 6 ? `<h3>Часто едят</h3>${h.map(zl).join('')}<br>` : ''}<h3>Овощи и фрукты</h3><div class="knopfe">${RG.map(a => `<button class="sek" data-a="kueche" data-v="${a[0]}">${a[0]}</button>`).join('')}</div><h3>Сладости и снеки</h3><div class="knopfe"><button class="sek" data-a="kueche" data-v="${SN}">${SN}</button></div>${LK.length ? `<h3>Блюда по регионам</h3><div class="knopfe">${LK.map(k => `<button class="sek" data-a="kueche" data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}`;
 }
 function bericht() {
   const p = P(), a = schnitt(14), b = basis(), zi = ziele(), o = [`Vitamika, отчёт от ${datum(heute()).toLocaleDateString("ru-RU")}`, "Данные внесены самостоятельно, это не диагноз.", ...(personen().length > 1 ? ["Профиль: " + person().name] : []), '']; if (b.profil) o.push(nurWerte() ? `${p.sex === 'w' ? "Женщина" : "Мужчина"}, возраст ${p.alter}, ${z(p.gr, 0)} cm, ${z(p.kg, 1)} kg` : `${p.sex === 'w' ? "Женщина" : "Мужчина"}, возраст ${p.alter}, ${z(p.gr, 0)} cm, ${z(p.kg, 1)} kg, ИМТ ${z(zi.bmi, 1)}`);
@@ -846,7 +851,9 @@ function fotoListe() {
   if ($('#kinfo')) $('#kinfo').textContent = !fotos.length ? "В кадре только таблица, держите ровно и снимайте." : fotos.length < 4 ? `${fotos.length === 1 ? "Фото: 1" : fotos.length + " фото"}, снято. Текст чёткий? Тогда нажмите «Распознать» или снимите следующую страницу.` : "Не больше четырёх фото."; if ($('#kaus')) $('#kaus').disabled = fotos.length >= 4 || !spur;
 }
 const OFF = {kcal: ['energy-kcal', 1], fett: ['fat', 1], sfa: ['saturated-fat', 1], kh: ['carbohydrates', 1], zucker: ['sugars', 1], bal: ['fiber', 1], ew: ['proteins', 1], salz: ['salt', 1], ca: ['calcium', 1e3], fe: ['iron', 1e3], mg: ['magnesium', 1e3], vd: ['vitamin-d', 1e6], vc: ['vitamin-c', 1e3], b12: ['vitamin-b12', 1e6], jod: ['iodine', 1e6]};
+const EIGENCODE = {4620008891613: 'ZSR777'}; // Packungen, die schon fertig in der Liste stehen
 async function produkt(code) {
+  if (EIGENCODE[code] && NACH[EIGENCODE[code]]) return oeffne('menge', {c: EIGENCODE[code]});
   const da = basis().eigene.find(e => e.code === code); if (da) return oeffne('menge', {eig: da.id});
   const bek = Object.keys(R).filter(k => k.endsWith('basis')).flatMap(k => R[k].eigene ?? []).find(e => e.code === code); if (bek) return oeffne('eigen', {vor: {n: bek.n, p: bek.p, v: bek.v, sch: bek.sch, kat: bek.kat, code}, fund: true});
   const info = $('#kinfo'), nr = scanNr; if (info) info.textContent = "Поиск продукта …";

@@ -41,7 +41,7 @@ ZSRsuchariki~Сухарики
 ZSImiele~Леденец с мёдом внутри (caramelle ripiene al miele)
 ZSmercilovelies~Merci Lovelies, шоколадные шарики
 ZSmerciweihnacht~Merci рождественские шарики, пралине
-ZSR777~Сухарики 777 «Три семёрки», гренки
+ZSR777~Сухарики 777 «Три семёрки», гренки с чесноком
 Zphilaoriginal~Филадельфия Original, сливочный сыр
 Zphilabalance~Филадельфия Balance (лёгкая), сливочный сыр
 Zphilaleicht~Филадельфия So leicht (очень лёгкая), сливочный сыр
