@@ -455,6 +455,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.28.3', '2027-01-01', 'Hühnersuppe mit Buchweizen (куриный суп с гречкой).'],
   ['3.28.2', '2027-01-01', 'Гренки 777 mit Knoblauch jetzt als zwei Sorten: Tüte und Schale.'],
   ['3.28.1', '2027-01-01', 'Schwarzer Tee mit Milch, mit Zucker oder mit beidem. Er zählt auch beim Trinken mit.'],
   ['3.28.0', '2027-01-01', 'Das Suchfeld bleibt über der Tastatur sichtbar. Obst, Gemüse und Salat roh haben eigene Listen, und russische Namen werden immer gefunden. Сухарики 777 mit den Werten der Packung.'],
