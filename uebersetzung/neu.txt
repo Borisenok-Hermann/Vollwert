@@ -412,3 +412,4 @@ Doppelte Lebensmittel in~Removed duplicate foods from the search and unified the
 =1 Eintrag~1 item~записей: 1
 {0} Einträge~{0} items~записей: {0}
 Frühstück, Mittagessen, Abendessen und~Breakfast, lunch, dinner and snacks can be collapsed.~Завтрак, обед, ужин и перекусы можно сворачивать.
+Lindt Alpenvollmilch-Schokolade, Mini (~Lindt Alpine milk chocolate, mini (7.5 g).~Lindt, молочный шоколад, мини (7,5 г).
