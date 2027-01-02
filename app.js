@@ -397,12 +397,28 @@ function uhrKarte(d) {
   const ek = ekgListe().find(x => iso(new Date(x.z * 6e4)) <= d), lp = pulsJetzt(d);
   return `<section class="uhrk"><div class="kopfz"><h2>Von deiner Uhr</h2>${an || wi && !wi.ab ? `<button class="textknopf" data-a="${an ? 'uhrholen' : 'wiholen'}">Abgleichen</button>` : ''}</div>${da ? `<div class="uhrs${o2 ? ' vier' : ''}">${lp ? `<button data-a="uhrwerte" style="--f:var(--uf1)"><span>Aktueller Puls</span><b>${z(lp.w, 0)}</b><small>${uhrzeit(lp.z)}${tagVon(d).u?.puls ? `, Schnitt ${z(tagVon(d).u.puls, 0)}` : ''}</small>${uhrBalken(pk, d)}</button>` : feldU(pk, pk === 'nacht' ? 'Puls im Schlaf' : pk === 'ruhe' ? 'Ruhepuls' : 'Puls', 'var(--uf1)')}${feldU('schlaf', 'Schlaf', 'var(--uf2)')}${feldU('schritte', 'Schritte', 'var(--uf3)')}${o2 ? feldU(o2, UHR[o2][0], 'var(--uf4)') : ''}</div>${(tagVon(d).u?.tr ?? []).slice(-1).map(x => `<button class="trz" data-a="uhrwerte"><span>${SPORT[x.k] ?? 'Training'}<small>${d === heute() ? 'heute' : 'an dem Tag'}, ${uhrzeit(x.z)}</small></span><b>${trainText(x)}</b></button>`).join('')}${ek ? ekgZeile(ek, d) : ''}<div class="kopfz uhrf"><button class="textknopf" data-a="uhrwerte">Alle Werte ansehen</button>${wi?.z ? `<small>Stand ${new Date(wi.z).toDateString() === new Date().toDateString() ? '' : dkurz(iso(new Date(wi.z))) + ', '}${new Date(wi.z).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}</small>` : ''}</div>${WEB && !NATIV && !wi ? '<p class="hinweis" style="margin-top:12px">Die Uhr ist in dieser App nicht verbunden. Es kommen keine neuen Werte an.</p><div class="knopfe"><button class="pri" data-a="withings">Uhr verbinden</button></div>' : ''}` : `<p class="leise">${wi ? 'Withings hat noch keine Werte geliefert.' : an ? 'Apple Health hat noch keine Werte geliefert.' : 'Puls, Schlaf, Schritte und Gewicht aus Apple Health übernehmen'}</p>`}${wi?.ab ? '<p class="hinweis" style="margin-top:12px">Withings hat den Zugang beendet. Deine Werte sind noch da, neue kommen erst nach einer neuen Anmeldung.</p><div class="knopfe"><button class="pri" data-a="withings">Uhr neu anmelden</button></div>' : ''}${NATIV && !an ? '<div class="knopfe"><button class="pri" data-a="uhr">Mit Apple Health verbinden</button></div>' : ''}</section>`;
 }
-// Schlafphasen als Bild. Zustände laut Withings: 0 wach, 1 leicht, 2 tief, 3 REM
-const PHASE = {0: ['Wach', '#f5a524', 0], 3: ['REM', '#b06cf5', 1], 1: ['Leicht', '#6f8bff', 2], 2: ['Tief', '#3a3fb8', 3]};
+// Schlafphasen als Treppe durch die Nacht. Zustände laut Withings: 0 wach, 1 leicht, 2 tief, 3 REM. Eine Phase ohne Werte bekommt keine Zeile
+const PHASE = {0: 'Wach', 3: 'REM', 1: 'Leicht', 2: 'Tief'}, minT = m => m < 60 ? `${z(m, 0)} Min.` : `${uhrZ('schlaf', m / 60)} Std.`, vonBis = (a, b) => `${uhrzeit(a)} bis ${uhrzeit(b)}`;
 function phasenBild(u) {
-  if (!u?.ph) return ''; const B = 320, f = B / u.phn;
-  return `<div class="phasen"><svg viewBox="0 0 ${B} 92" role="img" aria-label="Schlafphasen der Nacht">${[0, 1, 2, 3].map(i => `<path d="M0 ${i * 23 + 11.5}H${B}" stroke="var(--track)" stroke-width="1"/>`).join('')}${u.ph.filter(x => PHASE[x[2]]).map(([v, n, st]) => `<rect x="${(v * f).toFixed(1)}" y="${PHASE[st][2] * 23 + 2}" width="${Math.max(1.5, n * f).toFixed(1)}" height="19" rx="3" fill="${PHASE[st][1]}"/>`).join('')}</svg><div class="achse"><span>${uhrzeit(u.phz)}</span><span>${uhrzeit(u.phz + u.phn)}</span></div><div class="legende">${[0, 3, 1, 2].map(i => `<span><i style="background:${PHASE[i][1]}"></i>${PHASE[i][0]}</span>`).join('')}</div></div>`;
+  if (!u?.ph) return '';
+  const l = u.ph.filter(x => PHASE[x[2]] && x[1] > 0).sort((a, b) => a[0] - b[0]); if (!l.length) return '';
+  const sum = {}; l.forEach(x => { sum[x[2]] = (sum[x[2]] || 0) + x[1]; });
+  const R = [0, 3, 1, 2].filter(st => st !== 3 || sum[3]), B = 335, L = 61, H = 34, h = 24, f = (B - L) / u.phn, X = m => L + m * f, M = st => R.indexOf(st) * H + H / 2, U = R.length * H, r1 = n => n.toFixed(1);
+  const off = new Date(u.phz * 6e4).getMinutes(), takt = u.phn > 600 ? 120 : 60, std = []; for (let m = (60 - off) % 60; m <= u.phn; m += takt) std.push(m);
+  const paare = new Set(), stege = l.slice(1).map((x, n) => { const v = l[n]; if (v[2] === x[2] || x[0] - v[0] - v[1] > 5) return ''; const [o, t] = M(v[2]) < M(x[2]) ? [v[2], x[2]] : [x[2], v[2]]; paare.add(`${o}${t}`); return `<rect x="${r1(X(x[0]) - 1)}" y="${M(o)}" width="2" height="${M(t) - M(o)}" fill="url(#pg${o}${t})"/>`; }).join('');
+  const schlaf = u.schlaf ? u.schlaf * 60 : (sum[1] || 0) + (sum[2] || 0) + (sum[3] || 0), dauer = {0: sum[0] || 0, 1: u.leicht ? u.leicht * 60 : sum[1] || 0, 2: u.tief ? u.tief * 60 : sum[2] || 0, 3: u.rem ? u.rem * 60 : sum[3] || 0}, ganz = R.reduce((a, st) => a + dauer[st], 0) || 1;
+  return `<div class="nacht"><div class="nkopf"><b>${uhrZ('schlaf', schlaf / 60)}<small> Std.</small></b><span id="ninfo" aria-live="polite">${vonBis(u.phz, u.phz + u.phn)}</span></div>
+    <svg viewBox="0 0 ${B} ${U + 18}" role="img" aria-label="Schlafphasen der Nacht"><defs>${[...paare].map(p => `<linearGradient id="pg${p}" x1="0" x2="0" y1="0" y2="1"><stop class="p${p[0]}" offset="0"/><stop class="p${p[1]}" offset="1"/></linearGradient>`).join('')}</defs>
+    ${std.map((m, n) => `<path class="nstd" d="M${r1(X(m))} 2V${U}"/>${std.length > 6 && n % 2 ? '' : `<text x="${r1(Math.min(B - 16, Math.max(L + 14, X(m))))}" y="${U + 14}" text-anchor="middle">${uhrzeit(u.phz + m)}</text>`}`).join('')}
+    ${R.map(st => `<text class="nname" x="0" y="${M(st) + 4}">${PHASE[st]}</text><rect class="nbahn" x="${L}" y="${M(st) - h / 2}" width="${B - L}" height="${h}" rx="8"/>`).join('')}${stege}
+    ${l.map(([v, n, st]) => { const w = Math.max(3, n * f); return `<rect class="nb p${st}" data-p="${v},${n},${st}" x="${r1(X(v))}" y="${M(st) - h / 2}" width="${r1(w)}" height="${h}" rx="${r1(Math.min(6, w / 2))}"/>`; }).join('')}</svg>
+    <div class="nteil">${[2, 1, 3, 0].filter(st => R.includes(st) && dauer[st]).map(st => `<i class="p${st}" style="flex:${r1(dauer[st] / ganz * 100)}"></i>`).join('')}</div><div class="nleg">${[2, 1, 3, 0].filter(st => R.includes(st)).map(st => `<div><span><i class="p${st}"></i>${PHASE[st]}</span><b>${minT(dauer[st])}</b></div>`).join('')}</div></div>`;
 }
+document.addEventListener('click', e => { // Tipp auf einen Balken: Uhrzeit und Dauer dieser Phase
+  const b = e.target.closest?.('.nacht svg'); if (!b) return; const q = e.target.closest('[data-p]'), t = tagVon(uhrLetzt('schlaf', sicht.tag)?.d ?? sicht.tag).u, neu = q && !q.classList.contains('an');
+  b.classList.toggle('wahl1', !!neu); b.querySelectorAll('.an').forEach(x => x.classList.remove('an')); if (neu) q.classList.add('an');
+  if (!t?.phz) return; const [v, n, st] = neu ? q.dataset.p.split(',').map(Number) : [0, t.phn]; $('#ninfo').innerHTML = `${neu ? `<b>${PHASE[st]}, ${minT(n)}</b>` : ''}${vonBis(t.phz + v, t.phz + v + n)}`;
+});
 // Puls der letzten 24 Stunden
 function pulsBild() {
   const jetzt = Date.now() / 6e4, l = (lies(PUK()) ?? []).filter(x => x[0] > jetzt - 1440); if (l.length < 6) return ''; const w = l.map(x => x[1]), a = Math.floor((Math.min(...w) - 5) / 10) * 10, b = Math.ceil((Math.max(...w) + 5) / 10) * 10, z0 = l[0][0], z1 = l.at(-1)[0], X = m => (m - z0) / (z1 - z0 || 1) * 320, Y = v => 96 - (v - a) / (b - a) * 92;
@@ -475,6 +491,7 @@ const SYM = {abz: ['<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L1
 const symbol = k => SYM[k] ? bildchen(SYM[k][0], `--z:${SYM[k][1]}`) : '';
 // Was ist neu: Version, Tag, Text; das Neueste oben. Wird bei jedem Update ergänzt
 const NEUES = [
+  ['3.31.0', '2027-01-02', 'Neue Schlafgrafik: Die Nacht als Treppe mit Uhrzeiten. Tipp auf einen Balken zeigt Beginn, Ende und Dauer.'],
   ['3.30.0', '2027-01-02', 'Tipp auf Eiweiß, Fett oder Kohlenhydrate: Dann öffnet sich eine kurze Erklärung.'],
   ['3.29.3', '2027-01-01', 'Gebackene Kartoffeln, mit Öl und in der Schale ohne Fett.'],
   ['3.29.2', '2027-01-01', 'Fruchtmark Apfel-Erdbeere und Kolberger Matjeshappen, mit Öl und abgetropft.'],

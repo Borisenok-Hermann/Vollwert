@@ -438,3 +438,5 @@ Was der Körper nicht gleich braucht~What the body does not need right away is s
 =davon Zucker~of which sugar~из них сахар
 =Stärke~Starch~Крахмал
 ={0} von {1} g~{0} of {1} g~{0} из {1} г
+Neue Schlafgrafik: Die Nacht als Treppe~New sleep chart: the night as steps with clock times. Tap a bar to see its start, end and length.~Новый график сна: ночь ступеньками и со временем. Нажмите на полоску, чтобы увидеть начало, конец и длительность.
+={0} Std.~{0} h~{0} ч
