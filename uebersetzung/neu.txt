@@ -417,3 +417,24 @@ Fruchtmark Apfel-Erdbeere und~Apple-strawberry fruit puree and Kolberger herring
 =1 Beutel~1 pouch~1 пакетик
 Gebackene Kartoffeln, mit Öl und in der Schale~Baked potatoes, with oil and in their skins without fat.~Печёный картофель: с маслом и в мундире без жира.
 =2 mittelgroße~2 medium~2 средние
+Tipp auf Eiweiß, Fett oder Kohlenhydrate~Tap protein, fat or carbohydrates to open a short explanation.~Нажмите на белки, жиры или углеводы, и откроется короткое объяснение.
+Der Baustoff für Muskeln, Haut, Haare~The building material for muscles, skin, hair, blood and the immune system. 1 g provides about 4 kcal.~Строительный материал для мышц, кожи, волос, крови и иммунитета. 1 г даёт около 4 ккал.
+=Tierisch~Animal~Животный
+=Pflanzlich~Plant~Растительный
+Eier, Fisch, Fleisch, Quark, Joghurt und Käse~Eggs, fish, meat, quark, yogurt and cheese. The body uses it especially well.~Яйца, рыба, мясо, творог, йогурт и сыр. Организм усваивает его особенно хорошо.
+Linsen, Bohnen, Tofu, Nüsse und Getreide~Lentils, beans, tofu, nuts and grains. Mixed together they complement each other well.~Чечевица, фасоль, тофу, орехи и крупы. Вместе они хорошо дополняют друг друга.
+Einen großen Vorrat gibt es nicht~The body keeps no large reserve. So it is good to spread protein over the day.~Большого запаса в организме нет. Поэтому белок лучше распределять на весь день.
+Der Nährstoff mit der meisten Energie~The nutrient with the most energy: 1 g provides about 9 kcal. It protects the organs and helps absorb vitamins A, D, E and K.~Самое энергоёмкое питательное вещество: 1 г даёт около 9 ккал. Жир защищает органы и помогает усваивать витамины A, D, E и K.
+=Ungesättigte Fette~Unsaturated fats~Ненасыщенные жиры
+Rapsöl, Olivenöl, Nüsse, Avocado und fetter Fisch~Rapeseed oil, olive oil, nuts, avocado and oily fish. These can be the larger share.~Рапсовое и оливковое масло, орехи, авокадо и жирная рыба. Их может быть больше.
+Butter, Sahne, Käse, Wurst und Kokosfett~Butter, cream, cheese, sausage and coconut fat. Better to have less of these.~Сливочное масло, сливки, сыр, колбаса и кокосовый жир. Их лучше поменьше.
+Ganz ohne Fett geht es nicht~You cannot do without fat entirely: some fatty acids have to come from food.~Совсем без жира нельзя: некоторые жирные кислоты организм получает только с едой.
+Der wichtigste schnelle Energielieferant~The main source of quick energy for body and brain. The body breaks them down into glucose. 1 g provides about 4 kcal.~Главный источник быстрой энергии для тела и мозга. Организм расщепляет их до глюкозы. 1 г даёт около 4 ккал.
+Obst, Honig, Süßigkeiten und Limo~Fruit, honey, sweets and soft drinks. It enters the blood quickly and does not keep you full for long.~Фрукты, мёд, сладости и лимонад. Быстро попадает в кровь и ненадолго насыщает.
+Kartoffeln, Brot, Nudeln, Reis und Buchweizen~Potatoes, bread, pasta, rice and buckwheat. It usually gives energy for longer.~Картофель, хлеб, макароны, рис и гречка. Обычно даёт энергию на более долгое время.
+Vollkorn, Gemüse und Linsen~Whole grains, vegetables and lentils. Good for the gut, and counted separately here.~Цельное зерно, овощи и чечевица. Полезны для кишечника, здесь считаются отдельно.
+Was der Körper nicht gleich braucht~What the body does not need right away is stored in the liver and muscles. Once those are full, the rest becomes fat.~То, что не нужно сразу, организм запасает в печени и мышцах. Когда там места нет, остаток превращается в жир.
+=davon gesättigt~of which saturated~из них насыщенные
+=davon Zucker~of which sugar~из них сахар
+=Stärke~Starch~Крахмал
+={0} von {1} g~{0} of {1} g~{0} из {1} г
